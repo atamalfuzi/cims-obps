@@ -57,6 +57,9 @@ coverage.xml
 .hypothesis/
 .pytest_cache/
 tests*
+!tests/
+!tests/test_obps.py
+!tests/test_segmented_run.py
 
 # Translations
 *.mo
