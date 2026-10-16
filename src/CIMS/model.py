@@ -153,6 +153,7 @@ class Model:
         self.gwp = {}
         self.prices = {}
         self.equilibrium_count = 0
+        self.last_solved_year = None
 
         # Run / logging metadata
         self.show_run_warnings = True
@@ -218,7 +219,7 @@ class Model:
         CIMS.Model :
             An updated version of self.
         """
-        if self.status.lower() in ['run initiated', 'run completed']:
+        if self.status.lower() in ['run initiated', 'run paused', 'run completed']:
             raise ValueError("You've attempted to update a model which has \
                              already been run. To prevent inconsistencies, \
                              this update has not been done.")
@@ -486,7 +487,9 @@ class Model:
         return step
 
     def run(self, equilibrium_threshold=0.05, num_equilibrium_iterations=2, min_iterations=2,
-            max_iterations=10, show_warnings=True, print_eq=False):
+            max_iterations=10, show_warnings=True, print_eq=False, start_year=None,
+            stop_after=None, raise_on_nonconvergence=False, market_share_relaxation=1.0,
+            price_relaxation=1.0):
         """
         Runs the entire model, progressing year-by-year until an equilibrium has been reached for
         each year.
@@ -505,7 +508,28 @@ class Model:
         max_iterations : int, optional
             The maximum number of times to iterate between supply and demand in an attempt to reach
             an equilibrium. If max_iterations is reached, a warning will be raised, iteration for
-            that year will stop, and iteration for the next year will begin.            
+            that year will stop, and iteration for the next year will begin.
+
+        start_year : int or str, optional
+            First year to solve. On a paused model this must be the year immediately after
+            ``last_solved_year``. If omitted, the next unsolved year is selected.
+
+        stop_after : int or str, optional
+            Last year to solve in this call. The full ``model.years`` horizon remains unchanged.
+
+        raise_on_nonconvergence : bool, optional
+            Raise immediately instead of aggregating and advancing when a year reaches the
+            iteration cap without satisfying the equilibrium criterion.
+
+        market_share_relaxation : float, optional
+            Weight on newly calculated endogenous technology market shares after the first
+            iteration. Must be in ``(0, 1]``; ``1`` preserves the original behavior.
+
+        price_relaxation : float, optional
+            Weight on newly calculated prices when equilibrium has not yet been reached.
+            Must be in ``(0, 1]``; ``1`` preserves the original behavior. Equilibrium is
+            tested against the undamped calculated prices.
+
         Returns
         -------
             Nothing is returned, but `self.graph` will be updated with the resulting prices,
@@ -520,10 +544,55 @@ class Model:
                 "CIMS.Model.run()"
             )
 
-        if self.status != "graph constructed" or self.graph.number_of_nodes() == 0:
+        if self.graph.number_of_nodes() == 0:
             raise ValueError(
                 "Model graph has not been constructed. Call construct_graph() before run()."
             )
+        if not 0 < market_share_relaxation <= 1:
+            raise ValueError("market_share_relaxation must be greater than zero and at most one")
+        self.market_share_relaxation = float(market_share_relaxation)
+        if not 0 < price_relaxation <= 1:
+            raise ValueError("price_relaxation must be greater than zero and at most one")
+        self.price_relaxation = float(price_relaxation)
+
+        years = [str(year) for year in self.years]
+        last_solved_year = getattr(self, "last_solved_year", None)
+        if self.status == "graph constructed" and last_solved_year is not None:
+            raise ValueError("A newly constructed model cannot already have a solved year")
+        if self.status == "Run paused" and last_solved_year is None:
+            raise ValueError("A paused model is missing last_solved_year")
+        if self.status not in {"graph constructed", "Run paused"}:
+            raise ValueError(
+                f"Model cannot run from status {self.status!r}; expected a constructed or paused model"
+            )
+
+        if last_solved_year is None:
+            expected_start_index = 0
+        else:
+            last_solved_year = str(last_solved_year)
+            if last_solved_year not in years:
+                raise ValueError(f"last_solved_year {last_solved_year!r} is not in model.years")
+            expected_start_index = years.index(last_solved_year) + 1
+        if expected_start_index >= len(years):
+            raise ValueError("All model years have already been solved")
+
+        requested_start = years[expected_start_index] if start_year is None else str(start_year)
+        if requested_start not in years:
+            raise ValueError(f"start_year {requested_start!r} is not in model.years")
+        if requested_start != years[expected_start_index]:
+            raise ValueError(
+                f"start_year must be the next unsolved year {years[expected_start_index]}, "
+                f"not {requested_start}"
+            )
+
+        requested_stop = years[-1] if stop_after is None else str(stop_after)
+        if requested_stop not in years:
+            raise ValueError(f"stop_after {requested_stop!r} is not in model.years")
+        start_index = years.index(requested_start)
+        stop_index = years.index(requested_stop)
+        if stop_index < start_index:
+            raise ValueError("stop_after cannot be earlier than start_year")
+        run_years = self.years[start_index : stop_index + 1]
 
         self.show_run_warnings = show_warnings
         self.status = 'Run initiated'
@@ -537,14 +606,19 @@ class Model:
 
         demand_nodes = graph_query.get_demand_side_nodes(self.graph)
         supply_nodes = graph_query.get_supply_side_nodes(self.graph)
+        if not hasattr(self, "convergence_by_year"):
+            self.convergence_by_year = {}
+        if not hasattr(self, "equilibrium_history_by_year"):
+            self.equilibrium_history_by_year = {}
 
-        for year in self.years:
+        for year in run_years:
             year_start = time.time()
             print(f"\n-- Year {year} --")
 
             # Initialize Basic Variables
             equilibrium = False
             self.equilibrium_count = 0
+            self.equilibrium_history_by_year[str(year)] = []
             iteration = 1
 
             # Initialize Graph Values
@@ -553,9 +627,11 @@ class Model:
                     iteration <= min_iterations:
                 # Early exit if we reach the maximum number of iterations
                 if iteration > max_iterations:
-                    warnings.warn(f"Max iterations reached for year {year}. Continuing to next year.")
+                    action = "Stopping run." if raise_on_nonconvergence else "Continuing to next year."
+                    warnings.warn(f"Max iterations reached for year {year}. {action}")
                     break
                 print(f'  Iteration {iteration}')
+                self.current_iteration = iteration
                 # Initialize Iteration Specific Values
                 self.iteration_initialization(year)
 
@@ -604,24 +680,69 @@ class Model:
                 # Find the previous prices
                 prev_prices = self.prices
                 # Go get all the new prices
-                new_prices = {node: self.get_param(PARAM.price, node, year, do_calc=True) for node in
-                              self.graph.nodes()}
+                calculated_prices = {
+                    node: self.get_param(PARAM.price, node, year, do_calc=True)
+                    for node in self.graph.nodes()
+                }
 
                 # Check for an equilibrium in prices
-                equilibrium = int(year) == self.base_year or \
-                              self.check_equilibrium(prev_prices, new_prices, iteration,
-                                                     equilibrium_threshold, print_eq)
+                if int(year) == self.base_year:
+                    equilibrium = True
+                    self.last_equilibrium_diagnostics = {
+                        "iteration": iteration,
+                        "max_relative_difference": 0.0,
+                        "nodes_above_threshold": 0,
+                        "largest_changes": [],
+                    }
+                else:
+                    equilibrium = self.check_equilibrium(
+                        prev_prices,
+                        calculated_prices,
+                        iteration,
+                        equilibrium_threshold,
+                        print_eq,
+                    )
+                self.equilibrium_history_by_year[str(year)].append(
+                    self.last_equilibrium_diagnostics
+                )
 
                 if equilibrium:
                     self.equilibrium_count += 1
                 else:
                     self.equilibrium_count = 0
 
+                new_prices = (
+                    calculated_prices
+                    if equilibrium or self.price_relaxation == 1
+                    else {
+                        node: calculated
+                        if prev_prices[node] is None or calculated is None
+                        else prev_prices[node]
+                        + self.price_relaxation * (calculated - prev_prices[node])
+                        for node, calculated in calculated_prices.items()
+                    }
+                )
                 self.prices = new_prices
 
                 # Next Iteration
                 # **************
                 iteration += 1
+
+            convergence = {
+                "converged": self.equilibrium_count >= num_equilibrium_iterations,
+                "equilibrium_count": self.equilibrium_count,
+                "iterations": iteration - 1,
+                "equilibrium_threshold": equilibrium_threshold,
+                "required_consecutive_equilibria": num_equilibrium_iterations,
+                "max_iterations": max_iterations,
+                "market_share_relaxation": self.market_share_relaxation,
+                "price_relaxation": self.price_relaxation,
+            }
+            self.convergence_by_year[str(year)] = convergence
+            if raise_on_nonconvergence and not convergence["converged"]:
+                raise RuntimeError(
+                    f"Model did not converge for year {year} after {max_iterations} iterations"
+                )
 
             # Once we've reached an equilibrium, calculate the quantities requested by each node.
             traversals.bottom_up_traversal(self.graph,
@@ -645,10 +766,15 @@ class Model:
             traversals.bottom_up_traversal(self.graph,
                                             self._aggregate_distributed_supplies,
                                             year)
+            self.last_solved_year = str(year)
             year_timing = f" ({time.time() - year_start:.2f}s)"
             print(f"  Year {year} complete{year_timing}")
-       
-        self.status = 'Run completed'
+
+        self.status = (
+            'Run completed'
+            if self.last_solved_year == years[-1]
+            else 'Run paused'
+        )
         timing = f" (completed in {time.time() - start:.2f}s)"
         print(f"\n=== Model run complete{timing} ===\n")
 
@@ -701,12 +827,14 @@ class Model:
         """
         # For every node, check if the relative difference in price exceeds the threshold
         equilibrium_reached = True
+        changes = []
         for node in new:
             prev_price = prev[node]
             new_price = new[node]
             if (prev_price is None) or (new_price is None):
                 print(f"\tNot at equilibrium: {node} does not have an LCC calculated")
                 equilibrium_reached = False
+                continue
             abs_diff = abs(new_price - prev_price)
 
             if prev_price == 0:
@@ -715,6 +843,7 @@ class Model:
                 rel_diff = 0
             else:
                 rel_diff = abs_diff / prev_price
+            changes.append((float(rel_diff), str(node), float(prev_price), float(new_price)))
 
             # If any node's relative difference exceeds threshold, equilibrium has not been reached
             if rel_diff > threshold:
@@ -724,6 +853,21 @@ class Model:
                         f"\tNot at equilibrium: {node} has {rel_diff:.1%} difference between"
                         f" iterations")
 
+        largest = sorted(changes, reverse=True)[:10]
+        self.last_equilibrium_diagnostics = {
+            "iteration": iteration,
+            "max_relative_difference": largest[0][0] if largest else None,
+            "nodes_above_threshold": sum(change[0] > threshold for change in changes),
+            "largest_changes": [
+                {
+                    "node": node,
+                    "relative_difference": relative_difference,
+                    "previous_price": previous_price,
+                    "new_price": new_price,
+                }
+                for relative_difference, node, previous_price, new_price in largest
+            ],
+        }
         return equilibrium_reached
 
     def _init_tax_emissions(self, graph, node, year):
@@ -1584,7 +1728,7 @@ class Model:
                 timestamp = time.strftime("%Y%m%d-%H%M%S")
                 model_file = f"model_{filename}_{timestamp}.pkl"
             with open(model_file, 'wb') as f:
-                pickle.dump(self, f)
+                pickle.dump(self, f, protocol=pickle.HIGHEST_PROTOCOL)
         if save_changes:
             self.set_param_log(output_file=f"change_log_{model_file}")
 
@@ -1639,6 +1783,5 @@ def load_model(model_file):
     model_file : str
         The model file location where the pickled model file is saved
     """
-    f = open(model_file, 'rb')
-    model = pickle.load(f)
-    return model
+    with open(model_file, 'rb') as model_handle:
+        return pickle.load(model_handle)

@@ -12,9 +12,10 @@ def _get_vintage_weights(model, node, year, tech):
     """
     # Total Stock
     stock_total, src = model.get_param(PARAM.stock_total, node, year, tech=tech, return_source=True)
-    if (stock_total is None) or (math.isclose(stock_total, 0, abs_tol=1e-3)):
-        vintage_weights = {year: 1}
-    elif src == 'previous_year':
+    if (stock_total is None) or (stock_total <= 0):
+        return {year: 1}
+
+    if src == 'previous_year':
         stock_by_vintage = {}
         if year == str(model.base_year+model.step):
             stock_by_vintage[year] = model.get_param(PARAM.stock_base, node, year, tech=tech)
@@ -27,8 +28,6 @@ def _get_vintage_weights(model, node, year, tech):
             stock_by_vintage[year] = model.get_param(PARAM.stock_new, node, year, tech=tech) + \
                                      model.get_param(PARAM.stock_retrofit_added, node, year,
                                                      tech=tech)
-        vintage_weights = {k: v / stock_total for k, v in stock_by_vintage.items()}
-
     else:
         stock_by_vintage = {}
         if year == str(model.base_year):
@@ -43,6 +42,15 @@ def _get_vintage_weights(model, node, year, tech):
                                      model.get_param(PARAM.stock_retrofit_added, node, year,
                                                      tech=tech)
 
+    # Stock units vary by service. Use component consistency, not an absolute quantity cutoff, to
+    # distinguish real small stocks from numerical residue.
+    vintage_total = sum(stock_by_vintage.values())
+    if vintage_total <= 0 or not math.isclose(vintage_total, stock_total, rel_tol=0.01):
+        return {year: 1}
+
+    if src == 'previous_year':
+        vintage_weights = {k: v / stock_total for k, v in stock_by_vintage.items()}
+    else:
         vintage_weights = {k: round(v / stock_total, 5) for k, v in stock_by_vintage.items()}
 
     return vintage_weights

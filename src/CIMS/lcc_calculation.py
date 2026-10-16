@@ -204,7 +204,8 @@ def calc_financial_lcc(model: "CIMS.Model", node: str, year: str, tech: str) -> 
     revenue_recycled = calc_recycled_revenues(model, node, year, tech)
 
     # Add it all together
-    lcc_financial = financial_cost_upfront + financial_cost_annual + service_cost_annual + fixed_cost_rate + emissions_cost - revenue_recycled
+    price_subsidy = calc_price_subsidy(model, node, year, tech)
+    lcc_financial = financial_cost_upfront + financial_cost_annual + service_cost_annual + fixed_cost_rate + emissions_cost - revenue_recycled - price_subsidy
 
     return lcc_financial
 
@@ -234,7 +235,8 @@ def calc_lcc_competition(model: "CIMS.Model", node: str, year: str, tech: str) -
     fixed_cost_rate = model.get_param(PARAM.fixed_cost_rate, node, year, tech=tech, do_calc=True)
     emissions_cost = calc_competition_emissions_cost(model, node, year, tech, allow_foresight=True)
 
-    lcc_competition = competition_cost_upfront + competition_cost_annual + service_cost_annual + fixed_cost_rate + emissions_cost
+    price_subsidy = calc_price_subsidy(model, node, year, tech)
+    lcc_competition = competition_cost_upfront + competition_cost_annual + service_cost_annual + fixed_cost_rate + emissions_cost - price_subsidy
 
     return lcc_competition
 
@@ -264,7 +266,8 @@ def calc_lcc_retrofit(model, node, year, existing_tech):
     service_cost_annual = model.get_param(PARAM.service_cost, node, year, tech=existing_tech, do_calc=True)
     emissions_cost = model.get_param(PARAM.emissions_cost, node, year, tech=existing_tech, do_calc=True)
     
-    lcc_retrofit = competition_cost_annual + service_cost_annual + emissions_cost
+    price_subsidy = calc_price_subsidy(model, node, year, existing_tech)
+    lcc_retrofit = competition_cost_annual + service_cost_annual + emissions_cost - price_subsidy
 
     return lcc_retrofit
 
@@ -555,19 +558,21 @@ def calc_price_subsidy(model: 'CIMS.Model', node: str, year: str, tech=None):
     year : str
         The year for which price subsidy is being calculated
     tech : str, optional
-        This parameter only exists to enable this function to work with the general get_param()
-        function. If tech is provided, an error will be raised.
+        Technology whose output benchmark should be used. The tax remains a node-level
+        parameter so it follows the normal inheritance rules.
 
     Returns
     -------
     float :
         The price subsidy for a particular node in a given year.
     """
-    if tech is not None:
-        raise ValueError(f"Cannot calculate {PARAM.price_subsidy} for a technology.")
-
     price_subsidy = 0
-    benchmark = model.get_param(PARAM.benchmark, node, year, dict_expected=True)
+    if tech is None:
+        benchmark = model.get_param(PARAM.benchmark, node, year, dict_expected=True)
+    else:
+        benchmark = model.graph.nodes[node][year][PARAM.technologies][tech].get(
+            PARAM.benchmark
+        )
 
     if type(benchmark) is dict:
         tax = model.get_param(PARAM.tax, node, year, dict_expected=True)

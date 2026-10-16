@@ -73,6 +73,19 @@ def all_tech_compete_allocation(model, node, year):
     # Min/Max Market Share Limits
     adjusted_new_ms = apply_min_max_limits(model, node, year, adjusted_new_ms)
 
+    if model.current_iteration > 1 and model.market_share_relaxation < 1:
+        weight = model.market_share_relaxation
+        for tech, calculated_share in adjusted_new_ms.items():
+            if not query.is_param_exogenous(
+                model, PARAM.market_share_new, node, year=year, tech=tech
+            ):
+                previous_share = model.get_param(
+                    PARAM.market_share_new, node, year, tech=tech
+                )
+                adjusted_new_ms[tech] = (
+                    weight * calculated_share + (1 - weight) * previous_share
+                )
+
     # Calculate Total Market Shares
     total_market_shares_per_tech = _calculate_total_market_shares(node,
                                                                   assessed_demand,
@@ -81,6 +94,14 @@ def all_tech_compete_allocation(model, node, year):
                                                                   stock_retrofit_added,
                                                                   adjusted_new_ms)
 
+
+    # Optional calibration: a model may carry fixed total market shares for some nodes and years
+    # (model.fixed_total_market_shares[node][year] = {tech: share}). Absent by default.
+    fixed_shares = getattr(model, "fixed_total_market_shares", {}).get(node, {}).get(year)
+    if fixed_shares:
+        total_market_shares_per_tech = {
+            tech: float(fixed_shares.get(tech, 0.0)) for tech in total_market_shares_per_tech
+        }
 
     # Record Values in Model
     _record_allocation_results(model, node, year, adjusted_new_ms, total_market_shares_per_tech,
@@ -772,9 +793,11 @@ def _record_provided_quantities(model, node, year, requested_services, assessed_
         if PARAM.provided_quantities not in year_node.keys():
             year_node[PARAM.provided_quantities] = \
                 construction.create_value_dict(ProvidedQuantity(), param_source='calculation')
-        year_node[PARAM.provided_quantities][PARAM.year_value].provide_quantity(amount=quant_requested,
-                                                                        requesting_node=node,
-                                                                        requesting_technology=tech)
+        year_node[PARAM.provided_quantities][PARAM.year_value].provide_quantity(
+            amount=quant_requested,
+            requesting_node=node,
+            requesting_technology=tech,
+        )
         year_node[PARAM.provided_quantities][PARAM.param_source] = 'calculation'
 
 
