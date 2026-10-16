@@ -1,0 +1,1131 @@
+# Fixed generation mix from CER Canada's Energy Future 2026, scenario: Current Measures.
+# Built by tools/build_generation_mix_from_cer.py; province totals by fuel follow CER.
+node,year,tech,share
+CIMS.CAN.AB.Electricity.Utility Generation.Peak Load,2005,Heavy Fuel Oil,0.00011397
+CIMS.CAN.AB.Electricity.Utility Generation.Peak Load,2005,Hydro Reservoir,0.10341965
+CIMS.CAN.AB.Electricity.Utility Generation.Peak Load,2005,Natural Gas SC,0.89646638
+CIMS.CAN.AB.Electricity.Utility Generation.Shoulder Load,2005,Biomass,0.02683902
+CIMS.CAN.AB.Electricity.Utility Generation.Shoulder Load,2005,Hydro Reservoir,0.03052490
+CIMS.CAN.AB.Electricity.Utility Generation.Shoulder Load,2005,Natural Gas CC,0.25791641
+CIMS.CAN.AB.Electricity.Utility Generation.Shoulder Load,2005,Natural Gas SC,0.00671438
+CIMS.CAN.AB.Electricity.Utility Generation.Shoulder Load,2005,Thermal Coal,0.67800530
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2005,Biomass,0.02647579
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2005,Hydro River,0.03011179
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2005,Natural Gas CC,0.25442590
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2005,Natural Gas SC,0.00662351
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2005,Thermal Coal,0.66882954
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2005,Wind Onshore,0.01353347
+CIMS.CAN.AB.Electricity.Utility Generation.Peak Load,2010,Heavy Fuel Oil,0.00000456
+CIMS.CAN.AB.Electricity.Utility Generation.Peak Load,2010,Hydro Reservoir,0.05096050
+CIMS.CAN.AB.Electricity.Utility Generation.Peak Load,2010,Natural Gas SC,0.94903494
+CIMS.CAN.AB.Electricity.Utility Generation.Shoulder Load,2010,Biomass,0.02933427
+CIMS.CAN.AB.Electricity.Utility Generation.Shoulder Load,2010,Hydro Reservoir,0.02004449
+CIMS.CAN.AB.Electricity.Utility Generation.Shoulder Load,2010,Natural Gas CC,0.37293104
+CIMS.CAN.AB.Electricity.Utility Generation.Shoulder Load,2010,Natural Gas SC,0.00035827
+CIMS.CAN.AB.Electricity.Utility Generation.Shoulder Load,2010,Thermal Coal,0.57733194
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2010,Biomass,0.02848429
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2010,Hydro River,0.01946369
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2010,Natural Gas CC,0.36212515
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2010,Natural Gas SC,0.00034789
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2010,Solar PV,0.00000011
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2010,Thermal Coal,0.56060341
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2010,Wind Onshore,0.02897547
+CIMS.CAN.AB.Electricity.Utility Generation.Peak Load,2015,Heavy Fuel Oil,0.00001115
+CIMS.CAN.AB.Electricity.Utility Generation.Peak Load,2015,Hydro Reservoir,0.05484448
+CIMS.CAN.AB.Electricity.Utility Generation.Peak Load,2015,Natural Gas SC,0.94514437
+CIMS.CAN.AB.Electricity.Utility Generation.Shoulder Load,2015,Biomass,0.02920197
+CIMS.CAN.AB.Electricity.Utility Generation.Shoulder Load,2015,Hydro Reservoir,0.02418560
+CIMS.CAN.AB.Electricity.Utility Generation.Shoulder Load,2015,Natural Gas CC,0.41581810
+CIMS.CAN.AB.Electricity.Utility Generation.Shoulder Load,2015,Natural Gas SC,0.00098142
+CIMS.CAN.AB.Electricity.Utility Generation.Shoulder Load,2015,Thermal Coal,0.52981291
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2015,Biomass,0.02735306
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2015,Hydro River,0.02265430
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2015,Natural Gas CC,0.38949072
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2015,Natural Gas SC,0.00091928
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2015,Thermal Coal,0.49626799
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2015,Wind Onshore,0.06331466
+CIMS.CAN.AB.Electricity.Utility Generation.Peak Load,2020,Heavy Fuel Oil,0.00000450
+CIMS.CAN.AB.Electricity.Utility Generation.Peak Load,2020,Hydro Reservoir,0.04698304
+CIMS.CAN.AB.Electricity.Utility Generation.Peak Load,2020,Natural Gas SC,0.95301246
+CIMS.CAN.AB.Electricity.Utility Generation.Shoulder Load,2020,Biomass,0.02710581
+CIMS.CAN.AB.Electricity.Utility Generation.Shoulder Load,2020,Hydro Reservoir,0.02980396
+CIMS.CAN.AB.Electricity.Utility Generation.Shoulder Load,2020,Natural Gas CC,0.60398234
+CIMS.CAN.AB.Electricity.Utility Generation.Shoulder Load,2020,Natural Gas SC,0.00056933
+CIMS.CAN.AB.Electricity.Utility Generation.Shoulder Load,2020,Thermal Coal,0.33853856
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2020,Biomass,0.02438141
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2020,Hydro River,0.02680837
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2020,Natural Gas CC,0.54327620
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2020,Natural Gas SC,0.00051211
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2020,Solar PV,0.00291295
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2020,Thermal Coal,0.30451213
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2020,Wind Onshore,0.09759683
+CIMS.CAN.AB.Electricity.Utility Generation.Peak Load,2025,Heavy Fuel Oil,0.00000105
+CIMS.CAN.AB.Electricity.Utility Generation.Peak Load,2025,Hydro Reservoir,0.02983859
+CIMS.CAN.AB.Electricity.Utility Generation.Peak Load,2025,Natural Gas SC,0.97016036
+CIMS.CAN.AB.Electricity.Utility Generation.Shoulder Load,2025,Biomass,0.02150390
+CIMS.CAN.AB.Electricity.Utility Generation.Shoulder Load,2025,Hydro Reservoir,0.02919695
+CIMS.CAN.AB.Electricity.Utility Generation.Shoulder Load,2025,Natural Gas CC,0.94909425
+CIMS.CAN.AB.Electricity.Utility Generation.Shoulder Load,2025,Natural Gas SC,0.00020490
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2025,Biomass,0.01513764
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2025,Hydro River,0.02055315
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2025,Natural Gas CC,0.66811353
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2025,Natural Gas SC,0.00014424
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2025,Solar PV,0.06846291
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2025,Wind Onshore,0.22758853
+CIMS.CAN.AB.Electricity.Utility Generation.Peak Load,2030,Hydro Reservoir,0.02978569
+CIMS.CAN.AB.Electricity.Utility Generation.Peak Load,2030,Natural Gas SC,0.97021431
+CIMS.CAN.AB.Electricity.Utility Generation.Shoulder Load,2030,Biomass,0.01842367
+CIMS.CAN.AB.Electricity.Utility Generation.Shoulder Load,2030,Hydro Reservoir,0.02923693
+CIMS.CAN.AB.Electricity.Utility Generation.Shoulder Load,2030,Natural Gas CC,0.95233941
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2030,Biomass,0.01108221
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2030,Hydro River,0.01758660
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2030,Natural Gas CC,0.57285133
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2030,Solar PV,0.13315528
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2030,Wind Onshore,0.26532458
+CIMS.CAN.AB.Electricity.Utility Generation.Peak Load,2035,Hydro Reservoir,0.03638576
+CIMS.CAN.AB.Electricity.Utility Generation.Peak Load,2035,Natural Gas SC,0.96361424
+CIMS.CAN.AB.Electricity.Utility Generation.Shoulder Load,2035,Biomass,0.02798838
+CIMS.CAN.AB.Electricity.Utility Generation.Shoulder Load,2035,Hydro Reservoir,0.03536738
+CIMS.CAN.AB.Electricity.Utility Generation.Shoulder Load,2035,Natural Gas CC,0.93664424
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2035,Biomass,0.01147856
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2035,Hydro River,0.01450483
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2035,Natural Gas CC,0.38413540
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2035,Solar PV,0.17676939
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2035,Wind Onshore,0.41311181
+CIMS.CAN.AB.Electricity.Utility Generation.Peak Load,2040,Heavy Fuel Oil,0.00000042
+CIMS.CAN.AB.Electricity.Utility Generation.Peak Load,2040,Hydro Reservoir,0.03278390
+CIMS.CAN.AB.Electricity.Utility Generation.Peak Load,2040,Natural Gas SC,0.96721568
+CIMS.CAN.AB.Electricity.Utility Generation.Shoulder Load,2040,Biomass,0.02397021
+CIMS.CAN.AB.Electricity.Utility Generation.Shoulder Load,2040,Hydro Reservoir,0.03199806
+CIMS.CAN.AB.Electricity.Utility Generation.Shoulder Load,2040,Natural Gas CC,0.94394975
+CIMS.CAN.AB.Electricity.Utility Generation.Shoulder Load,2040,Natural Gas SC,0.00008198
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2040,Biomass,0.00900615
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2040,Hydro River,0.01202240
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2040,Natural Gas CC,0.35466332
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2040,Natural Gas SC,0.00003080
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2040,Solar PV,0.15116845
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2040,Wind Onshore,0.47310888
+CIMS.CAN.AB.Electricity.Utility Generation.Peak Load,2045,Heavy Fuel Oil,0.00000023
+CIMS.CAN.AB.Electricity.Utility Generation.Peak Load,2045,Hydro Reservoir,0.02998566
+CIMS.CAN.AB.Electricity.Utility Generation.Peak Load,2045,Natural Gas SC,0.97001411
+CIMS.CAN.AB.Electricity.Utility Generation.Shoulder Load,2045,Biomass,0.01821901
+CIMS.CAN.AB.Electricity.Utility Generation.Shoulder Load,2045,Hydro Reservoir,0.02943935
+CIMS.CAN.AB.Electricity.Utility Generation.Shoulder Load,2045,Natural Gas CC,0.95229723
+CIMS.CAN.AB.Electricity.Utility Generation.Shoulder Load,2045,Natural Gas SC,0.00004441
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2045,Biomass,0.00664990
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2045,Hydro River,0.01074531
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2045,Natural Gas CC,0.34758660
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2045,Natural Gas SC,0.00001621
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2045,Solar PV,0.13209066
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2045,Wind Onshore,0.50291132
+CIMS.CAN.AB.Electricity.Utility Generation.Peak Load,2050,Heavy Fuel Oil,0.00000158
+CIMS.CAN.AB.Electricity.Utility Generation.Peak Load,2050,Hydro Reservoir,0.03877285
+CIMS.CAN.AB.Electricity.Utility Generation.Peak Load,2050,Natural Gas SC,0.96122558
+CIMS.CAN.AB.Electricity.Utility Generation.Shoulder Load,2050,Biomass,0.03348206
+CIMS.CAN.AB.Electricity.Utility Generation.Shoulder Load,2050,Hydro Reservoir,0.03747465
+CIMS.CAN.AB.Electricity.Utility Generation.Shoulder Load,2050,Natural Gas CC,0.92873924
+CIMS.CAN.AB.Electricity.Utility Generation.Shoulder Load,2050,Natural Gas SC,0.00030405
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2050,Biomass,0.00625748
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2050,Hydro River,0.00700366
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2050,Natural Gas CC,0.17357269
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2050,Natural Gas SC,0.00005682
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2050,Nuclear,0.05007137
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2050,Solar PV,0.17960369
+CIMS.CAN.AB.Electricity.Utility Generation.Base Load,2050,Wind Onshore,0.58343428
+CIMS.CAN.BC.Electricity.Utility Generation.Peak Load,2005,Hydro Reservoir,0.96060614
+CIMS.CAN.BC.Electricity.Utility Generation.Peak Load,2005,Natural Gas SC,0.03939386
+CIMS.CAN.BC.Electricity.Utility Generation.Shoulder Load,2005,Biomass,0.04589720
+CIMS.CAN.BC.Electricity.Utility Generation.Shoulder Load,2005,Hydro Reservoir,0.91651700
+CIMS.CAN.BC.Electricity.Utility Generation.Shoulder Load,2005,Natural Gas CC,0.03620243
+CIMS.CAN.BC.Electricity.Utility Generation.Shoulder Load,2005,Natural Gas SC,0.00138337
+CIMS.CAN.BC.Electricity.Utility Generation.Base Load,2005,Biomass,0.04589720
+CIMS.CAN.BC.Electricity.Utility Generation.Base Load,2005,Hydro Reservoir,0.91651700
+CIMS.CAN.BC.Electricity.Utility Generation.Base Load,2005,Natural Gas CC,0.03620243
+CIMS.CAN.BC.Electricity.Utility Generation.Base Load,2005,Natural Gas SC,0.00138337
+CIMS.CAN.BC.Electricity.Utility Generation.Peak Load,2010,Hydro Reservoir,0.96102599
+CIMS.CAN.BC.Electricity.Utility Generation.Peak Load,2010,Natural Gas SC,0.03897401
+CIMS.CAN.BC.Electricity.Utility Generation.Shoulder Load,2010,Biomass,0.06667912
+CIMS.CAN.BC.Electricity.Utility Generation.Shoulder Load,2010,Hydro Reservoir,0.89694562
+CIMS.CAN.BC.Electricity.Utility Generation.Shoulder Load,2010,Natural Gas CC,0.03460124
+CIMS.CAN.BC.Electricity.Utility Generation.Shoulder Load,2010,Natural Gas SC,0.00177402
+CIMS.CAN.BC.Electricity.Utility Generation.Base Load,2010,Biomass,0.06650821
+CIMS.CAN.BC.Electricity.Utility Generation.Base Load,2010,Hydro Reservoir,0.89464653
+CIMS.CAN.BC.Electricity.Utility Generation.Base Load,2010,Natural Gas CC,0.03451255
+CIMS.CAN.BC.Electricity.Utility Generation.Base Load,2010,Natural Gas SC,0.00176947
+CIMS.CAN.BC.Electricity.Utility Generation.Base Load,2010,Wind Onshore,0.00256325
+CIMS.CAN.BC.Electricity.Utility Generation.Peak Load,2015,Hydro Reservoir,0.97162216
+CIMS.CAN.BC.Electricity.Utility Generation.Peak Load,2015,Natural Gas SC,0.02837784
+CIMS.CAN.BC.Electricity.Utility Generation.Shoulder Load,2015,Biomass,0.05461331
+CIMS.CAN.BC.Electricity.Utility Generation.Shoulder Load,2015,Hydro Reservoir,0.91855866
+CIMS.CAN.BC.Electricity.Utility Generation.Shoulder Load,2015,Natural Gas CC,0.02498634
+CIMS.CAN.BC.Electricity.Utility Generation.Shoulder Load,2015,Natural Gas SC,0.00184169
+CIMS.CAN.BC.Electricity.Utility Generation.Base Load,2015,Biomass,0.05377766
+CIMS.CAN.BC.Electricity.Utility Generation.Base Load,2015,Hydro Reservoir,0.90450359
+CIMS.CAN.BC.Electricity.Utility Generation.Base Load,2015,Natural Gas CC,0.02460402
+CIMS.CAN.BC.Electricity.Utility Generation.Base Load,2015,Natural Gas SC,0.00181351
+CIMS.CAN.BC.Electricity.Utility Generation.Base Load,2015,Wind Onshore,0.01530122
+CIMS.CAN.BC.Electricity.Utility Generation.Peak Load,2020,Hydro Reservoir,0.97225714
+CIMS.CAN.BC.Electricity.Utility Generation.Peak Load,2020,Natural Gas SC,0.02774286
+CIMS.CAN.BC.Electricity.Utility Generation.Shoulder Load,2020,Biomass,0.06228449
+CIMS.CAN.BC.Electricity.Utility Generation.Shoulder Load,2020,Hydro Reservoir,0.91170060
+CIMS.CAN.BC.Electricity.Utility Generation.Shoulder Load,2020,Natural Gas CC,0.02509427
+CIMS.CAN.BC.Electricity.Utility Generation.Shoulder Load,2020,Natural Gas SC,0.00092064
+CIMS.CAN.BC.Electricity.Utility Generation.Base Load,2020,Biomass,0.06025572
+CIMS.CAN.BC.Electricity.Utility Generation.Base Load,2020,Hydro Reservoir,0.88200413
+CIMS.CAN.BC.Electricity.Utility Generation.Base Load,2020,Natural Gas CC,0.02427689
+CIMS.CAN.BC.Electricity.Utility Generation.Base Load,2020,Natural Gas SC,0.00089065
+CIMS.CAN.BC.Electricity.Utility Generation.Base Load,2020,Solar PV,0.00048765
+CIMS.CAN.BC.Electricity.Utility Generation.Base Load,2020,Wind Onshore,0.03208496
+CIMS.CAN.BC.Electricity.Utility Generation.Peak Load,2025,Hydro Reservoir,0.96100627
+CIMS.CAN.BC.Electricity.Utility Generation.Peak Load,2025,Natural Gas SC,0.03899373
+CIMS.CAN.BC.Electricity.Utility Generation.Shoulder Load,2025,Biomass,0.05498831
+CIMS.CAN.BC.Electricity.Utility Generation.Shoulder Load,2025,Hydro Reservoir,0.90816216
+CIMS.CAN.BC.Electricity.Utility Generation.Shoulder Load,2025,Natural Gas CC,0.03684953
+CIMS.CAN.BC.Electricity.Utility Generation.Base Load,2025,Biomass,0.05373529
+CIMS.CAN.BC.Electricity.Utility Generation.Base Load,2025,Hydro Reservoir,0.88746782
+CIMS.CAN.BC.Electricity.Utility Generation.Base Load,2025,Natural Gas CC,0.03600984
+CIMS.CAN.BC.Electricity.Utility Generation.Base Load,2025,Solar PV,0.00289636
+CIMS.CAN.BC.Electricity.Utility Generation.Base Load,2025,Wind Onshore,0.01989070
+CIMS.CAN.BC.Electricity.Utility Generation.Peak Load,2030,Hydro Reservoir,0.97518187
+CIMS.CAN.BC.Electricity.Utility Generation.Peak Load,2030,Natural Gas SC,0.02481813
+CIMS.CAN.BC.Electricity.Utility Generation.Shoulder Load,2030,Biomass,0.07159506
+CIMS.CAN.BC.Electricity.Utility Generation.Shoulder Load,2030,Hydro Reservoir,0.90536366
+CIMS.CAN.BC.Electricity.Utility Generation.Shoulder Load,2030,Natural Gas CC,0.02113853
+CIMS.CAN.BC.Electricity.Utility Generation.Shoulder Load,2030,Natural Gas SC,0.00190275
+CIMS.CAN.BC.Electricity.Utility Generation.Base Load,2030,Biomass,0.06052132
+CIMS.CAN.BC.Electricity.Utility Generation.Base Load,2030,Hydro Reservoir,0.76532938
+CIMS.CAN.BC.Electricity.Utility Generation.Base Load,2030,Natural Gas CC,0.01786899
+CIMS.CAN.BC.Electricity.Utility Generation.Base Load,2030,Natural Gas SC,0.00160845
+CIMS.CAN.BC.Electricity.Utility Generation.Base Load,2030,Solar PV,0.04533426
+CIMS.CAN.BC.Electricity.Utility Generation.Base Load,2030,Wind Onshore,0.10933760
+CIMS.CAN.BC.Electricity.Utility Generation.Peak Load,2035,Hydro Reservoir,0.99120164
+CIMS.CAN.BC.Electricity.Utility Generation.Peak Load,2035,Natural Gas SC,0.00879836
+CIMS.CAN.BC.Electricity.Utility Generation.Shoulder Load,2035,Biomass,0.04935605
+CIMS.CAN.BC.Electricity.Utility Generation.Shoulder Load,2035,Hydro Reservoir,0.94227984
+CIMS.CAN.BC.Electricity.Utility Generation.Shoulder Load,2035,Natural Gas CC,0.00745903
+CIMS.CAN.BC.Electricity.Utility Generation.Shoulder Load,2035,Natural Gas SC,0.00090507
+CIMS.CAN.BC.Electricity.Utility Generation.Base Load,2035,Biomass,0.03097363
+CIMS.CAN.BC.Electricity.Utility Generation.Base Load,2035,Hydro Reservoir,0.59133227
+CIMS.CAN.BC.Electricity.Utility Generation.Base Load,2035,Natural Gas CC,0.00468095
+CIMS.CAN.BC.Electricity.Utility Generation.Base Load,2035,Natural Gas SC,0.00056798
+CIMS.CAN.BC.Electricity.Utility Generation.Base Load,2035,Solar PV,0.08552711
+CIMS.CAN.BC.Electricity.Utility Generation.Base Load,2035,Wind Onshore,0.28691805
+CIMS.CAN.BC.Electricity.Utility Generation.Peak Load,2040,Hydro Reservoir,0.98045967
+CIMS.CAN.BC.Electricity.Utility Generation.Peak Load,2040,Natural Gas SC,0.01954033
+CIMS.CAN.BC.Electricity.Utility Generation.Shoulder Load,2040,Biomass,0.04989333
+CIMS.CAN.BC.Electricity.Utility Generation.Shoulder Load,2040,Hydro Reservoir,0.93154127
+CIMS.CAN.BC.Electricity.Utility Generation.Shoulder Load,2040,Natural Gas CC,0.01764526
+CIMS.CAN.BC.Electricity.Utility Generation.Shoulder Load,2040,Natural Gas SC,0.00092014
+CIMS.CAN.BC.Electricity.Utility Generation.Base Load,2040,Biomass,0.02835417
+CIMS.CAN.BC.Electricity.Utility Generation.Base Load,2040,Hydro Reservoir,0.52939101
+CIMS.CAN.BC.Electricity.Utility Generation.Base Load,2040,Natural Gas CC,0.01002773
+CIMS.CAN.BC.Electricity.Utility Generation.Base Load,2040,Natural Gas SC,0.00052291
+CIMS.CAN.BC.Electricity.Utility Generation.Base Load,2040,Solar PV,0.09307820
+CIMS.CAN.BC.Electricity.Utility Generation.Base Load,2040,Wind Onshore,0.33862598
+CIMS.CAN.BC.Electricity.Utility Generation.Peak Load,2045,Hydro Reservoir,0.93821287
+CIMS.CAN.BC.Electricity.Utility Generation.Peak Load,2045,Natural Gas SC,0.06178713
+CIMS.CAN.BC.Electricity.Utility Generation.Shoulder Load,2045,Biomass,0.05387161
+CIMS.CAN.BC.Electricity.Utility Generation.Shoulder Load,2045,Hydro Reservoir,0.88766983
+CIMS.CAN.BC.Electricity.Utility Generation.Shoulder Load,2045,Natural Gas CC,0.05774951
+CIMS.CAN.BC.Electricity.Utility Generation.Shoulder Load,2045,Natural Gas SC,0.00070905
+CIMS.CAN.BC.Electricity.Utility Generation.Base Load,2045,Biomass,0.03152485
+CIMS.CAN.BC.Electricity.Utility Generation.Base Load,2045,Hydro Reservoir,0.51945098
+CIMS.CAN.BC.Electricity.Utility Generation.Base Load,2045,Natural Gas CC,0.03379414
+CIMS.CAN.BC.Electricity.Utility Generation.Base Load,2045,Natural Gas SC,0.00041493
+CIMS.CAN.BC.Electricity.Utility Generation.Base Load,2045,Solar PV,0.09890460
+CIMS.CAN.BC.Electricity.Utility Generation.Base Load,2045,Wind Onshore,0.31591049
+CIMS.CAN.BC.Electricity.Utility Generation.Peak Load,2050,Hydro Reservoir,0.94206250
+CIMS.CAN.BC.Electricity.Utility Generation.Peak Load,2050,Natural Gas SC,0.05793750
+CIMS.CAN.BC.Electricity.Utility Generation.Shoulder Load,2050,Biomass,0.06435717
+CIMS.CAN.BC.Electricity.Utility Generation.Shoulder Load,2050,Hydro Reservoir,0.88143403
+CIMS.CAN.BC.Electricity.Utility Generation.Shoulder Load,2050,Natural Gas CC,0.05416923
+CIMS.CAN.BC.Electricity.Utility Generation.Shoulder Load,2050,Natural Gas SC,0.00003958
+CIMS.CAN.BC.Electricity.Utility Generation.Base Load,2050,Biomass,0.03864043
+CIMS.CAN.BC.Electricity.Utility Generation.Base Load,2050,Hydro Reservoir,0.52921825
+CIMS.CAN.BC.Electricity.Utility Generation.Base Load,2050,Natural Gas CC,0.03252353
+CIMS.CAN.BC.Electricity.Utility Generation.Base Load,2050,Natural Gas SC,0.00002376
+CIMS.CAN.BC.Electricity.Utility Generation.Base Load,2050,Solar PV,0.09837193
+CIMS.CAN.BC.Electricity.Utility Generation.Base Load,2050,Wind Onshore,0.30122211
+CIMS.CAN.MB.Electricity.Utility Generation.Peak Load,2005,Heavy Fuel Oil,0.00022725
+CIMS.CAN.MB.Electricity.Utility Generation.Peak Load,2005,Hydro Reservoir,0.99863133
+CIMS.CAN.MB.Electricity.Utility Generation.Peak Load,2005,Natural Gas SC,0.00114142
+CIMS.CAN.MB.Electricity.Utility Generation.Shoulder Load,2005,Biomass,0.00076802
+CIMS.CAN.MB.Electricity.Utility Generation.Shoulder Load,2005,Heavy Fuel Oil,0.00022443
+CIMS.CAN.MB.Electricity.Utility Generation.Shoulder Load,2005,Hydro Reservoir,0.98626697
+CIMS.CAN.MB.Electricity.Utility Generation.Shoulder Load,2005,Natural Gas CC,0.00112729
+CIMS.CAN.MB.Electricity.Utility Generation.Shoulder Load,2005,Thermal Coal,0.01161329
+CIMS.CAN.MB.Electricity.Utility Generation.Base Load,2005,Biomass,0.00076636
+CIMS.CAN.MB.Electricity.Utility Generation.Base Load,2005,Heavy Fuel Oil,0.00022395
+CIMS.CAN.MB.Electricity.Utility Generation.Base Load,2005,Hydro Reservoir,0.98413768
+CIMS.CAN.MB.Electricity.Utility Generation.Base Load,2005,Natural Gas CC,0.00112486
+CIMS.CAN.MB.Electricity.Utility Generation.Base Load,2005,Thermal Coal,0.01158821
+CIMS.CAN.MB.Electricity.Utility Generation.Base Load,2005,Wind Onshore,0.00215893
+CIMS.CAN.MB.Electricity.Utility Generation.Peak Load,2010,Heavy Fuel Oil,0.00007114
+CIMS.CAN.MB.Electricity.Utility Generation.Peak Load,2010,Hydro Reservoir,0.99696355
+CIMS.CAN.MB.Electricity.Utility Generation.Peak Load,2010,Natural Gas SC,0.00296531
+CIMS.CAN.MB.Electricity.Utility Generation.Shoulder Load,2010,Heavy Fuel Oil,0.00007114
+CIMS.CAN.MB.Electricity.Utility Generation.Shoulder Load,2010,Hydro Reservoir,0.99696355
+CIMS.CAN.MB.Electricity.Utility Generation.Shoulder Load,2010,Natural Gas CC,0.00296531
+CIMS.CAN.MB.Electricity.Utility Generation.Base Load,2010,Heavy Fuel Oil,0.00007005
+CIMS.CAN.MB.Electricity.Utility Generation.Base Load,2010,Hydro Reservoir,0.98167417
+CIMS.CAN.MB.Electricity.Utility Generation.Base Load,2010,Natural Gas CC,0.00291983
+CIMS.CAN.MB.Electricity.Utility Generation.Base Load,2010,Wind Onshore,0.01533595
+CIMS.CAN.MB.Electricity.Utility Generation.Peak Load,2015,Heavy Fuel Oil,0.00016674
+CIMS.CAN.MB.Electricity.Utility Generation.Peak Load,2015,Hydro Reservoir,0.99641329
+CIMS.CAN.MB.Electricity.Utility Generation.Peak Load,2015,Natural Gas SC,0.00341997
+CIMS.CAN.MB.Electricity.Utility Generation.Shoulder Load,2015,Biomass,0.00243501
+CIMS.CAN.MB.Electricity.Utility Generation.Shoulder Load,2015,Heavy Fuel Oil,0.00016633
+CIMS.CAN.MB.Electricity.Utility Generation.Shoulder Load,2015,Hydro Reservoir,0.99398702
+CIMS.CAN.MB.Electricity.Utility Generation.Shoulder Load,2015,Natural Gas CC,0.00341164
+CIMS.CAN.MB.Electricity.Utility Generation.Base Load,2015,Biomass,0.00234265
+CIMS.CAN.MB.Electricity.Utility Generation.Base Load,2015,Heavy Fuel Oil,0.00016002
+CIMS.CAN.MB.Electricity.Utility Generation.Base Load,2015,Hydro Reservoir,0.95628551
+CIMS.CAN.MB.Electricity.Utility Generation.Base Load,2015,Natural Gas CC,0.00328224
+CIMS.CAN.MB.Electricity.Utility Generation.Base Load,2015,Wind Onshore,0.03792957
+CIMS.CAN.MB.Electricity.Utility Generation.Peak Load,2020,Heavy Fuel Oil,0.00072923
+CIMS.CAN.MB.Electricity.Utility Generation.Peak Load,2020,Hydro Reservoir,0.99875393
+CIMS.CAN.MB.Electricity.Utility Generation.Peak Load,2020,Natural Gas SC,0.00051684
+CIMS.CAN.MB.Electricity.Utility Generation.Shoulder Load,2020,Biomass,0.00238877
+CIMS.CAN.MB.Electricity.Utility Generation.Shoulder Load,2020,Heavy Fuel Oil,0.00072749
+CIMS.CAN.MB.Electricity.Utility Generation.Shoulder Load,2020,Hydro Reservoir,0.99636813
+CIMS.CAN.MB.Electricity.Utility Generation.Shoulder Load,2020,Natural Gas CC,0.00051560
+CIMS.CAN.MB.Electricity.Utility Generation.Base Load,2020,Biomass,0.00229548
+CIMS.CAN.MB.Electricity.Utility Generation.Base Load,2020,Heavy Fuel Oil,0.00069908
+CIMS.CAN.MB.Electricity.Utility Generation.Base Load,2020,Hydro Reservoir,0.95745285
+CIMS.CAN.MB.Electricity.Utility Generation.Base Load,2020,Natural Gas CC,0.00049546
+CIMS.CAN.MB.Electricity.Utility Generation.Base Load,2020,Solar PV,0.00030821
+CIMS.CAN.MB.Electricity.Utility Generation.Base Load,2020,Wind Onshore,0.03874892
+CIMS.CAN.MB.Electricity.Utility Generation.Peak Load,2025,Hydro Reservoir,0.99762852
+CIMS.CAN.MB.Electricity.Utility Generation.Peak Load,2025,Natural Gas SC,0.00237148
+CIMS.CAN.MB.Electricity.Utility Generation.Shoulder Load,2025,Hydro Reservoir,0.99762852
+CIMS.CAN.MB.Electricity.Utility Generation.Shoulder Load,2025,Natural Gas CC,0.00237148
+CIMS.CAN.MB.Electricity.Utility Generation.Base Load,2025,Hydro Reservoir,0.95425914
+CIMS.CAN.MB.Electricity.Utility Generation.Base Load,2025,Natural Gas CC,0.00226839
+CIMS.CAN.MB.Electricity.Utility Generation.Base Load,2025,Solar PV,0.00362514
+CIMS.CAN.MB.Electricity.Utility Generation.Base Load,2025,Wind Onshore,0.03984733
+CIMS.CAN.MB.Electricity.Utility Generation.Peak Load,2030,Heavy Fuel Oil,0.00005421
+CIMS.CAN.MB.Electricity.Utility Generation.Peak Load,2030,Hydro Reservoir,0.99727387
+CIMS.CAN.MB.Electricity.Utility Generation.Peak Load,2030,Natural Gas SC,0.00267192
+CIMS.CAN.MB.Electricity.Utility Generation.Shoulder Load,2030,Biomass,0.00006866
+CIMS.CAN.MB.Electricity.Utility Generation.Shoulder Load,2030,Heavy Fuel Oil,0.00005421
+CIMS.CAN.MB.Electricity.Utility Generation.Shoulder Load,2030,Hydro Reservoir,0.99720539
+CIMS.CAN.MB.Electricity.Utility Generation.Shoulder Load,2030,Natural Gas CC,0.00267174
+CIMS.CAN.MB.Electricity.Utility Generation.Base Load,2030,Biomass,0.00006543
+CIMS.CAN.MB.Electricity.Utility Generation.Base Load,2030,Heavy Fuel Oil,0.00005165
+CIMS.CAN.MB.Electricity.Utility Generation.Base Load,2030,Hydro Reservoir,0.95020146
+CIMS.CAN.MB.Electricity.Utility Generation.Base Load,2030,Natural Gas CC,0.00254580
+CIMS.CAN.MB.Electricity.Utility Generation.Base Load,2030,Solar PV,0.00616142
+CIMS.CAN.MB.Electricity.Utility Generation.Base Load,2030,Wind Onshore,0.04097425
+CIMS.CAN.MB.Electricity.Utility Generation.Peak Load,2035,Hydro Reservoir,0.99925945
+CIMS.CAN.MB.Electricity.Utility Generation.Peak Load,2035,Natural Gas SC,0.00074055
+CIMS.CAN.MB.Electricity.Utility Generation.Shoulder Load,2035,Biomass,0.00000443
+CIMS.CAN.MB.Electricity.Utility Generation.Shoulder Load,2035,Hydro Reservoir,0.99925502
+CIMS.CAN.MB.Electricity.Utility Generation.Shoulder Load,2035,Natural Gas CC,0.00074055
+CIMS.CAN.MB.Electricity.Utility Generation.Base Load,2035,Biomass,0.00000419
+CIMS.CAN.MB.Electricity.Utility Generation.Base Load,2035,Hydro Reservoir,0.94412796
+CIMS.CAN.MB.Electricity.Utility Generation.Base Load,2035,Natural Gas CC,0.00069969
+CIMS.CAN.MB.Electricity.Utility Generation.Base Load,2035,Solar PV,0.00840621
+CIMS.CAN.MB.Electricity.Utility Generation.Base Load,2035,Wind Onshore,0.04676195
+CIMS.CAN.MB.Electricity.Utility Generation.Peak Load,2040,Hydro Reservoir,0.99876934
+CIMS.CAN.MB.Electricity.Utility Generation.Peak Load,2040,Natural Gas SC,0.00123066
+CIMS.CAN.MB.Electricity.Utility Generation.Shoulder Load,2040,Hydro Reservoir,0.99876934
+CIMS.CAN.MB.Electricity.Utility Generation.Shoulder Load,2040,Natural Gas CC,0.00123066
+CIMS.CAN.MB.Electricity.Utility Generation.Base Load,2040,Hydro Reservoir,0.93670953
+CIMS.CAN.MB.Electricity.Utility Generation.Base Load,2040,Natural Gas CC,0.00115419
+CIMS.CAN.MB.Electricity.Utility Generation.Base Load,2040,Solar PV,0.00970380
+CIMS.CAN.MB.Electricity.Utility Generation.Base Load,2040,Wind Onshore,0.05243248
+CIMS.CAN.MB.Electricity.Utility Generation.Peak Load,2045,Hydro Reservoir,0.99923545
+CIMS.CAN.MB.Electricity.Utility Generation.Peak Load,2045,Natural Gas SC,0.00076455
+CIMS.CAN.MB.Electricity.Utility Generation.Shoulder Load,2045,Biomass,0.00002564
+CIMS.CAN.MB.Electricity.Utility Generation.Shoulder Load,2045,Hydro Reservoir,0.99920983
+CIMS.CAN.MB.Electricity.Utility Generation.Shoulder Load,2045,Natural Gas CC,0.00076453
+CIMS.CAN.MB.Electricity.Utility Generation.Base Load,2045,Biomass,0.00002397
+CIMS.CAN.MB.Electricity.Utility Generation.Base Load,2045,Hydro Reservoir,0.93412840
+CIMS.CAN.MB.Electricity.Utility Generation.Base Load,2045,Natural Gas CC,0.00071473
+CIMS.CAN.MB.Electricity.Utility Generation.Base Load,2045,Solar PV,0.01174222
+CIMS.CAN.MB.Electricity.Utility Generation.Base Load,2045,Wind Onshore,0.05339068
+CIMS.CAN.MB.Electricity.Utility Generation.Peak Load,2050,Hydro Reservoir,0.98665522
+CIMS.CAN.MB.Electricity.Utility Generation.Peak Load,2050,Natural Gas SC,0.01334478
+CIMS.CAN.MB.Electricity.Utility Generation.Shoulder Load,2050,Biomass,0.00176536
+CIMS.CAN.MB.Electricity.Utility Generation.Shoulder Load,2050,Hydro Reservoir,0.98491342
+CIMS.CAN.MB.Electricity.Utility Generation.Shoulder Load,2050,Natural Gas CC,0.01332122
+CIMS.CAN.MB.Electricity.Utility Generation.Base Load,2050,Biomass,0.00164951
+CIMS.CAN.MB.Electricity.Utility Generation.Base Load,2050,Hydro Reservoir,0.92028176
+CIMS.CAN.MB.Electricity.Utility Generation.Base Load,2050,Natural Gas CC,0.01244706
+CIMS.CAN.MB.Electricity.Utility Generation.Base Load,2050,Solar PV,0.01373395
+CIMS.CAN.MB.Electricity.Utility Generation.Base Load,2050,Wind Onshore,0.05188772
+CIMS.CAN.NB.Electricity.Utility Generation.Peak Load,2005,Heavy Fuel Oil,0.38223825
+CIMS.CAN.NB.Electricity.Utility Generation.Peak Load,2005,Hydro Reservoir,0.40885171
+CIMS.CAN.NB.Electricity.Utility Generation.Peak Load,2005,Natural Gas SC,0.20891004
+CIMS.CAN.NB.Electricity.Utility Generation.Shoulder Load,2005,Biomass,0.04861441
+CIMS.CAN.NB.Electricity.Utility Generation.Shoulder Load,2005,Heavy Fuel Oil,0.26918934
+CIMS.CAN.NB.Electricity.Utility Generation.Shoulder Load,2005,Hydro Reservoir,0.28793174
+CIMS.CAN.NB.Electricity.Utility Generation.Shoulder Load,2005,Natural Gas CC,0.14712383
+CIMS.CAN.NB.Electricity.Utility Generation.Shoulder Load,2005,Thermal Coal,0.24714068
+CIMS.CAN.NB.Electricity.Utility Generation.Base Load,2005,Biomass,0.03034560
+CIMS.CAN.NB.Electricity.Utility Generation.Base Load,2005,Heavy Fuel Oil,0.16803069
+CIMS.CAN.NB.Electricity.Utility Generation.Base Load,2005,Hydro Reservoir,0.17972989
+CIMS.CAN.NB.Electricity.Utility Generation.Base Load,2005,Natural Gas CC,0.09183617
+CIMS.CAN.NB.Electricity.Utility Generation.Base Load,2005,Nuclear,0.37578995
+CIMS.CAN.NB.Electricity.Utility Generation.Base Load,2005,Thermal Coal,0.15426770
+CIMS.CAN.NB.Electricity.Utility Generation.Peak Load,2010,Heavy Fuel Oil,0.32202050
+CIMS.CAN.NB.Electricity.Utility Generation.Peak Load,2010,Hydro Reservoir,0.42059178
+CIMS.CAN.NB.Electricity.Utility Generation.Peak Load,2010,Natural Gas SC,0.25738772
+CIMS.CAN.NB.Electricity.Utility Generation.Shoulder Load,2010,Biomass,0.05629804
+CIMS.CAN.NB.Electricity.Utility Generation.Shoulder Load,2010,Heavy Fuel Oil,0.23236378
+CIMS.CAN.NB.Electricity.Utility Generation.Shoulder Load,2010,Hydro Reservoir,0.30349091
+CIMS.CAN.NB.Electricity.Utility Generation.Shoulder Load,2010,Natural Gas CC,0.18572601
+CIMS.CAN.NB.Electricity.Utility Generation.Shoulder Load,2010,Thermal Coal,0.22212126
+CIMS.CAN.NB.Electricity.Utility Generation.Base Load,2010,Biomass,0.05334566
+CIMS.CAN.NB.Electricity.Utility Generation.Base Load,2010,Heavy Fuel Oil,0.22017817
+CIMS.CAN.NB.Electricity.Utility Generation.Base Load,2010,Hydro Reservoir,0.28757525
+CIMS.CAN.NB.Electricity.Utility Generation.Base Load,2010,Natural Gas CC,0.17598618
+CIMS.CAN.NB.Electricity.Utility Generation.Base Load,2010,Thermal Coal,0.21047278
+CIMS.CAN.NB.Electricity.Utility Generation.Base Load,2010,Wind Onshore,0.05244197
+CIMS.CAN.NB.Electricity.Utility Generation.Peak Load,2015,Heavy Fuel Oil,0.15667353
+CIMS.CAN.NB.Electricity.Utility Generation.Peak Load,2015,Hydro Reservoir,0.38300702
+CIMS.CAN.NB.Electricity.Utility Generation.Peak Load,2015,Natural Gas SC,0.46031945
+CIMS.CAN.NB.Electricity.Utility Generation.Shoulder Load,2015,Biomass,0.03695122
+CIMS.CAN.NB.Electricity.Utility Generation.Shoulder Load,2015,Heavy Fuel Oil,0.11839209
+CIMS.CAN.NB.Electricity.Utility Generation.Shoulder Load,2015,Hydro Reservoir,0.28942351
+CIMS.CAN.NB.Electricity.Utility Generation.Shoulder Load,2015,Natural Gas CC,0.34784551
+CIMS.CAN.NB.Electricity.Utility Generation.Shoulder Load,2015,Thermal Coal,0.20738768
+CIMS.CAN.NB.Electricity.Utility Generation.Base Load,2015,Biomass,0.01669066
+CIMS.CAN.NB.Electricity.Utility Generation.Base Load,2015,Heavy Fuel Oil,0.05347705
+CIMS.CAN.NB.Electricity.Utility Generation.Base Load,2015,Hydro Reservoir,0.13073098
+CIMS.CAN.NB.Electricity.Utility Generation.Base Load,2015,Natural Gas CC,0.15711987
+CIMS.CAN.NB.Electricity.Utility Generation.Base Load,2015,Nuclear,0.46262873
+CIMS.CAN.NB.Electricity.Utility Generation.Base Load,2015,Thermal Coal,0.09367586
+CIMS.CAN.NB.Electricity.Utility Generation.Base Load,2015,Wind Onshore,0.08567685
+CIMS.CAN.NB.Electricity.Utility Generation.Peak Load,2020,Heavy Fuel Oil,0.02700626
+CIMS.CAN.NB.Electricity.Utility Generation.Peak Load,2020,Hydro Reservoir,0.64882078
+CIMS.CAN.NB.Electricity.Utility Generation.Peak Load,2020,Natural Gas SC,0.32417296
+CIMS.CAN.NB.Electricity.Utility Generation.Shoulder Load,2020,Biomass,0.09534629
+CIMS.CAN.NB.Electricity.Utility Generation.Shoulder Load,2020,Heavy Fuel Oil,0.01662249
+CIMS.CAN.NB.Electricity.Utility Generation.Shoulder Load,2020,Hydro Reservoir,0.39935253
+CIMS.CAN.NB.Electricity.Utility Generation.Shoulder Load,2020,Natural Gas CC,0.19953013
+CIMS.CAN.NB.Electricity.Utility Generation.Shoulder Load,2020,Thermal Coal,0.28914856
+CIMS.CAN.NB.Electricity.Utility Generation.Base Load,2020,Biomass,0.02902533
+CIMS.CAN.NB.Electricity.Utility Generation.Base Load,2020,Heavy Fuel Oil,0.00506022
+CIMS.CAN.NB.Electricity.Utility Generation.Base Load,2020,Hydro Reservoir,0.12157096
+CIMS.CAN.NB.Electricity.Utility Generation.Base Load,2020,Natural Gas CC,0.06074099
+CIMS.CAN.NB.Electricity.Utility Generation.Base Load,2020,Nuclear,0.58577746
+CIMS.CAN.NB.Electricity.Utility Generation.Base Load,2020,Solar PV,0.00017076
+CIMS.CAN.NB.Electricity.Utility Generation.Base Load,2020,Thermal Coal,0.08802265
+CIMS.CAN.NB.Electricity.Utility Generation.Base Load,2020,Wind Onshore,0.10963161
+CIMS.CAN.NB.Electricity.Utility Generation.Peak Load,2025,Heavy Fuel Oil,0.06072833
+CIMS.CAN.NB.Electricity.Utility Generation.Peak Load,2025,Hydro Reservoir,0.51188429
+CIMS.CAN.NB.Electricity.Utility Generation.Peak Load,2025,Natural Gas SC,0.42738738
+CIMS.CAN.NB.Electricity.Utility Generation.Shoulder Load,2025,Biomass,0.01521745
+CIMS.CAN.NB.Electricity.Utility Generation.Shoulder Load,2025,Heavy Fuel Oil,0.03851423
+CIMS.CAN.NB.Electricity.Utility Generation.Shoulder Load,2025,Hydro Reservoir,0.32463977
+CIMS.CAN.NB.Electricity.Utility Generation.Shoulder Load,2025,Natural Gas CC,0.27105138
+CIMS.CAN.NB.Electricity.Utility Generation.Shoulder Load,2025,Thermal Coal,0.35057716
+CIMS.CAN.NB.Electricity.Utility Generation.Base Load,2025,Biomass,0.00504380
+CIMS.CAN.NB.Electricity.Utility Generation.Base Load,2025,Heavy Fuel Oil,0.01276548
+CIMS.CAN.NB.Electricity.Utility Generation.Base Load,2025,Hydro Reservoir,0.10760135
+CIMS.CAN.NB.Electricity.Utility Generation.Base Load,2025,Natural Gas CC,0.08983956
+CIMS.CAN.NB.Electricity.Utility Generation.Base Load,2025,Nuclear,0.53505806
+CIMS.CAN.NB.Electricity.Utility Generation.Base Load,2025,Solar PV,0.00297966
+CIMS.CAN.NB.Electricity.Utility Generation.Base Load,2025,Thermal Coal,0.11619825
+CIMS.CAN.NB.Electricity.Utility Generation.Base Load,2025,Wind Onshore,0.13051384
+CIMS.CAN.NB.Electricity.Utility Generation.Peak Load,2030,Hydro Reservoir,0.84432750
+CIMS.CAN.NB.Electricity.Utility Generation.Peak Load,2030,Natural Gas SC,0.15567250
+CIMS.CAN.NB.Electricity.Utility Generation.Shoulder Load,2030,Biomass,0.05936498
+CIMS.CAN.NB.Electricity.Utility Generation.Shoulder Load,2030,Hydro Reservoir,0.47929395
+CIMS.CAN.NB.Electricity.Utility Generation.Shoulder Load,2030,Natural Gas CC,0.08836961
+CIMS.CAN.NB.Electricity.Utility Generation.Shoulder Load,2030,Thermal Coal,0.37297146
+CIMS.CAN.NB.Electricity.Utility Generation.Base Load,2030,Biomass,0.01007455
+CIMS.CAN.NB.Electricity.Utility Generation.Base Load,2030,Hydro Reservoir,0.08133874
+CIMS.CAN.NB.Electricity.Utility Generation.Base Load,2030,Natural Gas CC,0.01499679
+CIMS.CAN.NB.Electricity.Utility Generation.Base Load,2030,Nuclear,0.53869486
+CIMS.CAN.NB.Electricity.Utility Generation.Base Load,2030,Solar PV,0.00690091
+CIMS.CAN.NB.Electricity.Utility Generation.Base Load,2030,Thermal Coal,0.06329525
+CIMS.CAN.NB.Electricity.Utility Generation.Base Load,2030,Wind Onshore,0.28469890
+CIMS.CAN.NB.Electricity.Utility Generation.Peak Load,2035,Hydro Reservoir,0.79145589
+CIMS.CAN.NB.Electricity.Utility Generation.Peak Load,2035,Natural Gas SC,0.20854411
+CIMS.CAN.NB.Electricity.Utility Generation.Shoulder Load,2035,Biomass,0.15365296
+CIMS.CAN.NB.Electricity.Utility Generation.Shoulder Load,2035,Hydro Reservoir,0.66254314
+CIMS.CAN.NB.Electricity.Utility Generation.Shoulder Load,2035,Natural Gas CC,0.18380390
+CIMS.CAN.NB.Electricity.Utility Generation.Base Load,2035,Nuclear,0.70357159
+CIMS.CAN.NB.Electricity.Utility Generation.Base Load,2035,Solar PV,0.01080207
+CIMS.CAN.NB.Electricity.Utility Generation.Base Load,2035,Wind Onshore,0.28562633
+CIMS.CAN.NB.Electricity.Utility Generation.Peak Load,2040,Heavy Fuel Oil,0.02728622
+CIMS.CAN.NB.Electricity.Utility Generation.Peak Load,2040,Hydro Reservoir,0.94881086
+CIMS.CAN.NB.Electricity.Utility Generation.Peak Load,2040,Natural Gas SC,0.02390292
+CIMS.CAN.NB.Electricity.Utility Generation.Shoulder Load,2040,Biomass,0.31919306
+CIMS.CAN.NB.Electricity.Utility Generation.Shoulder Load,2040,Heavy Fuel Oil,0.01534973
+CIMS.CAN.NB.Electricity.Utility Generation.Shoulder Load,2040,Hydro Reservoir,0.53374900
+CIMS.CAN.NB.Electricity.Utility Generation.Shoulder Load,2040,Natural Gas CC,0.13170820
+CIMS.CAN.NB.Electricity.Utility Generation.Base Load,2040,Nuclear,0.71271901
+CIMS.CAN.NB.Electricity.Utility Generation.Base Load,2040,Solar PV,0.01398468
+CIMS.CAN.NB.Electricity.Utility Generation.Base Load,2040,Wind Onshore,0.27329631
+CIMS.CAN.NB.Electricity.Utility Generation.Peak Load,2045,Heavy Fuel Oil,0.00266665
+CIMS.CAN.NB.Electricity.Utility Generation.Peak Load,2045,Hydro Reservoir,0.94760425
+CIMS.CAN.NB.Electricity.Utility Generation.Peak Load,2045,Natural Gas SC,0.04972910
+CIMS.CAN.NB.Electricity.Utility Generation.Shoulder Load,2045,Biomass,0.05103368
+CIMS.CAN.NB.Electricity.Utility Generation.Shoulder Load,2045,Heavy Fuel Oil,0.00179895
+CIMS.CAN.NB.Electricity.Utility Generation.Shoulder Load,2045,Hydro Reservoir,0.63926359
+CIMS.CAN.NB.Electricity.Utility Generation.Shoulder Load,2045,Natural Gas CC,0.30790378
+CIMS.CAN.NB.Electricity.Utility Generation.Base Load,2045,Nuclear,0.62315466
+CIMS.CAN.NB.Electricity.Utility Generation.Base Load,2045,Solar PV,0.01628551
+CIMS.CAN.NB.Electricity.Utility Generation.Base Load,2045,Wind Onshore,0.36055983
+CIMS.CAN.NB.Electricity.Utility Generation.Peak Load,2050,Heavy Fuel Oil,0.00281114
+CIMS.CAN.NB.Electricity.Utility Generation.Peak Load,2050,Hydro Reservoir,0.76812594
+CIMS.CAN.NB.Electricity.Utility Generation.Peak Load,2050,Natural Gas SC,0.22906292
+CIMS.CAN.NB.Electricity.Utility Generation.Shoulder Load,2050,Biomass,0.08287990
+CIMS.CAN.NB.Electricity.Utility Generation.Shoulder Load,2050,Heavy Fuel Oil,0.00224844
+CIMS.CAN.NB.Electricity.Utility Generation.Shoulder Load,2050,Hydro Reservoir,0.61437023
+CIMS.CAN.NB.Electricity.Utility Generation.Shoulder Load,2050,Natural Gas CC,0.30050143
+CIMS.CAN.NB.Electricity.Utility Generation.Base Load,2050,Nuclear,0.57719453
+CIMS.CAN.NB.Electricity.Utility Generation.Base Load,2050,Solar PV,0.01966511
+CIMS.CAN.NB.Electricity.Utility Generation.Base Load,2050,Wind Onshore,0.40314035
+CIMS.CAN.NL.Electricity.Utility Generation.Peak Load,2005,Heavy Fuel Oil,0.03086906
+CIMS.CAN.NL.Electricity.Utility Generation.Peak Load,2005,Hydro Reservoir,0.96281940
+CIMS.CAN.NL.Electricity.Utility Generation.Peak Load,2005,Natural Gas SC,0.00631155
+CIMS.CAN.NL.Electricity.Utility Generation.Shoulder Load,2005,Heavy Fuel Oil,0.03086906
+CIMS.CAN.NL.Electricity.Utility Generation.Shoulder Load,2005,Hydro Reservoir,0.96281940
+CIMS.CAN.NL.Electricity.Utility Generation.Shoulder Load,2005,Natural Gas CC,0.00631155
+CIMS.CAN.NL.Electricity.Utility Generation.Base Load,2005,Heavy Fuel Oil,0.03086906
+CIMS.CAN.NL.Electricity.Utility Generation.Base Load,2005,Hydro Reservoir,0.96281940
+CIMS.CAN.NL.Electricity.Utility Generation.Base Load,2005,Natural Gas CC,0.00631155
+CIMS.CAN.NL.Electricity.Utility Generation.Peak Load,2010,Heavy Fuel Oil,0.02436421
+CIMS.CAN.NL.Electricity.Utility Generation.Peak Load,2010,Hydro Reservoir,0.96473851
+CIMS.CAN.NL.Electricity.Utility Generation.Peak Load,2010,Natural Gas SC,0.01089727
+CIMS.CAN.NL.Electricity.Utility Generation.Shoulder Load,2010,Heavy Fuel Oil,0.02436421
+CIMS.CAN.NL.Electricity.Utility Generation.Shoulder Load,2010,Hydro Reservoir,0.96473851
+CIMS.CAN.NL.Electricity.Utility Generation.Shoulder Load,2010,Natural Gas CC,0.01089727
+CIMS.CAN.NL.Electricity.Utility Generation.Base Load,2010,Heavy Fuel Oil,0.02422881
+CIMS.CAN.NL.Electricity.Utility Generation.Base Load,2010,Hydro Reservoir,0.95937678
+CIMS.CAN.NL.Electricity.Utility Generation.Base Load,2010,Natural Gas CC,0.01083671
+CIMS.CAN.NL.Electricity.Utility Generation.Base Load,2010,Wind Onshore,0.00555770
+CIMS.CAN.NL.Electricity.Utility Generation.Peak Load,2015,Heavy Fuel Oil,0.04015749
+CIMS.CAN.NL.Electricity.Utility Generation.Peak Load,2015,Hydro Reservoir,0.95442613
+CIMS.CAN.NL.Electricity.Utility Generation.Peak Load,2015,Natural Gas SC,0.00541639
+CIMS.CAN.NL.Electricity.Utility Generation.Shoulder Load,2015,Heavy Fuel Oil,0.04015749
+CIMS.CAN.NL.Electricity.Utility Generation.Shoulder Load,2015,Hydro Reservoir,0.95442613
+CIMS.CAN.NL.Electricity.Utility Generation.Shoulder Load,2015,Natural Gas CC,0.00541639
+CIMS.CAN.NL.Electricity.Utility Generation.Base Load,2015,Heavy Fuel Oil,0.03994677
+CIMS.CAN.NL.Electricity.Utility Generation.Base Load,2015,Hydro Reservoir,0.94941790
+CIMS.CAN.NL.Electricity.Utility Generation.Base Load,2015,Natural Gas CC,0.00538796
+CIMS.CAN.NL.Electricity.Utility Generation.Base Load,2015,Wind Onshore,0.00524737
+CIMS.CAN.NL.Electricity.Utility Generation.Peak Load,2020,Heavy Fuel Oil,0.03035062
+CIMS.CAN.NL.Electricity.Utility Generation.Peak Load,2020,Hydro Reservoir,0.96321471
+CIMS.CAN.NL.Electricity.Utility Generation.Peak Load,2020,Natural Gas SC,0.00643467
+CIMS.CAN.NL.Electricity.Utility Generation.Shoulder Load,2020,Biomass,0.00092474
+CIMS.CAN.NL.Electricity.Utility Generation.Shoulder Load,2020,Heavy Fuel Oil,0.03032255
+CIMS.CAN.NL.Electricity.Utility Generation.Shoulder Load,2020,Hydro Reservoir,0.96232399
+CIMS.CAN.NL.Electricity.Utility Generation.Shoulder Load,2020,Natural Gas CC,0.00642872
+CIMS.CAN.NL.Electricity.Utility Generation.Base Load,2020,Biomass,0.00091949
+CIMS.CAN.NL.Electricity.Utility Generation.Base Load,2020,Heavy Fuel Oil,0.03015038
+CIMS.CAN.NL.Electricity.Utility Generation.Base Load,2020,Hydro Reservoir,0.95685991
+CIMS.CAN.NL.Electricity.Utility Generation.Base Load,2020,Natural Gas CC,0.00639221
+CIMS.CAN.NL.Electricity.Utility Generation.Base Load,2020,Solar PV,0.00003632
+CIMS.CAN.NL.Electricity.Utility Generation.Base Load,2020,Wind Onshore,0.00564169
+CIMS.CAN.NL.Electricity.Utility Generation.Peak Load,2025,Heavy Fuel Oil,0.02923941
+CIMS.CAN.NL.Electricity.Utility Generation.Peak Load,2025,Hydro Reservoir,0.96647397
+CIMS.CAN.NL.Electricity.Utility Generation.Peak Load,2025,Natural Gas SC,0.00428661
+CIMS.CAN.NL.Electricity.Utility Generation.Shoulder Load,2025,Biomass,0.00112464
+CIMS.CAN.NL.Electricity.Utility Generation.Shoulder Load,2025,Heavy Fuel Oil,0.02920653
+CIMS.CAN.NL.Electricity.Utility Generation.Shoulder Load,2025,Hydro Reservoir,0.96538704
+CIMS.CAN.NL.Electricity.Utility Generation.Shoulder Load,2025,Natural Gas CC,0.00428179
+CIMS.CAN.NL.Electricity.Utility Generation.Base Load,2025,Biomass,0.00111687
+CIMS.CAN.NL.Electricity.Utility Generation.Base Load,2025,Heavy Fuel Oil,0.02900479
+CIMS.CAN.NL.Electricity.Utility Generation.Base Load,2025,Hydro Reservoir,0.95871864
+CIMS.CAN.NL.Electricity.Utility Generation.Base Load,2025,Natural Gas CC,0.00425221
+CIMS.CAN.NL.Electricity.Utility Generation.Base Load,2025,Solar PV,0.00025022
+CIMS.CAN.NL.Electricity.Utility Generation.Base Load,2025,Wind Onshore,0.00665727
+CIMS.CAN.NL.Electricity.Utility Generation.Peak Load,2030,Heavy Fuel Oil,0.02484957
+CIMS.CAN.NL.Electricity.Utility Generation.Peak Load,2030,Hydro Reservoir,0.97051904
+CIMS.CAN.NL.Electricity.Utility Generation.Peak Load,2030,Natural Gas SC,0.00463140
+CIMS.CAN.NL.Electricity.Utility Generation.Shoulder Load,2030,Biomass,0.00126835
+CIMS.CAN.NL.Electricity.Utility Generation.Shoulder Load,2030,Heavy Fuel Oil,0.02481805
+CIMS.CAN.NL.Electricity.Utility Generation.Shoulder Load,2030,Hydro Reservoir,0.96928808
+CIMS.CAN.NL.Electricity.Utility Generation.Shoulder Load,2030,Natural Gas CC,0.00462552
+CIMS.CAN.NL.Electricity.Utility Generation.Base Load,2030,Biomass,0.00096109
+CIMS.CAN.NL.Electricity.Utility Generation.Base Load,2030,Heavy Fuel Oil,0.01880584
+CIMS.CAN.NL.Electricity.Utility Generation.Base Load,2030,Hydro Reservoir,0.73447648
+CIMS.CAN.NL.Electricity.Utility Generation.Base Load,2030,Natural Gas CC,0.00350498
+CIMS.CAN.NL.Electricity.Utility Generation.Base Load,2030,Solar PV,0.01170569
+CIMS.CAN.NL.Electricity.Utility Generation.Base Load,2030,Wind Onshore,0.23054592
+CIMS.CAN.NL.Electricity.Utility Generation.Peak Load,2035,Heavy Fuel Oil,0.00283252
+CIMS.CAN.NL.Electricity.Utility Generation.Peak Load,2035,Hydro Reservoir,0.99301756
+CIMS.CAN.NL.Electricity.Utility Generation.Peak Load,2035,Natural Gas SC,0.00414992
+CIMS.CAN.NL.Electricity.Utility Generation.Shoulder Load,2035,Biomass,0.00014269
+CIMS.CAN.NL.Electricity.Utility Generation.Shoulder Load,2035,Heavy Fuel Oil,0.00283212
+CIMS.CAN.NL.Electricity.Utility Generation.Shoulder Load,2035,Hydro Reservoir,0.99287586
+CIMS.CAN.NL.Electricity.Utility Generation.Shoulder Load,2035,Natural Gas CC,0.00414933
+CIMS.CAN.NL.Electricity.Utility Generation.Base Load,2035,Biomass,0.00007552
+CIMS.CAN.NL.Electricity.Utility Generation.Base Load,2035,Heavy Fuel Oil,0.00149880
+CIMS.CAN.NL.Electricity.Utility Generation.Base Load,2035,Hydro Reservoir,0.52544540
+CIMS.CAN.NL.Electricity.Utility Generation.Base Load,2035,Natural Gas CC,0.00219589
+CIMS.CAN.NL.Electricity.Utility Generation.Base Load,2035,Solar PV,0.00664065
+CIMS.CAN.NL.Electricity.Utility Generation.Base Load,2035,Wind Onshore,0.46414374
+CIMS.CAN.NL.Electricity.Utility Generation.Peak Load,2040,Heavy Fuel Oil,0.00388549
+CIMS.CAN.NL.Electricity.Utility Generation.Peak Load,2040,Hydro Reservoir,0.99255818
+CIMS.CAN.NL.Electricity.Utility Generation.Peak Load,2040,Natural Gas SC,0.00355633
+CIMS.CAN.NL.Electricity.Utility Generation.Shoulder Load,2040,Biomass,0.00032146
+CIMS.CAN.NL.Electricity.Utility Generation.Shoulder Load,2040,Heavy Fuel Oil,0.00388424
+CIMS.CAN.NL.Electricity.Utility Generation.Shoulder Load,2040,Hydro Reservoir,0.99223911
+CIMS.CAN.NL.Electricity.Utility Generation.Shoulder Load,2040,Natural Gas CC,0.00355519
+CIMS.CAN.NL.Electricity.Utility Generation.Base Load,2040,Biomass,0.00015443
+CIMS.CAN.NL.Electricity.Utility Generation.Base Load,2040,Heavy Fuel Oil,0.00186594
+CIMS.CAN.NL.Electricity.Utility Generation.Base Load,2040,Hydro Reservoir,0.47665821
+CIMS.CAN.NL.Electricity.Utility Generation.Base Load,2040,Natural Gas CC,0.00170786
+CIMS.CAN.NL.Electricity.Utility Generation.Base Load,2040,Solar PV,0.00716769
+CIMS.CAN.NL.Electricity.Utility Generation.Base Load,2040,Wind Onshore,0.51244588
+CIMS.CAN.NL.Electricity.Utility Generation.Peak Load,2045,Heavy Fuel Oil,0.00273984
+CIMS.CAN.NL.Electricity.Utility Generation.Peak Load,2045,Hydro Reservoir,0.99564748
+CIMS.CAN.NL.Electricity.Utility Generation.Peak Load,2045,Natural Gas SC,0.00161268
+CIMS.CAN.NL.Electricity.Utility Generation.Shoulder Load,2045,Biomass,0.00015939
+CIMS.CAN.NL.Electricity.Utility Generation.Shoulder Load,2045,Heavy Fuel Oil,0.00273940
+CIMS.CAN.NL.Electricity.Utility Generation.Shoulder Load,2045,Hydro Reservoir,0.99548878
+CIMS.CAN.NL.Electricity.Utility Generation.Shoulder Load,2045,Natural Gas CC,0.00161242
+CIMS.CAN.NL.Electricity.Utility Generation.Base Load,2045,Biomass,0.00007540
+CIMS.CAN.NL.Electricity.Utility Generation.Base Load,2045,Heavy Fuel Oil,0.00129587
+CIMS.CAN.NL.Electricity.Utility Generation.Base Load,2045,Hydro Reservoir,0.47091452
+CIMS.CAN.NL.Electricity.Utility Generation.Base Load,2045,Natural Gas CC,0.00076275
+CIMS.CAN.NL.Electricity.Utility Generation.Base Load,2045,Solar PV,0.00650499
+CIMS.CAN.NL.Electricity.Utility Generation.Base Load,2045,Wind Onshore,0.52044646
+CIMS.CAN.NL.Electricity.Utility Generation.Peak Load,2050,Heavy Fuel Oil,0.00329381
+CIMS.CAN.NL.Electricity.Utility Generation.Peak Load,2050,Hydro Reservoir,0.99607194
+CIMS.CAN.NL.Electricity.Utility Generation.Peak Load,2050,Natural Gas SC,0.00063425
+CIMS.CAN.NL.Electricity.Utility Generation.Shoulder Load,2050,Biomass,0.00050143
+CIMS.CAN.NL.Electricity.Utility Generation.Shoulder Load,2050,Heavy Fuel Oil,0.00329216
+CIMS.CAN.NL.Electricity.Utility Generation.Shoulder Load,2050,Hydro Reservoir,0.99557247
+CIMS.CAN.NL.Electricity.Utility Generation.Shoulder Load,2050,Natural Gas CC,0.00063393
+CIMS.CAN.NL.Electricity.Utility Generation.Base Load,2050,Biomass,0.00023628
+CIMS.CAN.NL.Electricity.Utility Generation.Base Load,2050,Heavy Fuel Oil,0.00155132
+CIMS.CAN.NL.Electricity.Utility Generation.Base Load,2050,Hydro Reservoir,0.46912956
+CIMS.CAN.NL.Electricity.Utility Generation.Base Load,2050,Natural Gas CC,0.00029872
+CIMS.CAN.NL.Electricity.Utility Generation.Base Load,2050,Solar PV,0.00682815
+CIMS.CAN.NL.Electricity.Utility Generation.Base Load,2050,Wind Onshore,0.52195597
+CIMS.CAN.NS.Electricity.Utility Generation.Peak Load,2005,Heavy Fuel Oil,0.63659637
+CIMS.CAN.NS.Electricity.Utility Generation.Peak Load,2005,Hydro Reservoir,0.30841264
+CIMS.CAN.NS.Electricity.Utility Generation.Peak Load,2005,Natural Gas SC,0.05499099
+CIMS.CAN.NS.Electricity.Utility Generation.Shoulder Load,2005,Biomass,0.02822719
+CIMS.CAN.NS.Electricity.Utility Generation.Shoulder Load,2005,Heavy Fuel Oil,0.14537915
+CIMS.CAN.NS.Electricity.Utility Generation.Shoulder Load,2005,Hydro Reservoir,0.07043202
+CIMS.CAN.NS.Electricity.Utility Generation.Shoulder Load,2005,Natural Gas CC,0.01255826
+CIMS.CAN.NS.Electricity.Utility Generation.Shoulder Load,2005,Thermal Coal,0.74340338
+CIMS.CAN.NS.Electricity.Utility Generation.Base Load,2005,Biomass,0.02792009
+CIMS.CAN.NS.Electricity.Utility Generation.Base Load,2005,Heavy Fuel Oil,0.14379749
+CIMS.CAN.NS.Electricity.Utility Generation.Base Load,2005,Hydro Reservoir,0.06966575
+CIMS.CAN.NS.Electricity.Utility Generation.Base Load,2005,Natural Gas CC,0.01242163
+CIMS.CAN.NS.Electricity.Utility Generation.Base Load,2005,Thermal Coal,0.73531547
+CIMS.CAN.NS.Electricity.Utility Generation.Base Load,2005,Wind Onshore,0.01087957
+CIMS.CAN.NS.Electricity.Utility Generation.Peak Load,2010,Heavy Fuel Oil,0.15196701
+CIMS.CAN.NS.Electricity.Utility Generation.Peak Load,2010,Hydro Reservoir,0.27885447
+CIMS.CAN.NS.Electricity.Utility Generation.Peak Load,2010,Natural Gas SC,0.56917851
+CIMS.CAN.NS.Electricity.Utility Generation.Shoulder Load,2010,Biomass,0.03392026
+CIMS.CAN.NS.Electricity.Utility Generation.Shoulder Load,2010,Heavy Fuel Oil,0.04463117
+CIMS.CAN.NS.Electricity.Utility Generation.Shoulder Load,2010,Hydro Reservoir,0.08189673
+CIMS.CAN.NS.Electricity.Utility Generation.Shoulder Load,2010,Natural Gas CC,0.16716196
+CIMS.CAN.NS.Electricity.Utility Generation.Shoulder Load,2010,Thermal Coal,0.67238987
+CIMS.CAN.NS.Electricity.Utility Generation.Base Load,2010,Biomass,0.03226765
+CIMS.CAN.NS.Electricity.Utility Generation.Base Load,2010,Heavy Fuel Oil,0.04245672
+CIMS.CAN.NS.Electricity.Utility Generation.Base Load,2010,Hydro Reservoir,0.07790669
+CIMS.CAN.NS.Electricity.Utility Generation.Base Load,2010,Natural Gas CC,0.15901777
+CIMS.CAN.NS.Electricity.Utility Generation.Base Load,2010,Thermal Coal,0.63963078
+CIMS.CAN.NS.Electricity.Utility Generation.Base Load,2010,Wind Onshore,0.04872038
+CIMS.CAN.NS.Electricity.Utility Generation.Peak Load,2015,Heavy Fuel Oil,0.11865074
+CIMS.CAN.NS.Electricity.Utility Generation.Peak Load,2015,Hydro Reservoir,0.24653723
+CIMS.CAN.NS.Electricity.Utility Generation.Peak Load,2015,Natural Gas SC,0.63481204
+CIMS.CAN.NS.Electricity.Utility Generation.Shoulder Load,2015,Biomass,0.04717708
+CIMS.CAN.NS.Electricity.Utility Generation.Shoulder Load,2015,Heavy Fuel Oil,0.04942036
+CIMS.CAN.NS.Electricity.Utility Generation.Shoulder Load,2015,Hydro Reservoir,0.10268759
+CIMS.CAN.NS.Electricity.Utility Generation.Shoulder Load,2015,Natural Gas CC,0.26441167
+CIMS.CAN.NS.Electricity.Utility Generation.Shoulder Load,2015,Thermal Coal,0.53630329
+CIMS.CAN.NS.Electricity.Utility Generation.Base Load,2015,Biomass,0.04155933
+CIMS.CAN.NS.Electricity.Utility Generation.Base Load,2015,Heavy Fuel Oil,0.04353549
+CIMS.CAN.NS.Electricity.Utility Generation.Base Load,2015,Hydro Reservoir,0.09045977
+CIMS.CAN.NS.Electricity.Utility Generation.Base Load,2015,Natural Gas CC,0.23292608
+CIMS.CAN.NS.Electricity.Utility Generation.Base Load,2015,Thermal Coal,0.47244140
+CIMS.CAN.NS.Electricity.Utility Generation.Base Load,2015,Wind Onshore,0.11907794
+CIMS.CAN.NS.Electricity.Utility Generation.Peak Load,2020,Heavy Fuel Oil,0.01481823
+CIMS.CAN.NS.Electricity.Utility Generation.Peak Load,2020,Hydro Reservoir,0.28304175
+CIMS.CAN.NS.Electricity.Utility Generation.Peak Load,2020,Natural Gas SC,0.70214002
+CIMS.CAN.NS.Electricity.Utility Generation.Shoulder Load,2020,Biomass,0.03273725
+CIMS.CAN.NS.Electricity.Utility Generation.Shoulder Load,2020,Heavy Fuel Oil,0.00435826
+CIMS.CAN.NS.Electricity.Utility Generation.Shoulder Load,2020,Hydro Reservoir,0.08324672
+CIMS.CAN.NS.Electricity.Utility Generation.Shoulder Load,2020,Natural Gas CC,0.20650965
+CIMS.CAN.NS.Electricity.Utility Generation.Shoulder Load,2020,Thermal Coal,0.67314813
+CIMS.CAN.NS.Electricity.Utility Generation.Base Load,2020,Biomass,0.02565651
+CIMS.CAN.NS.Electricity.Utility Generation.Base Load,2020,Heavy Fuel Oil,0.00341561
+CIMS.CAN.NS.Electricity.Utility Generation.Base Load,2020,Hydro Reservoir,0.06524127
+CIMS.CAN.NS.Electricity.Utility Generation.Base Load,2020,Natural Gas CC,0.16184364
+CIMS.CAN.NS.Electricity.Utility Generation.Base Load,2020,Solar PV,0.00020946
+CIMS.CAN.NS.Electricity.Utility Generation.Base Load,2020,Thermal Coal,0.52755282
+CIMS.CAN.NS.Electricity.Utility Generation.Base Load,2020,Wind Onshore,0.21608069
+CIMS.CAN.NS.Electricity.Utility Generation.Peak Load,2025,Hydro Reservoir,0.37016094
+CIMS.CAN.NS.Electricity.Utility Generation.Peak Load,2025,Natural Gas SC,0.62983906
+CIMS.CAN.NS.Electricity.Utility Generation.Shoulder Load,2025,Biomass,0.00601830
+CIMS.CAN.NS.Electricity.Utility Generation.Shoulder Load,2025,Hydro Reservoir,0.12004212
+CIMS.CAN.NS.Electricity.Utility Generation.Shoulder Load,2025,Natural Gas CC,0.20425498
+CIMS.CAN.NS.Electricity.Utility Generation.Shoulder Load,2025,Thermal Coal,0.66968460
+CIMS.CAN.NS.Electricity.Utility Generation.Base Load,2025,Biomass,0.00416909
+CIMS.CAN.NS.Electricity.Utility Generation.Base Load,2025,Hydro Reservoir,0.08315750
+CIMS.CAN.NS.Electricity.Utility Generation.Base Load,2025,Natural Gas CC,0.14149478
+CIMS.CAN.NS.Electricity.Utility Generation.Base Load,2025,Solar PV,0.01364994
+CIMS.CAN.NS.Electricity.Utility Generation.Base Load,2025,Thermal Coal,0.46391463
+CIMS.CAN.NS.Electricity.Utility Generation.Base Load,2025,Wind Onshore,0.29361406
+CIMS.CAN.NS.Electricity.Utility Generation.Peak Load,2030,Hydro Reservoir,0.64607952
+CIMS.CAN.NS.Electricity.Utility Generation.Peak Load,2030,Natural Gas SC,0.35392048
+CIMS.CAN.NS.Electricity.Utility Generation.Shoulder Load,2030,Biomass,0.00155575
+CIMS.CAN.NS.Electricity.Utility Generation.Shoulder Load,2030,Hydro Reservoir,0.18136120
+CIMS.CAN.NS.Electricity.Utility Generation.Shoulder Load,2030,Natural Gas CC,0.35793298
+CIMS.CAN.NS.Electricity.Utility Generation.Shoulder Load,2030,Thermal Coal,0.45915007
+CIMS.CAN.NS.Electricity.Utility Generation.Base Load,2030,Solar PV,0.01098510
+CIMS.CAN.NS.Electricity.Utility Generation.Base Load,2030,Wind Onshore,0.98901490
+CIMS.CAN.NS.Electricity.Utility Generation.Peak Load,2035,Hydro Reservoir,0.56143934
+CIMS.CAN.NS.Electricity.Utility Generation.Peak Load,2035,Natural Gas SC,0.43856066
+CIMS.CAN.NS.Electricity.Utility Generation.Shoulder Load,2035,Biomass,0.00427668
+CIMS.CAN.NS.Electricity.Utility Generation.Shoulder Load,2035,Hydro Reservoir,0.14344797
+CIMS.CAN.NS.Electricity.Utility Generation.Shoulder Load,2035,Natural Gas CC,0.85227536
+CIMS.CAN.NS.Electricity.Utility Generation.Base Load,2035,Solar PV,0.00925550
+CIMS.CAN.NS.Electricity.Utility Generation.Base Load,2035,Wind Onshore,0.99074450
+CIMS.CAN.NS.Electricity.Utility Generation.Peak Load,2040,Hydro Reservoir,0.35368368
+CIMS.CAN.NS.Electricity.Utility Generation.Peak Load,2040,Natural Gas SC,0.64631632
+CIMS.CAN.NS.Electricity.Utility Generation.Shoulder Load,2040,Biomass,0.01060410
+CIMS.CAN.NS.Electricity.Utility Generation.Shoulder Load,2040,Hydro Reservoir,0.14269609
+CIMS.CAN.NS.Electricity.Utility Generation.Shoulder Load,2040,Natural Gas CC,0.84669981
+CIMS.CAN.NS.Electricity.Utility Generation.Base Load,2040,Solar PV,0.01092663
+CIMS.CAN.NS.Electricity.Utility Generation.Base Load,2040,Wind Onshore,0.98907337
+CIMS.CAN.NS.Electricity.Utility Generation.Peak Load,2045,Heavy Fuel Oil,0.00088675
+CIMS.CAN.NS.Electricity.Utility Generation.Peak Load,2045,Hydro Reservoir,0.27782387
+CIMS.CAN.NS.Electricity.Utility Generation.Peak Load,2045,Natural Gas SC,0.72128938
+CIMS.CAN.NS.Electricity.Utility Generation.Shoulder Load,2045,Biomass,0.01509705
+CIMS.CAN.NS.Electricity.Utility Generation.Shoulder Load,2045,Heavy Fuel Oil,0.00047648
+CIMS.CAN.NS.Electricity.Utility Generation.Shoulder Load,2045,Hydro Reservoir,0.14928437
+CIMS.CAN.NS.Electricity.Utility Generation.Shoulder Load,2045,Natural Gas CC,0.83514210
+CIMS.CAN.NS.Electricity.Utility Generation.Base Load,2045,Solar PV,0.01252881
+CIMS.CAN.NS.Electricity.Utility Generation.Base Load,2045,Wind Onshore,0.98747119
+CIMS.CAN.NS.Electricity.Utility Generation.Peak Load,2050,Hydro Reservoir,0.39252205
+CIMS.CAN.NS.Electricity.Utility Generation.Peak Load,2050,Natural Gas SC,0.60747795
+CIMS.CAN.NS.Electricity.Utility Generation.Shoulder Load,2050,Biomass,0.03426962
+CIMS.CAN.NS.Electricity.Utility Generation.Shoulder Load,2050,Hydro Reservoir,0.10976361
+CIMS.CAN.NS.Electricity.Utility Generation.Shoulder Load,2050,Natural Gas CC,0.85596677
+CIMS.CAN.NS.Electricity.Utility Generation.Base Load,2050,Solar PV,0.01148068
+CIMS.CAN.NS.Electricity.Utility Generation.Base Load,2050,Wind Onshore,0.98851932
+CIMS.CAN.ON.Electricity.Utility Generation.Peak Load,2005,Heavy Fuel Oil,0.00123302
+CIMS.CAN.ON.Electricity.Utility Generation.Peak Load,2005,Hydro Reservoir,0.72301135
+CIMS.CAN.ON.Electricity.Utility Generation.Peak Load,2005,Natural Gas SC,0.27575563
+CIMS.CAN.ON.Electricity.Utility Generation.Shoulder Load,2005,Biomass,0.01141149
+CIMS.CAN.ON.Electricity.Utility Generation.Shoulder Load,2005,Hydro Reservoir,0.42118033
+CIMS.CAN.ON.Electricity.Utility Generation.Shoulder Load,2005,Natural Gas CC,0.15767660
+CIMS.CAN.ON.Electricity.Utility Generation.Shoulder Load,2005,Natural Gas SC,0.00367933
+CIMS.CAN.ON.Electricity.Utility Generation.Shoulder Load,2005,Thermal Coal,0.40605224
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2005,Biomass,0.00424743
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2005,Heavy Fuel Oil,0.00136947
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2005,Hydro Reservoir,0.15676579
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2005,Natural Gas CC,0.05868815
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2005,Nuclear,0.62758487
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2005,Thermal Coal,0.15113502
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2005,Wind Onshore,0.00020928
+CIMS.CAN.ON.Electricity.Utility Generation.Peak Load,2010,Heavy Fuel Oil,0.00028967
+CIMS.CAN.ON.Electricity.Utility Generation.Peak Load,2010,Hydro Reservoir,0.65749269
+CIMS.CAN.ON.Electricity.Utility Generation.Peak Load,2010,Natural Gas SC,0.34221764
+CIMS.CAN.ON.Electricity.Utility Generation.Shoulder Load,2010,Biomass,0.01691347
+CIMS.CAN.ON.Electricity.Utility Generation.Shoulder Load,2010,Hydro Reservoir,0.64637221
+CIMS.CAN.ON.Electricity.Utility Generation.Shoulder Load,2010,Natural Gas CC,0.33525558
+CIMS.CAN.ON.Electricity.Utility Generation.Shoulder Load,2010,Natural Gas SC,0.00145874
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2010,Biomass,0.00350455
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2010,Heavy Fuel Oil,0.00030226
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2010,Hydro Reservoir,0.13393131
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2010,Natural Gas CC,0.06946651
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2010,Nuclear,0.76311316
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2010,Solar PV,0.00107743
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2010,Wind Onshore,0.02860480
+CIMS.CAN.ON.Electricity.Utility Generation.Peak Load,2015,Heavy Fuel Oil,0.00247215
+CIMS.CAN.ON.Electricity.Utility Generation.Peak Load,2015,Hydro Reservoir,0.67496043
+CIMS.CAN.ON.Electricity.Utility Generation.Peak Load,2015,Natural Gas SC,0.32256743
+CIMS.CAN.ON.Electricity.Utility Generation.Shoulder Load,2015,Biomass,0.02084087
+CIMS.CAN.ON.Electricity.Utility Generation.Shoulder Load,2015,Hydro Reservoir,0.66089366
+CIMS.CAN.ON.Electricity.Utility Generation.Shoulder Load,2015,Natural Gas CC,0.30586593
+CIMS.CAN.ON.Electricity.Utility Generation.Shoulder Load,2015,Natural Gas SC,0.01239954
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2015,Biomass,0.00338911
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2015,Heavy Fuel Oil,0.00201639
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2015,Hydro Reservoir,0.10747341
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2015,Natural Gas CC,0.04973940
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2015,Nuclear,0.73473436
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2015,Solar PV,0.01141089
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2015,Wind Onshore,0.09123645
+CIMS.CAN.ON.Electricity.Utility Generation.Peak Load,2020,Heavy Fuel Oil,0.00032139
+CIMS.CAN.ON.Electricity.Utility Generation.Peak Load,2020,Hydro Reservoir,0.75127162
+CIMS.CAN.ON.Electricity.Utility Generation.Peak Load,2020,Natural Gas SC,0.24840699
+CIMS.CAN.ON.Electricity.Utility Generation.Shoulder Load,2020,Biomass,0.02580412
+CIMS.CAN.ON.Electricity.Utility Generation.Shoulder Load,2020,Hydro Reservoir,0.73188571
+CIMS.CAN.ON.Electricity.Utility Generation.Shoulder Load,2020,Natural Gas CC,0.24070634
+CIMS.CAN.ON.Electricity.Utility Generation.Shoulder Load,2020,Natural Gas SC,0.00160382
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2020,Biomass,0.00422034
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2020,Heavy Fuel Oil,0.00026231
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2020,Hydro Reservoir,0.11970205
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2020,Natural Gas CC,0.03936823
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2020,Nuclear,0.70197999
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2020,Solar PV,0.04173819
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2020,Wind Onshore,0.09272888
+CIMS.CAN.ON.Electricity.Utility Generation.Peak Load,2025,Hydro Reservoir,0.57993566
+CIMS.CAN.ON.Electricity.Utility Generation.Peak Load,2025,Natural Gas SC,0.42006434
+CIMS.CAN.ON.Electricity.Utility Generation.Shoulder Load,2025,Biomass,0.00959307
+CIMS.CAN.ON.Electricity.Utility Generation.Shoulder Load,2025,Hydro Reservoir,0.57437229
+CIMS.CAN.ON.Electricity.Utility Generation.Shoulder Load,2025,Natural Gas CC,0.41603463
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2025,Biomass,0.00268111
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2025,Hydro Reservoir,0.16052765
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2025,Natural Gas CC,0.11627487
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2025,Nuclear,0.58335630
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2025,Solar PV,0.03367284
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2025,Wind Onshore,0.10348723
+CIMS.CAN.ON.Electricity.Utility Generation.Peak Load,2030,Hydro Reservoir,0.61435422
+CIMS.CAN.ON.Electricity.Utility Generation.Peak Load,2030,Natural Gas SC,0.38564578
+CIMS.CAN.ON.Electricity.Utility Generation.Shoulder Load,2030,Biomass,0.01010512
+CIMS.CAN.ON.Electricity.Utility Generation.Shoulder Load,2030,Hydro Reservoir,0.60814609
+CIMS.CAN.ON.Electricity.Utility Generation.Shoulder Load,2030,Natural Gas CC,0.38174878
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2030,Biomass,0.00253999
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2030,Hydro Reservoir,0.15286129
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2030,Natural Gas CC,0.09595492
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2030,Nuclear,0.59894028
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2030,Solar PV,0.03757633
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2030,Wind Onshore,0.11212719
+CIMS.CAN.ON.Electricity.Utility Generation.Peak Load,2035,Hydro Reservoir,0.72089524
+CIMS.CAN.ON.Electricity.Utility Generation.Peak Load,2035,Natural Gas SC,0.27910476
+CIMS.CAN.ON.Electricity.Utility Generation.Shoulder Load,2035,Biomass,0.01022946
+CIMS.CAN.ON.Electricity.Utility Generation.Shoulder Load,2035,Hydro Reservoir,0.71352087
+CIMS.CAN.ON.Electricity.Utility Generation.Shoulder Load,2035,Natural Gas CC,0.27624967
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2035,Biomass,0.00135484
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2035,Hydro Reservoir,0.09450218
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2035,Natural Gas CC,0.03658785
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2035,Nuclear,0.72040832
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2035,Solar PV,0.03951163
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2035,Wind Onshore,0.10763518
+CIMS.CAN.ON.Electricity.Utility Generation.Peak Load,2040,Heavy Fuel Oil,0.00002549
+CIMS.CAN.ON.Electricity.Utility Generation.Peak Load,2040,Hydro Reservoir,0.57054989
+CIMS.CAN.ON.Electricity.Utility Generation.Peak Load,2040,Natural Gas SC,0.42942462
+CIMS.CAN.ON.Electricity.Utility Generation.Shoulder Load,2040,Biomass,0.01037685
+CIMS.CAN.ON.Electricity.Utility Generation.Shoulder Load,2040,Hydro Reservoir,0.56462938
+CIMS.CAN.ON.Electricity.Utility Generation.Shoulder Load,2040,Natural Gas CC,0.42486456
+CIMS.CAN.ON.Electricity.Utility Generation.Shoulder Load,2040,Natural Gas SC,0.00012921
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2040,Biomass,0.00178351
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2040,Heavy Fuel Oil,0.00002221
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2040,Hydro Reservoir,0.09704500
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2040,Natural Gas CC,0.07302309
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2040,Nuclear,0.69399929
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2040,Solar PV,0.03775715
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2040,Wind Onshore,0.09636976
+CIMS.CAN.ON.Electricity.Utility Generation.Peak Load,2045,Heavy Fuel Oil,0.00001891
+CIMS.CAN.ON.Electricity.Utility Generation.Peak Load,2045,Hydro Reservoir,0.54387044
+CIMS.CAN.ON.Electricity.Utility Generation.Peak Load,2045,Natural Gas SC,0.45611065
+CIMS.CAN.ON.Electricity.Utility Generation.Shoulder Load,2045,Biomass,0.01074232
+CIMS.CAN.ON.Electricity.Utility Generation.Shoulder Load,2045,Hydro Reservoir,0.53802801
+CIMS.CAN.ON.Electricity.Utility Generation.Shoulder Load,2045,Natural Gas CC,0.45113387
+CIMS.CAN.ON.Electricity.Utility Generation.Shoulder Load,2045,Natural Gas SC,0.00009580
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2045,Biomass,0.00176271
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2045,Heavy Fuel Oil,0.00001572
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2045,Hydro Reservoir,0.08828492
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2045,Natural Gas CC,0.07402648
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2045,Nuclear,0.64403741
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2045,Solar PV,0.03765194
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2045,Wind Onshore,0.15422083
+CIMS.CAN.ON.Electricity.Utility Generation.Peak Load,2050,Heavy Fuel Oil,0.00006104
+CIMS.CAN.ON.Electricity.Utility Generation.Peak Load,2050,Hydro Reservoir,0.76879270
+CIMS.CAN.ON.Electricity.Utility Generation.Peak Load,2050,Natural Gas SC,0.23114627
+CIMS.CAN.ON.Electricity.Utility Generation.Shoulder Load,2050,Biomass,0.04846605
+CIMS.CAN.ON.Electricity.Utility Generation.Shoulder Load,2050,Hydro Reservoir,0.73153235
+CIMS.CAN.ON.Electricity.Utility Generation.Shoulder Load,2050,Natural Gas CC,0.21970410
+CIMS.CAN.ON.Electricity.Utility Generation.Shoulder Load,2050,Natural Gas SC,0.00029750
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2050,Biomass,0.00153090
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2050,Heavy Fuel Oil,0.00000940
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2050,Hydro Reservoir,0.02310701
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2050,Natural Gas CC,0.00693982
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2050,Nuclear,0.61061935
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2050,Solar PV,0.06941116
+CIMS.CAN.ON.Electricity.Utility Generation.Base Load,2050,Wind Onshore,0.28838236
+CIMS.CAN.PE.Electricity.Utility Generation.Peak Load,2005,Heavy Fuel Oil,0.37897064
+CIMS.CAN.PE.Electricity.Utility Generation.Peak Load,2005,Natural Gas SC,0.62102936
+CIMS.CAN.PE.Electricity.Utility Generation.Shoulder Load,2005,Natural Gas CC,1.00000000
+CIMS.CAN.PE.Electricity.Utility Generation.Base Load,2005,Wind Onshore,1.00000000
+CIMS.CAN.PE.Electricity.Utility Generation.Peak Load,2010,Natural Gas SC,1.00000000
+CIMS.CAN.PE.Electricity.Utility Generation.Shoulder Load,2010,Biomass,0.06909384
+CIMS.CAN.PE.Electricity.Utility Generation.Shoulder Load,2010,Natural Gas CC,0.93090616
+CIMS.CAN.PE.Electricity.Utility Generation.Base Load,2010,Wind Onshore,1.00000000
+CIMS.CAN.PE.Electricity.Utility Generation.Peak Load,2015,Heavy Fuel Oil,0.20024792
+CIMS.CAN.PE.Electricity.Utility Generation.Peak Load,2015,Natural Gas SC,0.79975208
+CIMS.CAN.PE.Electricity.Utility Generation.Shoulder Load,2015,Biomass,0.03112954
+CIMS.CAN.PE.Electricity.Utility Generation.Shoulder Load,2015,Natural Gas CC,0.96887046
+CIMS.CAN.PE.Electricity.Utility Generation.Base Load,2015,Wind Onshore,1.00000000
+CIMS.CAN.PE.Electricity.Utility Generation.Peak Load,2020,Heavy Fuel Oil,0.03866696
+CIMS.CAN.PE.Electricity.Utility Generation.Peak Load,2020,Natural Gas SC,0.96133304
+CIMS.CAN.PE.Electricity.Utility Generation.Shoulder Load,2020,Biomass,0.03869331
+CIMS.CAN.PE.Electricity.Utility Generation.Shoulder Load,2020,Natural Gas CC,0.96130669
+CIMS.CAN.PE.Electricity.Utility Generation.Base Load,2020,Solar PV,0.00190049
+CIMS.CAN.PE.Electricity.Utility Generation.Base Load,2020,Wind Onshore,0.99809951
+CIMS.CAN.PE.Electricity.Utility Generation.Peak Load,2025,Heavy Fuel Oil,0.56925530
+CIMS.CAN.PE.Electricity.Utility Generation.Peak Load,2025,Natural Gas SC,0.43074470
+CIMS.CAN.PE.Electricity.Utility Generation.Shoulder Load,2025,Biomass,0.01298302
+CIMS.CAN.PE.Electricity.Utility Generation.Shoulder Load,2025,Natural Gas CC,0.98701698
+CIMS.CAN.PE.Electricity.Utility Generation.Base Load,2025,Solar PV,0.10327858
+CIMS.CAN.PE.Electricity.Utility Generation.Base Load,2025,Wind Onshore,0.89672142
+CIMS.CAN.PE.Electricity.Utility Generation.Peak Load,2030,Natural Gas SC,1.00000000
+CIMS.CAN.PE.Electricity.Utility Generation.Shoulder Load,2030,Biomass,0.00730915
+CIMS.CAN.PE.Electricity.Utility Generation.Shoulder Load,2030,Natural Gas CC,0.99269085
+CIMS.CAN.PE.Electricity.Utility Generation.Base Load,2030,Solar PV,0.07947971
+CIMS.CAN.PE.Electricity.Utility Generation.Base Load,2030,Wind Onshore,0.92052029
+CIMS.CAN.PE.Electricity.Utility Generation.Peak Load,2035,Heavy Fuel Oil,0.06404094
+CIMS.CAN.PE.Electricity.Utility Generation.Peak Load,2035,Natural Gas SC,0.93595906
+CIMS.CAN.PE.Electricity.Utility Generation.Shoulder Load,2035,Biomass,0.01028664
+CIMS.CAN.PE.Electricity.Utility Generation.Shoulder Load,2035,Natural Gas CC,0.98971336
+CIMS.CAN.PE.Electricity.Utility Generation.Base Load,2035,Solar PV,0.08467370
+CIMS.CAN.PE.Electricity.Utility Generation.Base Load,2035,Wind Onshore,0.91532630
+CIMS.CAN.PE.Electricity.Utility Generation.Peak Load,2040,Heavy Fuel Oil,0.17899874
+CIMS.CAN.PE.Electricity.Utility Generation.Peak Load,2040,Natural Gas SC,0.82100126
+CIMS.CAN.PE.Electricity.Utility Generation.Shoulder Load,2040,Biomass,0.01125060
+CIMS.CAN.PE.Electricity.Utility Generation.Shoulder Load,2040,Natural Gas CC,0.98874940
+CIMS.CAN.PE.Electricity.Utility Generation.Base Load,2040,Solar PV,0.08101622
+CIMS.CAN.PE.Electricity.Utility Generation.Base Load,2040,Wind Onshore,0.91898378
+CIMS.CAN.PE.Electricity.Utility Generation.Peak Load,2045,Heavy Fuel Oil,0.60445880
+CIMS.CAN.PE.Electricity.Utility Generation.Peak Load,2045,Natural Gas SC,0.39554120
+CIMS.CAN.PE.Electricity.Utility Generation.Shoulder Load,2045,Biomass,0.01491615
+CIMS.CAN.PE.Electricity.Utility Generation.Shoulder Load,2045,Natural Gas CC,0.98508385
+CIMS.CAN.PE.Electricity.Utility Generation.Base Load,2045,Solar PV,0.06476980
+CIMS.CAN.PE.Electricity.Utility Generation.Base Load,2045,Wind Onshore,0.93523020
+CIMS.CAN.PE.Electricity.Utility Generation.Peak Load,2050,Heavy Fuel Oil,0.47624102
+CIMS.CAN.PE.Electricity.Utility Generation.Peak Load,2050,Natural Gas SC,0.52375898
+CIMS.CAN.PE.Electricity.Utility Generation.Shoulder Load,2050,Biomass,0.01700916
+CIMS.CAN.PE.Electricity.Utility Generation.Shoulder Load,2050,Natural Gas CC,0.98299084
+CIMS.CAN.PE.Electricity.Utility Generation.Base Load,2050,Solar PV,0.04206291
+CIMS.CAN.PE.Electricity.Utility Generation.Base Load,2050,Wind Onshore,0.95793709
+CIMS.CAN.QC.Electricity.Utility Generation.Peak Load,2005,Heavy Fuel Oil,0.00103858
+CIMS.CAN.QC.Electricity.Utility Generation.Peak Load,2005,Hydro Reservoir,0.99741154
+CIMS.CAN.QC.Electricity.Utility Generation.Peak Load,2005,Natural Gas SC,0.00154988
+CIMS.CAN.QC.Electricity.Utility Generation.Shoulder Load,2005,Biomass,0.00393184
+CIMS.CAN.QC.Electricity.Utility Generation.Shoulder Load,2005,Heavy Fuel Oil,0.00103450
+CIMS.CAN.QC.Electricity.Utility Generation.Shoulder Load,2005,Hydro Reservoir,0.99348988
+CIMS.CAN.QC.Electricity.Utility Generation.Shoulder Load,2005,Natural Gas CC,0.00154379
+CIMS.CAN.QC.Electricity.Utility Generation.Base Load,2005,Biomass,0.00391993
+CIMS.CAN.QC.Electricity.Utility Generation.Base Load,2005,Hydro Reservoir,0.99048195
+CIMS.CAN.QC.Electricity.Utility Generation.Base Load,2005,Natural Gas CC,0.00153911
+CIMS.CAN.QC.Electricity.Utility Generation.Base Load,2005,Natural Gas SC,0.00103137
+CIMS.CAN.QC.Electricity.Utility Generation.Base Load,2005,Wind Onshore,0.00302764
+CIMS.CAN.QC.Electricity.Utility Generation.Peak Load,2010,Heavy Fuel Oil,0.00328744
+CIMS.CAN.QC.Electricity.Utility Generation.Peak Load,2010,Hydro Reservoir,0.99546466
+CIMS.CAN.QC.Electricity.Utility Generation.Peak Load,2010,Natural Gas SC,0.00124791
+CIMS.CAN.QC.Electricity.Utility Generation.Shoulder Load,2010,Biomass,0.00499906
+CIMS.CAN.QC.Electricity.Utility Generation.Shoulder Load,2010,Heavy Fuel Oil,0.00327101
+CIMS.CAN.QC.Electricity.Utility Generation.Shoulder Load,2010,Hydro Reservoir,0.99048827
+CIMS.CAN.QC.Electricity.Utility Generation.Shoulder Load,2010,Natural Gas CC,0.00124167
+CIMS.CAN.QC.Electricity.Utility Generation.Base Load,2010,Biomass,0.00494462
+CIMS.CAN.QC.Electricity.Utility Generation.Base Load,2010,Hydro Reservoir,0.97970347
+CIMS.CAN.QC.Electricity.Utility Generation.Base Load,2010,Natural Gas CC,0.00122815
+CIMS.CAN.QC.Electricity.Utility Generation.Base Load,2010,Natural Gas SC,0.00323539
+CIMS.CAN.QC.Electricity.Utility Generation.Base Load,2010,Wind Onshore,0.01088837
+CIMS.CAN.QC.Electricity.Utility Generation.Peak Load,2015,Heavy Fuel Oil,0.00272786
+CIMS.CAN.QC.Electricity.Utility Generation.Peak Load,2015,Hydro Reservoir,0.99654708
+CIMS.CAN.QC.Electricity.Utility Generation.Peak Load,2015,Natural Gas SC,0.00072506
+CIMS.CAN.QC.Electricity.Utility Generation.Shoulder Load,2015,Biomass,0.00501572
+CIMS.CAN.QC.Electricity.Utility Generation.Shoulder Load,2015,Heavy Fuel Oil,0.00271418
+CIMS.CAN.QC.Electricity.Utility Generation.Shoulder Load,2015,Hydro Reservoir,0.99154868
+CIMS.CAN.QC.Electricity.Utility Generation.Shoulder Load,2015,Natural Gas CC,0.00072142
+CIMS.CAN.QC.Electricity.Utility Generation.Base Load,2015,Biomass,0.00481345
+CIMS.CAN.QC.Electricity.Utility Generation.Base Load,2015,Hydro Reservoir,0.95156265
+CIMS.CAN.QC.Electricity.Utility Generation.Base Load,2015,Natural Gas CC,0.00069233
+CIMS.CAN.QC.Electricity.Utility Generation.Base Load,2015,Natural Gas SC,0.00260473
+CIMS.CAN.QC.Electricity.Utility Generation.Base Load,2015,Solar PV,0.00000786
+CIMS.CAN.QC.Electricity.Utility Generation.Base Load,2015,Wind Onshore,0.04031899
+CIMS.CAN.QC.Electricity.Utility Generation.Peak Load,2020,Heavy Fuel Oil,0.00307301
+CIMS.CAN.QC.Electricity.Utility Generation.Peak Load,2020,Hydro Reservoir,0.99561535
+CIMS.CAN.QC.Electricity.Utility Generation.Peak Load,2020,Natural Gas SC,0.00131164
+CIMS.CAN.QC.Electricity.Utility Generation.Shoulder Load,2020,Biomass,0.00727592
+CIMS.CAN.QC.Electricity.Utility Generation.Shoulder Load,2020,Heavy Fuel Oil,0.00305065
+CIMS.CAN.QC.Electricity.Utility Generation.Shoulder Load,2020,Hydro Reservoir,0.98837133
+CIMS.CAN.QC.Electricity.Utility Generation.Shoulder Load,2020,Natural Gas CC,0.00130210
+CIMS.CAN.QC.Electricity.Utility Generation.Base Load,2020,Biomass,0.00677654
+CIMS.CAN.QC.Electricity.Utility Generation.Base Load,2020,Hydro Reservoir,0.92053377
+CIMS.CAN.QC.Electricity.Utility Generation.Base Load,2020,Natural Gas CC,0.00121273
+CIMS.CAN.QC.Electricity.Utility Generation.Base Load,2020,Natural Gas SC,0.00284126
+CIMS.CAN.QC.Electricity.Utility Generation.Base Load,2020,Solar PV,0.00018626
+CIMS.CAN.QC.Electricity.Utility Generation.Base Load,2020,Wind Onshore,0.06844945
+CIMS.CAN.QC.Electricity.Utility Generation.Peak Load,2025,Hydro Reservoir,0.99948390
+CIMS.CAN.QC.Electricity.Utility Generation.Peak Load,2025,Natural Gas SC,0.00051610
+CIMS.CAN.QC.Electricity.Utility Generation.Shoulder Load,2025,Biomass,0.00280909
+CIMS.CAN.QC.Electricity.Utility Generation.Shoulder Load,2025,Hydro Reservoir,0.99667626
+CIMS.CAN.QC.Electricity.Utility Generation.Shoulder Load,2025,Natural Gas CC,0.00051465
+CIMS.CAN.QC.Electricity.Utility Generation.Base Load,2025,Biomass,0.00264981
+CIMS.CAN.QC.Electricity.Utility Generation.Base Load,2025,Hydro Reservoir,0.94016416
+CIMS.CAN.QC.Electricity.Utility Generation.Base Load,2025,Natural Gas CC,0.00048547
+CIMS.CAN.QC.Electricity.Utility Generation.Base Load,2025,Solar PV,0.00082903
+CIMS.CAN.QC.Electricity.Utility Generation.Base Load,2025,Wind Onshore,0.05587153
+CIMS.CAN.QC.Electricity.Utility Generation.Peak Load,2030,Hydro Reservoir,0.99949190
+CIMS.CAN.QC.Electricity.Utility Generation.Peak Load,2030,Natural Gas SC,0.00050810
+CIMS.CAN.QC.Electricity.Utility Generation.Shoulder Load,2030,Biomass,0.00299772
+CIMS.CAN.QC.Electricity.Utility Generation.Shoulder Load,2030,Hydro Reservoir,0.99649570
+CIMS.CAN.QC.Electricity.Utility Generation.Shoulder Load,2030,Natural Gas CC,0.00050657
+CIMS.CAN.QC.Electricity.Utility Generation.Base Load,2030,Biomass,0.00269877
+CIMS.CAN.QC.Electricity.Utility Generation.Base Load,2030,Hydro Reservoir,0.89712037
+CIMS.CAN.QC.Electricity.Utility Generation.Base Load,2030,Natural Gas CC,0.00045606
+CIMS.CAN.QC.Electricity.Utility Generation.Base Load,2030,Solar PV,0.00246464
+CIMS.CAN.QC.Electricity.Utility Generation.Base Load,2030,Wind Onshore,0.09726016
+CIMS.CAN.QC.Electricity.Utility Generation.Peak Load,2035,Hydro Reservoir,1.00000000
+CIMS.CAN.QC.Electricity.Utility Generation.Shoulder Load,2035,Biomass,0.00242329
+CIMS.CAN.QC.Electricity.Utility Generation.Shoulder Load,2035,Hydro Reservoir,0.99757671
+CIMS.CAN.QC.Electricity.Utility Generation.Base Load,2035,Biomass,0.00226421
+CIMS.CAN.QC.Electricity.Utility Generation.Base Load,2035,Hydro Reservoir,0.93208990
+CIMS.CAN.QC.Electricity.Utility Generation.Base Load,2035,Solar PV,0.00417160
+CIMS.CAN.QC.Electricity.Utility Generation.Base Load,2035,Wind Onshore,0.06147429
+CIMS.CAN.QC.Electricity.Utility Generation.Peak Load,2040,Heavy Fuel Oil,0.00029914
+CIMS.CAN.QC.Electricity.Utility Generation.Peak Load,2040,Hydro Reservoir,0.99712049
+CIMS.CAN.QC.Electricity.Utility Generation.Peak Load,2040,Natural Gas SC,0.00258037
+CIMS.CAN.QC.Electricity.Utility Generation.Shoulder Load,2040,Biomass,0.00276824
+CIMS.CAN.QC.Electricity.Utility Generation.Shoulder Load,2040,Heavy Fuel Oil,0.00029831
+CIMS.CAN.QC.Electricity.Utility Generation.Shoulder Load,2040,Hydro Reservoir,0.99436022
+CIMS.CAN.QC.Electricity.Utility Generation.Shoulder Load,2040,Natural Gas CC,0.00257323
+CIMS.CAN.QC.Electricity.Utility Generation.Base Load,2040,Biomass,0.00242362
+CIMS.CAN.QC.Electricity.Utility Generation.Base Load,2040,Hydro Reservoir,0.87057183
+CIMS.CAN.QC.Electricity.Utility Generation.Base Load,2040,Natural Gas CC,0.00225289
+CIMS.CAN.QC.Electricity.Utility Generation.Base Load,2040,Natural Gas SC,0.00026117
+CIMS.CAN.QC.Electricity.Utility Generation.Base Load,2040,Solar PV,0.00554251
+CIMS.CAN.QC.Electricity.Utility Generation.Base Load,2040,Wind Onshore,0.11894798
+CIMS.CAN.QC.Electricity.Utility Generation.Peak Load,2045,Heavy Fuel Oil,0.00019133
+CIMS.CAN.QC.Electricity.Utility Generation.Peak Load,2045,Hydro Reservoir,0.99595984
+CIMS.CAN.QC.Electricity.Utility Generation.Peak Load,2045,Natural Gas SC,0.00384882
+CIMS.CAN.QC.Electricity.Utility Generation.Shoulder Load,2045,Biomass,0.00246781
+CIMS.CAN.QC.Electricity.Utility Generation.Shoulder Load,2045,Heavy Fuel Oil,0.00019086
+CIMS.CAN.QC.Electricity.Utility Generation.Shoulder Load,2045,Hydro Reservoir,0.99350200
+CIMS.CAN.QC.Electricity.Utility Generation.Shoulder Load,2045,Natural Gas CC,0.00383932
+CIMS.CAN.QC.Electricity.Utility Generation.Base Load,2045,Biomass,0.00206784
+CIMS.CAN.QC.Electricity.Utility Generation.Base Load,2045,Hydro Reservoir,0.83247864
+CIMS.CAN.QC.Electricity.Utility Generation.Base Load,2045,Natural Gas CC,0.00321706
+CIMS.CAN.QC.Electricity.Utility Generation.Base Load,2045,Natural Gas SC,0.00015993
+CIMS.CAN.QC.Electricity.Utility Generation.Base Load,2045,Solar PV,0.00680430
+CIMS.CAN.QC.Electricity.Utility Generation.Base Load,2045,Wind Onshore,0.15527223
+CIMS.CAN.QC.Electricity.Utility Generation.Peak Load,2050,Heavy Fuel Oil,0.00048725
+CIMS.CAN.QC.Electricity.Utility Generation.Peak Load,2050,Hydro Reservoir,0.99945643
+CIMS.CAN.QC.Electricity.Utility Generation.Peak Load,2050,Natural Gas SC,0.00005631
+CIMS.CAN.QC.Electricity.Utility Generation.Shoulder Load,2050,Biomass,0.00663041
+CIMS.CAN.QC.Electricity.Utility Generation.Shoulder Load,2050,Heavy Fuel Oil,0.00048402
+CIMS.CAN.QC.Electricity.Utility Generation.Shoulder Load,2050,Hydro Reservoir,0.99282963
+CIMS.CAN.QC.Electricity.Utility Generation.Shoulder Load,2050,Natural Gas CC,0.00005594
+CIMS.CAN.QC.Electricity.Utility Generation.Base Load,2050,Biomass,0.00526100
+CIMS.CAN.QC.Electricity.Utility Generation.Base Load,2050,Hydro Reservoir,0.78777636
+CIMS.CAN.QC.Electricity.Utility Generation.Base Load,2050,Natural Gas CC,0.00004439
+CIMS.CAN.QC.Electricity.Utility Generation.Base Load,2050,Natural Gas SC,0.00038406
+CIMS.CAN.QC.Electricity.Utility Generation.Base Load,2050,Nuclear,0.01693435
+CIMS.CAN.QC.Electricity.Utility Generation.Base Load,2050,Solar PV,0.00799527
+CIMS.CAN.QC.Electricity.Utility Generation.Base Load,2050,Wind Onshore,0.18160458
+CIMS.CAN.SK.Electricity.Utility Generation.Peak Load,2005,Heavy Fuel Oil,0.00014348
+CIMS.CAN.SK.Electricity.Utility Generation.Peak Load,2005,Hydro Reservoir,0.70492847
+CIMS.CAN.SK.Electricity.Utility Generation.Peak Load,2005,Natural Gas SC,0.29492805
+CIMS.CAN.SK.Electricity.Utility Generation.Shoulder Load,2005,Hydro Reservoir,0.21481262
+CIMS.CAN.SK.Electricity.Utility Generation.Shoulder Load,2005,Natural Gas CC,0.08907621
+CIMS.CAN.SK.Electricity.Utility Generation.Shoulder Load,2005,Natural Gas SC,0.00084084
+CIMS.CAN.SK.Electricity.Utility Generation.Shoulder Load,2005,Thermal Coal,0.69527033
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2005,Heavy Fuel Oil,0.00083493
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2005,Hydro River,0.21330278
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2005,Natural Gas CC,0.08845013
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2005,Thermal Coal,0.69038352
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2005,Wind Onshore,0.00702864
+CIMS.CAN.SK.Electricity.Utility Generation.Peak Load,2010,Heavy Fuel Oil,0.00016925
+CIMS.CAN.SK.Electricity.Utility Generation.Peak Load,2010,Hydro Reservoir,0.60497358
+CIMS.CAN.SK.Electricity.Utility Generation.Peak Load,2010,Natural Gas SC,0.39485716
+CIMS.CAN.SK.Electricity.Utility Generation.Shoulder Load,2010,Hydro Reservoir,0.17829767
+CIMS.CAN.SK.Electricity.Utility Generation.Shoulder Load,2010,Natural Gas CC,0.11546282
+CIMS.CAN.SK.Electricity.Utility Generation.Shoulder Load,2010,Natural Gas SC,0.00095927
+CIMS.CAN.SK.Electricity.Utility Generation.Shoulder Load,2010,Thermal Coal,0.70528025
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2010,Heavy Fuel Oil,0.00092337
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2010,Hydro River,0.17162386
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2010,Natural Gas CC,0.11114096
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2010,Thermal Coal,0.67888111
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2010,Wind Onshore,0.03743070
+CIMS.CAN.SK.Electricity.Utility Generation.Peak Load,2015,Heavy Fuel Oil,0.00000965
+CIMS.CAN.SK.Electricity.Utility Generation.Peak Load,2015,Hydro Reservoir,0.31789222
+CIMS.CAN.SK.Electricity.Utility Generation.Peak Load,2015,Natural Gas SC,0.68209813
+CIMS.CAN.SK.Electricity.Utility Generation.Shoulder Load,2015,Hydro Reservoir,0.14371972
+CIMS.CAN.SK.Electricity.Utility Generation.Shoulder Load,2015,Natural Gas CC,0.30829842
+CIMS.CAN.SK.Electricity.Utility Generation.Shoulder Load,2015,Natural Gas SC,0.00008391
+CIMS.CAN.SK.Electricity.Utility Generation.Shoulder Load,2015,Thermal Coal,0.54789795
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2015,Heavy Fuel Oil,0.00008056
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2015,Hydro River,0.13798415
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2015,Natural Gas CC,0.29599482
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2015,Thermal Coal,0.52603241
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2015,Wind Onshore,0.03990806
+CIMS.CAN.SK.Electricity.Utility Generation.Peak Load,2020,Heavy Fuel Oil,0.00000161
+CIMS.CAN.SK.Electricity.Utility Generation.Peak Load,2020,Hydro Reservoir,0.28100729
+CIMS.CAN.SK.Electricity.Utility Generation.Peak Load,2020,Natural Gas SC,0.71899110
+CIMS.CAN.SK.Electricity.Utility Generation.Shoulder Load,2020,Hydro Reservoir,0.18350545
+CIMS.CAN.SK.Electricity.Utility Generation.Shoulder Load,2020,Natural Gas CC,0.46950169
+CIMS.CAN.SK.Electricity.Utility Generation.Shoulder Load,2020,Natural Gas SC,0.00002020
+CIMS.CAN.SK.Electricity.Utility Generation.Shoulder Load,2020,Thermal Coal,0.34697266
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2020,Heavy Fuel Oil,0.00001924
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2020,Hydro River,0.17472757
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2020,Natural Gas CC,0.44704336
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2020,Solar PV,0.00194091
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2020,Thermal Coal,0.33037542
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2020,Wind Onshore,0.04589350
+CIMS.CAN.SK.Electricity.Utility Generation.Peak Load,2025,Hydro Reservoir,0.15986558
+CIMS.CAN.SK.Electricity.Utility Generation.Peak Load,2025,Natural Gas SC,0.84013442
+CIMS.CAN.SK.Electricity.Utility Generation.Shoulder Load,2025,Hydro Reservoir,0.10604226
+CIMS.CAN.SK.Electricity.Utility Generation.Shoulder Load,2025,Natural Gas CC,0.55727912
+CIMS.CAN.SK.Electricity.Utility Generation.Shoulder Load,2025,Thermal Coal,0.33667863
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2025,Hydro River,0.10107502
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2025,Natural Gas CC,0.53117502
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2025,Solar PV,0.00918077
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2025,Thermal Coal,0.32090791
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2025,Wind Onshore,0.03766129
+CIMS.CAN.SK.Electricity.Utility Generation.Peak Load,2030,Hydro Reservoir,0.20722533
+CIMS.CAN.SK.Electricity.Utility Generation.Peak Load,2030,Natural Gas SC,0.79277467
+CIMS.CAN.SK.Electricity.Utility Generation.Shoulder Load,2030,Biomass,0.00007946
+CIMS.CAN.SK.Electricity.Utility Generation.Shoulder Load,2030,Hydro Reservoir,0.14739571
+CIMS.CAN.SK.Electricity.Utility Generation.Shoulder Load,2030,Natural Gas CC,0.56388661
+CIMS.CAN.SK.Electricity.Utility Generation.Shoulder Load,2030,Thermal Coal,0.28863822
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2030,Biomass,0.00006876
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2030,Hydro River,0.12755919
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2030,Natural Gas CC,0.48799873
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2030,Solar PV,0.01983870
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2030,Thermal Coal,0.24979328
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2030,Wind Onshore,0.11474134
+CIMS.CAN.SK.Electricity.Utility Generation.Peak Load,2035,Hydro Reservoir,0.24891749
+CIMS.CAN.SK.Electricity.Utility Generation.Peak Load,2035,Natural Gas SC,0.75108251
+CIMS.CAN.SK.Electricity.Utility Generation.Shoulder Load,2035,Biomass,0.00205635
+CIMS.CAN.SK.Electricity.Utility Generation.Shoulder Load,2035,Hydro Reservoir,0.23699347
+CIMS.CAN.SK.Electricity.Utility Generation.Shoulder Load,2035,Natural Gas CC,0.71510303
+CIMS.CAN.SK.Electricity.Utility Generation.Shoulder Load,2035,Thermal Coal,0.04584715
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2035,Biomass,0.00075114
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2035,Hydro River,0.08656904
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2035,Natural Gas CC,0.26121303
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2035,Nuclear,0.13081345
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2035,Solar PV,0.03600675
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2035,Thermal Coal,0.01674706
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2035,Wind Onshore,0.46789953
+CIMS.CAN.SK.Electricity.Utility Generation.Peak Load,2040,Hydro Reservoir,0.25828572
+CIMS.CAN.SK.Electricity.Utility Generation.Peak Load,2040,Natural Gas SC,0.74171428
+CIMS.CAN.SK.Electricity.Utility Generation.Shoulder Load,2040,Biomass,0.00209913
+CIMS.CAN.SK.Electricity.Utility Generation.Shoulder Load,2040,Hydro Reservoir,0.24516785
+CIMS.CAN.SK.Electricity.Utility Generation.Shoulder Load,2040,Natural Gas CC,0.70404393
+CIMS.CAN.SK.Electricity.Utility Generation.Shoulder Load,2040,Thermal Coal,0.04868908
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2040,Biomass,0.00053137
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2040,Hydro River,0.06206160
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2040,Natural Gas CC,0.17822112
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2040,Nuclear,0.23947752
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2040,Solar PV,0.03545946
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2040,Thermal Coal,0.01232512
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2040,Wind Onshore,0.47192381
+CIMS.CAN.SK.Electricity.Utility Generation.Peak Load,2045,Hydro Reservoir,0.31803328
+CIMS.CAN.SK.Electricity.Utility Generation.Peak Load,2045,Natural Gas SC,0.68196672
+CIMS.CAN.SK.Electricity.Utility Generation.Shoulder Load,2045,Biomass,0.00224463
+CIMS.CAN.SK.Electricity.Utility Generation.Shoulder Load,2045,Hydro Reservoir,0.29676043
+CIMS.CAN.SK.Electricity.Utility Generation.Shoulder Load,2045,Natural Gas CC,0.63635081
+CIMS.CAN.SK.Electricity.Utility Generation.Shoulder Load,2045,Thermal Coal,0.06464414
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2045,Biomass,0.00019253
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2045,Hydro River,0.02545416
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2045,Natural Gas CC,0.05458198
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2045,Nuclear,0.19244941
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2045,Solar PV,0.03392304
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2045,Thermal Coal,0.00554475
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2045,Wind Onshore,0.68785413
+CIMS.CAN.SK.Electricity.Utility Generation.Peak Load,2050,Hydro Reservoir,0.42560452
+CIMS.CAN.SK.Electricity.Utility Generation.Peak Load,2050,Natural Gas SC,0.57439548
+CIMS.CAN.SK.Electricity.Utility Generation.Shoulder Load,2050,Biomass,0.00261819
+CIMS.CAN.SK.Electricity.Utility Generation.Shoulder Load,2050,Hydro Reservoir,0.29838396
+CIMS.CAN.SK.Electricity.Utility Generation.Shoulder Load,2050,Natural Gas CC,0.63184087
+CIMS.CAN.SK.Electricity.Utility Generation.Shoulder Load,2050,Thermal Coal,0.06715697
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2050,Nuclear,0.14973900
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2050,Solar PV,0.20998750
+CIMS.CAN.SK.Electricity.Utility Generation.Base Load,2050,Wind Onshore,0.64027351

@@ -1,0 +1,17 @@
+# Final run (Oct 2026), today's systems: one market per provincial system (MB and PE share the federal OBPS).
+# Prices in 2020 dollars (consumer price index to 2025, then 2% a year); metallurgical coal factor;
+# Mining priced by its market; each province's own benchmark rule and coverage threshold where one exists.
+# Quebec uses the national-average benchmarks (its allocation is set per facility).
+# Build the inputs first (see docs/OBPS_credit_markets.md) and put your 2020 checkpoint below.
+# Run from the repository root: python -m CIMS.obps_multimarket @data/obps_scenarios/current_systems_2020dollars.args
+--markets data/obps_markets/current_systems.csv
+--output-dir results/obps/multimarket/current_systems_2020dollars
+--checkpoint results/obps/checkpoints/checkpoint_2020_f694ae50ca04_6fed59a3.pkl
+--coverage-shares data/obps_whatif/coverage_shares_ghgrp2020_provincial_metcoal.csv
+--plant-groups data/obps_whatif/plant_groups_on.csv
+--benchmark-overrides data/obps_whatif/benchmarks_model_consistent_2020_provincial_metcoal.csv
+--electricity-rates data/obps_whatif/electricity_rates_current_systems_provincial.csv
+--offsets data/obps_whatif/offsets_curve_current_systems_2020dollars.csv
+--market-rules data/obps_whatif/market_rules_current_systems_fed2026_2020dollars.csv
+--initial-bank data/obps_whatif/initial_bank_current_systems_2020dollars.csv
+--price-mining

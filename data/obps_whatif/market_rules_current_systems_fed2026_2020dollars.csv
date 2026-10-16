@@ -1,0 +1,61 @@
+# Federal benchmark update, 15 May 2026: every system's fund price follows $95 (2025), $115 (2030),
+# $130 (2035), $140 (2040), held at $140 after 2040 (canada.ca carbon pollution pricing federal
+# benchmark information). Credit-use limits as before (1.0 = no limit).
+# Model dollars = 2020 dollars (the CIMS dollar year): nominal / price index, index = 1.1985 in 2025 (Statistics
+# Canada CPI annual averages 164.2 / 137.0) and 2% a year after 2025 (team decision, Oct 2026).
+# Alberta keeps the Canada-Alberta agreement floor: $60 (2030), $85 (2035), $110 (2040, held).
+market_id,year,credit_use_limit,fund_price,price_floor
+AB_TIER,2025,0.8,79.26,
+AB_TIER,2030,0.9,86.9,45.34
+AB_TIER,2035,0.9,88.98,58.18
+AB_TIER,2040,0.9,86.79,68.19
+AB_TIER,2045,0.9,78.61,61.76
+AB_TIER,2050,0.9,71.2,55.94
+BC_OBPS,2025,1.0,79.26,
+BC_OBPS,2030,1.0,86.9,
+BC_OBPS,2035,1.0,88.98,
+BC_OBPS,2040,1.0,86.79,
+BC_OBPS,2045,1.0,78.61,
+BC_OBPS,2050,1.0,71.2,
+FED_OBPS,2025,0.75,79.26,
+FED_OBPS,2030,0.75,86.9,
+FED_OBPS,2035,0.75,88.98,
+FED_OBPS,2040,0.75,86.79,
+FED_OBPS,2045,0.75,78.61,
+FED_OBPS,2050,0.75,71.2,
+NB_OBPS,2025,1.0,79.26,
+NB_OBPS,2030,1.0,86.9,
+NB_OBPS,2035,1.0,88.98,
+NB_OBPS,2040,1.0,86.79,
+NB_OBPS,2045,1.0,78.61,
+NB_OBPS,2050,1.0,71.2,
+NL_PSS,2025,1.0,79.26,
+NL_PSS,2030,1.0,86.9,
+NL_PSS,2035,1.0,88.98,
+NL_PSS,2040,1.0,86.79,
+NL_PSS,2045,1.0,78.61,
+NL_PSS,2050,1.0,71.2,
+NS_OBPS,2025,1.0,79.26,
+NS_OBPS,2030,1.0,86.9,
+NS_OBPS,2035,1.0,88.98,
+NS_OBPS,2040,1.0,86.79,
+NS_OBPS,2045,1.0,78.61,
+NS_OBPS,2050,1.0,71.2,
+ON_EPS,2025,1.0,79.26,
+ON_EPS,2030,1.0,86.9,
+ON_EPS,2035,1.0,88.98,
+ON_EPS,2040,1.0,86.79,
+ON_EPS,2045,1.0,78.61,
+ON_EPS,2050,1.0,71.2,
+QC_CAT,2025,1.0,79.26,
+QC_CAT,2030,1.0,86.9,
+QC_CAT,2035,1.0,88.98,
+QC_CAT,2040,1.0,86.79,
+QC_CAT,2045,1.0,78.61,
+QC_CAT,2050,1.0,71.2,
+SK_OBPS,2025,1.0,79.26,
+SK_OBPS,2030,1.0,86.9,
+SK_OBPS,2035,1.0,88.98,
+SK_OBPS,2040,1.0,86.79,
+SK_OBPS,2045,1.0,78.61,
+SK_OBPS,2050,1.0,71.2,

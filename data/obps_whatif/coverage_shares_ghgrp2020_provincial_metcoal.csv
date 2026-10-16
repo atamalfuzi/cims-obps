@@ -1,0 +1,87 @@
+# Coverage share = GHGRP 2020 emissions of facilities above each system's own threshold (AB 100, BC 10, SK 25 / 10 electricity,
+# QC 25, NL 25, others 50 kt; BC energy utilities excluded, share 0) / model 2020 emissions per province and
+# activity, capped at 1. Model: calibrated checkpoint (residential fix + CER mix + metallurgical coal factor). Built by
+# tools/build_obps_calibration_inputs.py.
+prov,bench_node_part,coverage_share
+AB,Coal Mining,0.7469
+AB,Electricity,0.6863
+AB,Ethanol,0.0000
+AB,Industrial Minerals,0.8735
+AB,Food Tobacco and Beverage,0.3160
+AB,Rubber and Plastics,0.0000
+AB,Transportation Equipment,0.0000
+AB,Wood Products,0.0000
+AB,Production.Heavy,0.4042
+AB,Production.Light Medium,0.4042
+AB,Supply.Extraction,0.4042
+AB,Bitumen.In-Situ,0.8592
+AB,Pulp and Paper,0.5374
+BC,Chemical Products,0.2770
+BC,Electricity,0.0000
+BC,Ethanol,0.0000
+BC,Hydrogen.Production,0.0000
+BC,Industrial Minerals,0.8904
+BC,Food Tobacco and Beverage,0.1422
+BC,Rubber and Plastics,0.0000
+BC,Transportation Equipment,0.0000
+BC,Wood Products,0.0000
+BC,Pulp and Paper,0.4849
+MB,Electricity,0.0000
+MB,Ethanol,0.0000
+MB,Hydrogen.Production,0.0000
+MB,Food Tobacco and Beverage,0.2659
+MB,Rubber and Plastics,0.0000
+MB,Transportation Equipment,0.0000
+MB,Wood Products,0.0000
+MB,Metal Smelting,0.0000
+MB,Production.Transmission,0.8256
+MB,Production.Light Medium,0.0000
+NB,Electricity,0.8182
+NB,Ethanol,0.0000
+NB,Hydrogen.Production,0.0000
+NB,Food Tobacco and Beverage,0.0000
+NB,Transportation Equipment,0.0000
+NB,Wood Products,0.0000
+NB,Production.Transmission,0.0000
+NB,Supply.Extraction,0.0000
+NL,Ethanol,0.0000
+NL,Hydrogen.Production,0.0000
+NL,Industrial Minerals,0.0000
+NL,Food Tobacco and Beverage,0.0000
+NL,Transportation Equipment,0.0000
+NL,Wood Products,0.0000
+NS,Electricity,0.9259
+NS,Ethanol,0.0000
+NS,Hydrogen.Production,0.0000
+NS,Industrial Minerals,0.9704
+NS,Food Tobacco and Beverage,0.0000
+NS,Transportation Equipment,0.0000
+NS,Wood Products,0.0000
+NS,Production.Transmission,0.0000
+NS,Pulp and Paper,0.0000
+ON,Chemical Products,0.4877
+ON,Ethanol,0.0000
+ON,Iron and Steel,0.8085
+ON,Food Tobacco and Beverage,0.2080
+ON,Rubber and Plastics,0.0000
+ON,Transportation Equipment,0.2394
+ON,Wood Products,0.0000
+ON,Metal Smelting,0.4249
+PE,Electricity,0.0000
+PE,Ethanol,0.0000
+PE,Hydrogen.Production,0.0000
+PE,Transportation Equipment,0.0000
+PE,Wood Products,0.0000
+QC,Electricity,0.5499
+QC,Ethanol,0.0000
+QC,Food Tobacco and Beverage,0.2611
+QC,Transportation Equipment,0.0000
+QC,Wood Products,0.0000
+SK,Ethanol,0.0000
+SK,Hydrogen.Production,0.0000
+SK,Rubber and Plastics,0.0000
+SK,Transportation Equipment,0.0000
+SK,Wood Products,0.0000
+SK,Production.Heavy,0.2519
+SK,Production.Light Medium,0.2519
+SK,Supply.Extraction,0.2519

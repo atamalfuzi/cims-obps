@@ -1,0 +1,1009 @@
+# AB here: TIER under the Canada-Alberta implementation agreement (tier_fraction_agreement).
+# BC, SK, NB, NS: each province's own rule (bc_, sk_, nb_, ns_fraction) on own 2020 intensity.
+# Scale factors on the (corrected) legal benchmarks, accounting only. See the docstring of
+# tools/build_obps_calibration_inputs.py: federal provinces = s x model national 2020 intensity
+# (legal tightening kept); AB = TIER rule, NL = NL regulation s.8, ON = EPS factors, on own 2020 intensity. Electricity, clinker unchanged.
+prov,bench_node_suffix,year,scale
+AB,Chemical Products.Chemical Product.Ammonia Methanol,2020,0.45728141
+AB,Chemical Products.Chemical Product.Ammonia Methanol,2025,1.01414543
+AB,Chemical Products.Chemical Product.Ammonia Methanol,2030,1.09628467
+AB,Chemical Products.Chemical Product.Ammonia Methanol,2035,1.09628467
+AB,Chemical Products.Chemical Product.Ammonia Methanol,2040,1.09628467
+AB,Chemical Products.Chemical Product.Ammonia Methanol,2045,1.09628467
+AB,Chemical Products.Chemical Product.Ammonia Methanol,2050,1.09628467
+AB,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.All Polymerization,2020,0.61297396
+AB,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.All Polymerization,2025,0.57576019
+AB,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.All Polymerization,2030,0.54782697
+AB,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.All Polymerization,2035,0.51081163
+AB,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.All Polymerization,2040,0.4737963
+AB,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.All Polymerization,2045,0.4737963
+AB,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.All Polymerization,2050,0.4737963
+AB,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.BTX Reforming,2020,0.24463934
+AB,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.BTX Reforming,2025,0.22978723
+AB,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.BTX Reforming,2030,0.21863902
+AB,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.BTX Reforming,2035,0.20386611
+AB,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.BTX Reforming,2040,0.18909321
+AB,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.BTX Reforming,2045,0.18909321
+AB,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.BTX Reforming,2050,0.18909321
+AB,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.Intermediate Production,2020,0.76518666
+AB,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.Intermediate Production,2025,0.71873203
+AB,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.Intermediate Production,2030,0.68386247
+AB,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.Intermediate Production,2035,0.63765555
+AB,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.Intermediate Production,2040,0.59144862
+AB,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.Intermediate Production,2045,0.59144862
+AB,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.Intermediate Production,2050,0.59144862
+AB,Coal Mining.Coal,2020,0.2994777
+AB,Coal Mining.Coal,2025,0.29027389
+AB,Coal Mining.Coal,2030,0.29313955
+AB,Coal Mining.Coal,2035,0.27333282
+AB,Coal Mining.Coal,2040,0.25352609
+AB,Coal Mining.Coal,2045,0.25352609
+AB,Coal Mining.Coal,2050,0.25352609
+AB,Ethanol.Production,2020,1.70151022
+AB,Ethanol.Production,2025,1.59821121
+AB,Ethanol.Production,2030,1.52067339
+AB,Ethanol.Production,2035,1.41792519
+AB,Ethanol.Production,2040,1.31517698
+AB,Ethanol.Production,2045,1.31517698
+AB,Ethanol.Production,2050,1.31517698
+AB,Hydrogen.Production,2020,0.78769829
+AB,Hydrogen.Production,2025,0.76349006
+AB,Hydrogen.Production,2030,0.77102742
+AB,Hydrogen.Production,2035,0.71893098
+AB,Hydrogen.Production,2040,0.66683453
+AB,Hydrogen.Production,2045,0.66683453
+AB,Hydrogen.Production,2050,0.66683453
+AB,Industrial Minerals.Products.Cement.Portland cement,2020,1.04651699
+AB,Industrial Minerals.Products.Cement.Portland cement.Clinker,2020,1.04651699
+AB,Industrial Minerals.Products.Cement.Portland cement,2025,0.98298274
+AB,Industrial Minerals.Products.Cement.Portland cement.Clinker,2025,0.98298274
+AB,Industrial Minerals.Products.Cement.Portland cement,2030,0.93529296
+AB,Industrial Minerals.Products.Cement.Portland cement.Clinker,2030,0.93529296
+AB,Industrial Minerals.Products.Cement.Portland cement,2035,0.87209749
+AB,Industrial Minerals.Products.Cement.Portland cement.Clinker,2035,0.87209749
+AB,Industrial Minerals.Products.Cement.Portland cement,2040,0.80890202
+AB,Industrial Minerals.Products.Cement.Portland cement.Clinker,2040,0.80890202
+AB,Industrial Minerals.Products.Cement.Portland cement,2045,0.80890202
+AB,Industrial Minerals.Products.Cement.Portland cement.Clinker,2045,0.80890202
+AB,Industrial Minerals.Products.Cement.Portland cement,2050,0.80890202
+AB,Industrial Minerals.Products.Cement.Portland cement.Clinker,2050,0.80890202
+AB,Industrial Minerals.Products.Lime,2020,0.87296468
+AB,Industrial Minerals.Products.Lime,2025,0.81996683
+AB,Industrial Minerals.Products.Lime,2030,0.78018583
+AB,Industrial Minerals.Products.Lime,2035,0.72747057
+AB,Industrial Minerals.Products.Lime,2040,0.67475531
+AB,Industrial Minerals.Products.Lime,2045,0.67475531
+AB,Industrial Minerals.Products.Lime,2050,0.67475531
+AB,Light Industrial.Manufacturing.Food Tobacco and Beverage,2020,0.45843594
+AB,Light Industrial.Manufacturing.Food Tobacco and Beverage,2025,0.4443469
+AB,Light Industrial.Manufacturing.Food Tobacco and Beverage,2030,0.4487336
+AB,Light Industrial.Manufacturing.Food Tobacco and Beverage,2035,0.41841376
+AB,Light Industrial.Manufacturing.Food Tobacco and Beverage,2040,0.38809392
+AB,Light Industrial.Manufacturing.Food Tobacco and Beverage,2045,0.38809392
+AB,Light Industrial.Manufacturing.Food Tobacco and Beverage,2050,0.38809392
+AB,Light Industrial.Manufacturing.Rubber and Plastics,2020,0.48328365
+AB,Light Industrial.Manufacturing.Rubber and Plastics,2025,0.46843096
+AB,Light Industrial.Manufacturing.Rubber and Plastics,2030,0.47305542
+AB,Light Industrial.Manufacturing.Rubber and Plastics,2035,0.44109222
+AB,Light Industrial.Manufacturing.Rubber and Plastics,2040,0.40912902
+AB,Light Industrial.Manufacturing.Rubber and Plastics,2045,0.40912902
+AB,Light Industrial.Manufacturing.Rubber and Plastics,2050,0.40912902
+AB,Light Industrial.Manufacturing.Transportation Equipment,2020,0.46628678
+AB,Light Industrial.Manufacturing.Transportation Equipment,2025,0.45195646
+AB,Light Industrial.Manufacturing.Transportation Equipment,2030,0.45641828
+AB,Light Industrial.Manufacturing.Transportation Equipment,2035,0.42557921
+AB,Light Industrial.Manufacturing.Transportation Equipment,2040,0.39474013
+AB,Light Industrial.Manufacturing.Transportation Equipment,2045,0.39474013
+AB,Light Industrial.Manufacturing.Transportation Equipment,2050,0.39474013
+AB,Light Industrial.Manufacturing.Wood Products,2020,0.88357245
+AB,Light Industrial.Manufacturing.Wood Products,2025,0.85641774
+AB,Light Industrial.Manufacturing.Wood Products,2030,0.8648725
+AB,Light Industrial.Manufacturing.Wood Products,2035,0.80643517
+AB,Light Industrial.Manufacturing.Wood Products,2040,0.74799784
+AB,Light Industrial.Manufacturing.Wood Products,2045,0.74799784
+AB,Light Industrial.Manufacturing.Wood Products,2050,0.74799784
+AB,Natural Gas.Production.Transmission,2020,10.89129701
+AB,Natural Gas.Production.Transmission,2025,10.55657719
+AB,Natural Gas.Production.Transmission,2030,10.66077922
+AB,Natural Gas.Production.Transmission,2035,9.9404563
+AB,Natural Gas.Production.Transmission,2040,9.22013338
+AB,Natural Gas.Production.Transmission,2045,9.22013338
+AB,Natural Gas.Production.Transmission,2050,9.22013338
+AB,Petroleum Crude.Production.Bitumen.In-Situ,2020,1.30449444
+AB,Petroleum Crude.Production.Bitumen.In-Situ,2025,1.26440359
+AB,Petroleum Crude.Production.Bitumen.In-Situ,2030,1.24237566
+AB,Petroleum Crude.Production.Bitumen.In-Situ,2035,1.06982348
+AB,Petroleum Crude.Production.Bitumen.In-Situ,2040,0.89727131
+AB,Petroleum Crude.Production.Bitumen.In-Situ,2045,0.89727131
+AB,Petroleum Crude.Production.Bitumen.In-Situ,2050,0.89727131
+AB,Petroleum Crude.Production.Bitumen.Mining,2020,0.84822145
+AB,Petroleum Crude.Production.Bitumen.Mining,2025,0.82215318
+AB,Petroleum Crude.Production.Bitumen.Mining,2030,0.80782995
+AB,Petroleum Crude.Production.Bitumen.Mining,2035,0.69563135
+AB,Petroleum Crude.Production.Bitumen.Mining,2040,0.58343274
+AB,Petroleum Crude.Production.Bitumen.Mining,2045,0.58343274
+AB,Petroleum Crude.Production.Bitumen.Mining,2050,0.58343274
+AB,Petroleum Crude.Production.Bitumen.Upgrading,2020,1.118544
+AB,Petroleum Crude.Production.Bitumen.Upgrading,2025,1.08416794
+AB,Petroleum Crude.Production.Bitumen.Upgrading,2030,1.06528
+AB,Petroleum Crude.Production.Bitumen.Upgrading,2035,0.91732444
+AB,Petroleum Crude.Production.Bitumen.Upgrading,2040,0.76936889
+AB,Petroleum Crude.Production.Bitumen.Upgrading,2045,0.76936889
+AB,Petroleum Crude.Production.Bitumen.Upgrading,2050,0.76936889
+AB,Petroleum Crude.Production.Heavy,2020,1.28264271
+AB,Petroleum Crude.Production.Heavy,2025,1.24322343
+AB,Petroleum Crude.Production.Heavy,2030,1.25549683
+AB,Petroleum Crude.Production.Heavy,2035,1.17066597
+AB,Petroleum Crude.Production.Heavy,2040,1.0858351
+AB,Petroleum Crude.Production.Heavy,2045,1.0858351
+AB,Petroleum Crude.Production.Heavy,2050,1.0858351
+AB,Petroleum Crude.Production.Light Medium,2020,6.3652749
+AB,Petroleum Crude.Production.Light Medium,2025,6.1696518
+AB,Petroleum Crude.Production.Light Medium,2030,6.23056009
+AB,Petroleum Crude.Production.Light Medium,2035,5.8095763
+AB,Petroleum Crude.Production.Light Medium,2040,5.38859251
+AB,Petroleum Crude.Production.Light Medium,2045,5.38859251
+AB,Petroleum Crude.Production.Light Medium,2050,5.38859251
+AB,Petroleum Refining.Hydrogen,2020,0.33482515
+AB,Petroleum Refining.Hydrogen,2025,0.32453501
+AB,Petroleum Refining.Hydrogen,2030,0.3277389
+AB,Petroleum Refining.Hydrogen,2035,0.30559438
+AB,Petroleum Refining.Hydrogen,2040,0.28344986
+AB,Petroleum Refining.Hydrogen,2045,0.28344986
+AB,Petroleum Refining.Hydrogen,2050,0.28344986
+AB,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions,2020,2.67721978
+AB,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions.Lubes,2020,2.67721978
+AB,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions,2025,2.59494115
+AB,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions.Lubes,2025,2.59494115
+AB,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions,2030,2.62055904
+AB,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions.Lubes,2030,2.62055904
+AB,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions,2035,2.44349424
+AB,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions.Lubes,2035,2.44349424
+AB,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions,2040,2.26642944
+AB,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions.Lubes,2040,2.26642944
+AB,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions,2045,2.26642944
+AB,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions.Lubes,2045,2.26642944
+AB,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions,2050,2.26642944
+AB,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions.Lubes,2050,2.26642944
+AB,Pulp and Paper.Paper.Prepared Pulp,2020,3.38571273
+AB,Pulp and Paper.Paper.Prepared Pulp,2025,3.28166009
+AB,Pulp and Paper.Paper.Prepared Pulp,2030,3.31405743
+AB,Pulp and Paper.Paper.Prepared Pulp,2035,3.09013463
+AB,Pulp and Paper.Paper.Prepared Pulp,2040,2.86621183
+AB,Pulp and Paper.Paper.Prepared Pulp,2045,2.86621183
+AB,Pulp and Paper.Paper.Prepared Pulp,2050,2.86621183
+BC,Chemical Products.Chemical Product.Ammonia Methanol,2020,0.43996438
+BC,Chemical Products.Chemical Product.Ammonia Methanol,2025,0.46736796
+BC,Chemical Products.Chemical Product.Ammonia Methanol,2030,0.51920645
+BC,Chemical Products.Chemical Product.Ammonia Methanol,2035,0.51920645
+BC,Chemical Products.Chemical Product.Ammonia Methanol,2040,0.51920645
+BC,Chemical Products.Chemical Product.Ammonia Methanol,2045,0.51920645
+BC,Chemical Products.Chemical Product.Ammonia Methanol,2050,0.51920645
+BC,Coal Mining.Coal,2020,0.76161473
+BC,Coal Mining.Coal,2025,0.80573795
+BC,Coal Mining.Coal,2030,0.87653379
+BC,Coal Mining.Coal,2035,0.87653379
+BC,Coal Mining.Coal,2040,0.87653379
+BC,Coal Mining.Coal,2045,0.87653379
+BC,Coal Mining.Coal,2050,0.87653379
+BC,Ethanol.Production,2020,1.22071213
+BC,Ethanol.Production,2025,1.2391051
+BC,Ethanol.Production,2030,1.20438154
+BC,Ethanol.Production,2035,1.20438154
+BC,Ethanol.Production,2040,1.20438154
+BC,Ethanol.Production,2045,1.20438154
+BC,Ethanol.Production,2050,1.20438154
+BC,Hydrogen.Production,2020,0.56889321
+BC,Hydrogen.Production,2025,0.59589468
+BC,Hydrogen.Production,2030,0.61473808
+BC,Hydrogen.Production,2035,0.61473808
+BC,Hydrogen.Production,2040,0.61473808
+BC,Hydrogen.Production,2045,0.61473808
+BC,Hydrogen.Production,2050,0.61473808
+BC,Industrial Minerals.Products.Cement.Portland cement,2020,0.946273
+BC,Industrial Minerals.Products.Cement.Portland cement.Clinker,2020,0.946273
+BC,Industrial Minerals.Products.Cement.Portland cement,2025,0.97183055
+BC,Industrial Minerals.Products.Cement.Portland cement.Clinker,2025,0.97183055
+BC,Industrial Minerals.Products.Cement.Portland cement,2030,1.00509654
+BC,Industrial Minerals.Products.Cement.Portland cement.Clinker,2030,1.00509654
+BC,Industrial Minerals.Products.Cement.Portland cement,2035,1.00509654
+BC,Industrial Minerals.Products.Cement.Portland cement.Clinker,2035,1.00509654
+BC,Industrial Minerals.Products.Cement.Portland cement,2040,1.00509654
+BC,Industrial Minerals.Products.Cement.Portland cement.Clinker,2040,1.00509654
+BC,Industrial Minerals.Products.Cement.Portland cement,2045,1.00509654
+BC,Industrial Minerals.Products.Cement.Portland cement.Clinker,2045,1.00509654
+BC,Industrial Minerals.Products.Cement.Portland cement,2050,1.00509654
+BC,Industrial Minerals.Products.Cement.Portland cement.Clinker,2050,1.00509654
+BC,Industrial Minerals.Products.Lime,2020,0.85699482
+BC,Industrial Minerals.Products.Lime,2025,0.88012645
+BC,Industrial Minerals.Products.Lime,2030,0.91017591
+BC,Industrial Minerals.Products.Lime,2035,0.91017591
+BC,Industrial Minerals.Products.Lime,2040,0.91017591
+BC,Industrial Minerals.Products.Lime,2045,0.91017591
+BC,Industrial Minerals.Products.Lime,2050,0.91017591
+BC,Light Industrial.Manufacturing.Food Tobacco and Beverage,2020,0.30263162
+BC,Light Industrial.Manufacturing.Food Tobacco and Beverage,2025,0.31699548
+BC,Light Industrial.Manufacturing.Food Tobacco and Beverage,2030,0.32701952
+BC,Light Industrial.Manufacturing.Food Tobacco and Beverage,2035,0.32701952
+BC,Light Industrial.Manufacturing.Food Tobacco and Beverage,2040,0.32701952
+BC,Light Industrial.Manufacturing.Food Tobacco and Beverage,2045,0.32701952
+BC,Light Industrial.Manufacturing.Food Tobacco and Beverage,2050,0.32701952
+BC,Light Industrial.Manufacturing.Rubber and Plastics,2020,0.32231714
+BC,Light Industrial.Manufacturing.Rubber and Plastics,2025,0.33761533
+BC,Light Industrial.Manufacturing.Rubber and Plastics,2030,0.34829141
+BC,Light Industrial.Manufacturing.Rubber and Plastics,2035,0.34829141
+BC,Light Industrial.Manufacturing.Rubber and Plastics,2040,0.34829141
+BC,Light Industrial.Manufacturing.Rubber and Plastics,2045,0.34829141
+BC,Light Industrial.Manufacturing.Rubber and Plastics,2050,0.34829141
+BC,Light Industrial.Manufacturing.Transportation Equipment,2020,0.3388574
+BC,Light Industrial.Manufacturing.Transportation Equipment,2025,0.35494065
+BC,Light Industrial.Manufacturing.Transportation Equipment,2030,0.36616459
+BC,Light Industrial.Manufacturing.Transportation Equipment,2035,0.36616459
+BC,Light Industrial.Manufacturing.Transportation Equipment,2040,0.36616459
+BC,Light Industrial.Manufacturing.Transportation Equipment,2045,0.36616459
+BC,Light Industrial.Manufacturing.Transportation Equipment,2050,0.36616459
+BC,Light Industrial.Manufacturing.Wood Products,2020,0.64177843
+BC,Light Industrial.Manufacturing.Wood Products,2025,0.67223927
+BC,Light Industrial.Manufacturing.Wood Products,2030,0.69349684
+BC,Light Industrial.Manufacturing.Wood Products,2035,0.69349684
+BC,Light Industrial.Manufacturing.Wood Products,2040,0.69349684
+BC,Light Industrial.Manufacturing.Wood Products,2045,0.69349684
+BC,Light Industrial.Manufacturing.Wood Products,2050,0.69349684
+BC,Metal Smelting.Primary Metals.Aluminum.Primary Aluminum.Electrolysis,2020,0.88407327
+BC,Metal Smelting.Primary Metals.Aluminum.Primary Aluminum.Electrolysis,2025,0.91020793
+BC,Metal Smelting.Primary Metals.Aluminum.Primary Aluminum.Electrolysis,2030,0.95330851
+BC,Metal Smelting.Primary Metals.Aluminum.Primary Aluminum.Electrolysis,2035,0.95330851
+BC,Metal Smelting.Primary Metals.Aluminum.Primary Aluminum.Electrolysis,2040,0.95330851
+BC,Metal Smelting.Primary Metals.Aluminum.Primary Aluminum.Electrolysis,2045,0.95330851
+BC,Metal Smelting.Primary Metals.Aluminum.Primary Aluminum.Electrolysis,2050,0.95330851
+BC,Metal Smelting.Primary Metals.Copper.Metallurgy.Hydro Metallurgy,2020,0.12017032
+BC,Metal Smelting.Primary Metals.Copper.Metallurgy.Hydro Metallurgy,2025,0.12633675
+BC,Metal Smelting.Primary Metals.Copper.Metallurgy.Hydro Metallurgy,2030,0.13296156
+BC,Metal Smelting.Primary Metals.Copper.Metallurgy.Hydro Metallurgy,2035,0.13296156
+BC,Metal Smelting.Primary Metals.Copper.Metallurgy.Hydro Metallurgy,2040,0.13296156
+BC,Metal Smelting.Primary Metals.Copper.Metallurgy.Hydro Metallurgy,2045,0.13296156
+BC,Metal Smelting.Primary Metals.Copper.Metallurgy.Hydro Metallurgy,2050,0.13296156
+BC,Metal Smelting.Primary Metals.Lead.Metallurgy.Hydro Metallurgy,2020,0.05382286
+BC,Metal Smelting.Primary Metals.Lead.Metallurgy.Hydro Metallurgy,2025,0.05658474
+BC,Metal Smelting.Primary Metals.Lead.Metallurgy.Hydro Metallurgy,2030,0.05955191
+BC,Metal Smelting.Primary Metals.Lead.Metallurgy.Hydro Metallurgy,2035,0.05955191
+BC,Metal Smelting.Primary Metals.Lead.Metallurgy.Hydro Metallurgy,2040,0.05955191
+BC,Metal Smelting.Primary Metals.Lead.Metallurgy.Hydro Metallurgy,2045,0.05955191
+BC,Metal Smelting.Primary Metals.Lead.Metallurgy.Hydro Metallurgy,2050,0.05955191
+BC,Metal Smelting.Primary Metals.Lead.Metallurgy.Pyro Metallurgy,2020,0.11197643
+BC,Metal Smelting.Primary Metals.Lead.Metallurgy.Pyro Metallurgy,2025,0.1177224
+BC,Metal Smelting.Primary Metals.Lead.Metallurgy.Pyro Metallurgy,2030,0.12389549
+BC,Metal Smelting.Primary Metals.Lead.Metallurgy.Pyro Metallurgy,2035,0.12389549
+BC,Metal Smelting.Primary Metals.Lead.Metallurgy.Pyro Metallurgy,2040,0.12389549
+BC,Metal Smelting.Primary Metals.Lead.Metallurgy.Pyro Metallurgy,2045,0.12389549
+BC,Metal Smelting.Primary Metals.Lead.Metallurgy.Pyro Metallurgy,2050,0.12389549
+BC,Metal Smelting.Primary Metals.Nickel.Metallurgy.Pyro Metallurgy,2020,0.15864662
+BC,Metal Smelting.Primary Metals.Nickel.Metallurgy.Pyro Metallurgy,2025,0.16678743
+BC,Metal Smelting.Primary Metals.Nickel.Metallurgy.Pyro Metallurgy,2030,0.17553337
+BC,Metal Smelting.Primary Metals.Nickel.Metallurgy.Pyro Metallurgy,2035,0.17553337
+BC,Metal Smelting.Primary Metals.Nickel.Metallurgy.Pyro Metallurgy,2040,0.17553337
+BC,Metal Smelting.Primary Metals.Nickel.Metallurgy.Pyro Metallurgy,2045,0.17553337
+BC,Metal Smelting.Primary Metals.Nickel.Metallurgy.Pyro Metallurgy,2050,0.17553337
+BC,Metal Smelting.Primary Metals.Zinc.Metallurgy.Hydro Metallurgy,2020,0.01309908
+BC,Metal Smelting.Primary Metals.Zinc.Metallurgy.Hydro Metallurgy,2025,0.01377125
+BC,Metal Smelting.Primary Metals.Zinc.Metallurgy.Hydro Metallurgy,2030,0.01449338
+BC,Metal Smelting.Primary Metals.Zinc.Metallurgy.Hydro Metallurgy,2035,0.01449338
+BC,Metal Smelting.Primary Metals.Zinc.Metallurgy.Hydro Metallurgy,2040,0.01449338
+BC,Metal Smelting.Primary Metals.Zinc.Metallurgy.Hydro Metallurgy,2045,0.01449338
+BC,Metal Smelting.Primary Metals.Zinc.Metallurgy.Hydro Metallurgy,2050,0.01449338
+BC,Metal Smelting.Primary Metals.Zinc.Metallurgy.Pyro Metallurgy,2020,0.12280043
+BC,Metal Smelting.Primary Metals.Zinc.Metallurgy.Pyro Metallurgy,2025,0.12910183
+BC,Metal Smelting.Primary Metals.Zinc.Metallurgy.Pyro Metallurgy,2030,0.13587163
+BC,Metal Smelting.Primary Metals.Zinc.Metallurgy.Pyro Metallurgy,2035,0.13587163
+BC,Metal Smelting.Primary Metals.Zinc.Metallurgy.Pyro Metallurgy,2040,0.13587163
+BC,Metal Smelting.Primary Metals.Zinc.Metallurgy.Pyro Metallurgy,2045,0.13587163
+BC,Metal Smelting.Primary Metals.Zinc.Metallurgy.Pyro Metallurgy,2050,0.13587163
+BC,Natural Gas.Production.Transmission,2020,6.62046974
+BC,Natural Gas.Production.Transmission,2025,6.98394835
+BC,Natural Gas.Production.Transmission,2030,7.48465276
+BC,Natural Gas.Production.Transmission,2035,7.48465276
+BC,Natural Gas.Production.Transmission,2040,7.48465276
+BC,Natural Gas.Production.Transmission,2045,7.48465276
+BC,Natural Gas.Production.Transmission,2050,7.48465276
+BC,Petroleum Crude.Production.Light Medium,2020,4.76147169
+BC,Petroleum Crude.Production.Light Medium,2025,5.05386909
+BC,Petroleum Crude.Production.Light Medium,2030,5.59102761
+BC,Petroleum Crude.Production.Light Medium,2035,5.59102761
+BC,Petroleum Crude.Production.Light Medium,2040,5.59102761
+BC,Petroleum Crude.Production.Light Medium,2045,5.59102761
+BC,Petroleum Crude.Production.Light Medium,2050,5.59102761
+BC,Petroleum Refining.Hydrogen,2020,0.63014307
+BC,Petroleum Refining.Hydrogen,2025,0.66005167
+BC,Petroleum Refining.Hydrogen,2030,0.68092383
+BC,Petroleum Refining.Hydrogen,2035,0.68092383
+BC,Petroleum Refining.Hydrogen,2040,0.68092383
+BC,Petroleum Refining.Hydrogen,2045,0.68092383
+BC,Petroleum Refining.Hydrogen,2050,0.68092383
+BC,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions,2020,2.37435862
+BC,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions.Lubes,2020,2.37435862
+BC,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions,2025,2.48705322
+BC,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions.Lubes,2025,2.48705322
+BC,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions,2030,2.56569887
+BC,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions.Lubes,2030,2.56569887
+BC,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions,2035,2.56569887
+BC,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions.Lubes,2035,2.56569887
+BC,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions,2040,2.56569887
+BC,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions.Lubes,2040,2.56569887
+BC,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions,2045,2.56569887
+BC,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions.Lubes,2045,2.56569887
+BC,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions,2050,2.56569887
+BC,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions.Lubes,2050,2.56569887
+BC,Pulp and Paper.Paper.Prepared Pulp,2020,2.08894095
+BC,Pulp and Paper.Paper.Prepared Pulp,2025,2.18808872
+BC,Pulp and Paper.Paper.Prepared Pulp,2030,2.25728052
+BC,Pulp and Paper.Paper.Prepared Pulp,2035,2.25728052
+BC,Pulp and Paper.Paper.Prepared Pulp,2040,2.25728052
+BC,Pulp and Paper.Paper.Prepared Pulp,2045,2.25728052
+BC,Pulp and Paper.Paper.Prepared Pulp,2050,2.25728052
+MB,Ethanol.Production,,1.52818313
+MB,Hydrogen.Production,,0.70017625
+MB,Light Industrial.Manufacturing.Food Tobacco and Beverage,,0.3549202
+MB,Light Industrial.Manufacturing.Rubber and Plastics,,0.38745923
+MB,Light Industrial.Manufacturing.Transportation Equipment,,0.41081915
+MB,Light Industrial.Manufacturing.Wood Products,,0.69302886
+MB,Metal Smelting.Primary Metals.Aluminum.Primary Aluminum.Electrolysis,,0.8098608
+MB,Metal Smelting.Primary Metals.Copper.Metallurgy.Pyro Metallurgy,,5.04332226
+MB,Metal Smelting.Primary Metals.Nickel.Metallurgy.Pyro Metallurgy,,1.09632712
+MB,Metal Smelting.Primary Metals.Zinc.Metallurgy.Hydro Metallurgy,,0.07623026
+MB,Metal Smelting.Primary Metals.Zinc.Metallurgy.Pyro Metallurgy,,0.25073233
+MB,Natural Gas.Production.Transmission,,9.39610272
+MB,Petroleum Crude.Production.Light Medium,,4.81918099
+NB,Ethanol.Production,2020,1.91763443
+NB,Ethanol.Production,2025,1.81878729
+NB,Ethanol.Production,2030,1.70919591
+NB,Ethanol.Production,2035,1.70919591
+NB,Ethanol.Production,2040,1.70919591
+NB,Ethanol.Production,2045,1.70919591
+NB,Ethanol.Production,2050,1.70919591
+NB,Hydrogen.Production,2020,0.87522032
+NB,Hydrogen.Production,2025,0.85659861
+NB,Hydrogen.Production,2030,0.85438174
+NB,Hydrogen.Production,2035,0.85438174
+NB,Hydrogen.Production,2040,0.85438174
+NB,Hydrogen.Production,2045,0.85438174
+NB,Hydrogen.Production,2050,0.85438174
+NB,Light Industrial.Manufacturing.Food Tobacco and Beverage,2020,0.29131144
+NB,Light Industrial.Manufacturing.Food Tobacco and Beverage,2025,0.28511332
+NB,Light Industrial.Manufacturing.Food Tobacco and Beverage,2030,0.28437545
+NB,Light Industrial.Manufacturing.Food Tobacco and Beverage,2035,0.28437545
+NB,Light Industrial.Manufacturing.Food Tobacco and Beverage,2040,0.28437545
+NB,Light Industrial.Manufacturing.Food Tobacco and Beverage,2045,0.28437545
+NB,Light Industrial.Manufacturing.Food Tobacco and Beverage,2050,0.28437545
+NB,Light Industrial.Manufacturing.Transportation Equipment,2020,0.47385006
+NB,Light Industrial.Manufacturing.Transportation Equipment,2025,0.46376814
+NB,Light Industrial.Manufacturing.Transportation Equipment,2030,0.46256791
+NB,Light Industrial.Manufacturing.Transportation Equipment,2035,0.46256791
+NB,Light Industrial.Manufacturing.Transportation Equipment,2040,0.46256791
+NB,Light Industrial.Manufacturing.Transportation Equipment,2045,0.46256791
+NB,Light Industrial.Manufacturing.Transportation Equipment,2050,0.46256791
+NB,Light Industrial.Manufacturing.Wood Products,2020,0.88262038
+NB,Light Industrial.Manufacturing.Wood Products,2025,0.86384122
+NB,Light Industrial.Manufacturing.Wood Products,2030,0.86160561
+NB,Light Industrial.Manufacturing.Wood Products,2035,0.86160561
+NB,Light Industrial.Manufacturing.Wood Products,2040,0.86160561
+NB,Light Industrial.Manufacturing.Wood Products,2045,0.86160561
+NB,Light Industrial.Manufacturing.Wood Products,2050,0.86160561
+NB,Natural Gas.Production.Supply.Extraction,2020,3.55557287
+NB,Natural Gas.Production.Supply.Extraction,2025,3.47992239
+NB,Natural Gas.Production.Supply.Extraction,2030,3.47091638
+NB,Natural Gas.Production.Supply.Extraction,2035,3.47091638
+NB,Natural Gas.Production.Supply.Extraction,2040,3.47091638
+NB,Natural Gas.Production.Supply.Extraction,2045,3.47091638
+NB,Natural Gas.Production.Supply.Extraction,2050,3.47091638
+NB,Natural Gas.Production.Transmission,2020,11.43586567
+NB,Natural Gas.Production.Transmission,2025,11.19255033
+NB,Natural Gas.Production.Transmission,2030,11.16356833
+NB,Natural Gas.Production.Transmission,2035,11.16356833
+NB,Natural Gas.Production.Transmission,2040,11.16356833
+NB,Natural Gas.Production.Transmission,2045,11.16356833
+NB,Natural Gas.Production.Transmission,2050,11.16356833
+NB,Petroleum Refining.Hydrogen,2020,0.99613488
+NB,Petroleum Refining.Hydrogen,2025,0.97494052
+NB,Petroleum Refining.Hydrogen,2030,0.97241738
+NB,Petroleum Refining.Hydrogen,2035,0.97241738
+NB,Petroleum Refining.Hydrogen,2040,0.97241738
+NB,Petroleum Refining.Hydrogen,2045,0.97241738
+NB,Petroleum Refining.Hydrogen,2050,0.97241738
+NB,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions,2020,3.63852538
+NB,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions.Lubes,2020,3.63852538
+NB,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions,2025,3.56110995
+NB,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions.Lubes,2025,3.56110995
+NB,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions,2030,3.55189382
+NB,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions.Lubes,2030,3.55189382
+NB,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions,2035,3.55189382
+NB,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions.Lubes,2035,3.55189382
+NB,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions,2040,3.55189382
+NB,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions.Lubes,2040,3.55189382
+NB,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions,2045,3.55189382
+NB,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions.Lubes,2045,3.55189382
+NB,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions,2050,3.55189382
+NB,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions.Lubes,2050,3.55189382
+NB,Pulp and Paper.Paper.Prepared Pulp,2020,0.27368192
+NB,Pulp and Paper.Paper.Prepared Pulp,2025,0.2678589
+NB,Pulp and Paper.Paper.Prepared Pulp,2030,0.26716568
+NB,Pulp and Paper.Paper.Prepared Pulp,2035,0.26716568
+NB,Pulp and Paper.Paper.Prepared Pulp,2040,0.26716568
+NB,Pulp and Paper.Paper.Prepared Pulp,2045,0.26716568
+NB,Pulp and Paper.Paper.Prepared Pulp,2050,0.26716568
+NL,Ethanol.Production,2020,1.76799167
+NL,Ethanol.Production,2025,1.62455532
+NL,Ethanol.Production,2030,1.50396267
+NL,Ethanol.Production,2035,1.50396267
+NL,Ethanol.Production,2040,1.50396267
+NL,Ethanol.Production,2045,1.50396267
+NL,Ethanol.Production,2050,1.50396267
+NL,Hydrogen.Production,2020,0.80520269
+NL,Hydrogen.Production,2025,0.76349006
+NL,Hydrogen.Production,2030,0.75018884
+NL,Hydrogen.Production,2035,0.75018884
+NL,Hydrogen.Production,2040,0.75018884
+NL,Hydrogen.Production,2045,0.75018884
+NL,Hydrogen.Production,2050,0.75018884
+NL,Industrial Minerals.Products.Cement.Portland cement,2020,1.04670598
+NL,Industrial Minerals.Products.Cement.Portland cement.Clinker,2020,1.04670598
+NL,Industrial Minerals.Products.Cement.Portland cement,2025,0.96178721
+NL,Industrial Minerals.Products.Cement.Portland cement.Clinker,2025,0.96178721
+NL,Industrial Minerals.Products.Cement.Portland cement,2030,0.89039261
+NL,Industrial Minerals.Products.Cement.Portland cement.Clinker,2030,0.89039261
+NL,Industrial Minerals.Products.Cement.Portland cement,2035,0.89039261
+NL,Industrial Minerals.Products.Cement.Portland cement.Clinker,2035,0.89039261
+NL,Industrial Minerals.Products.Cement.Portland cement,2040,0.89039261
+NL,Industrial Minerals.Products.Cement.Portland cement.Clinker,2040,0.89039261
+NL,Industrial Minerals.Products.Cement.Portland cement,2045,0.89039261
+NL,Industrial Minerals.Products.Cement.Portland cement.Clinker,2045,0.89039261
+NL,Industrial Minerals.Products.Cement.Portland cement,2050,0.89039261
+NL,Industrial Minerals.Products.Cement.Portland cement.Clinker,2050,0.89039261
+NL,Industrial Minerals.Products.Lime,2020,0.982931
+NL,Industrial Minerals.Products.Lime,2025,0.90318626
+NL,Industrial Minerals.Products.Lime,2030,0.83614168
+NL,Industrial Minerals.Products.Lime,2035,0.83614168
+NL,Industrial Minerals.Products.Lime,2040,0.83614168
+NL,Industrial Minerals.Products.Lime,2045,0.83614168
+NL,Industrial Minerals.Products.Lime,2050,0.83614168
+NL,Light Industrial.Manufacturing.Food Tobacco and Beverage,2020,0.33531267
+NL,Light Industrial.Manufacturing.Food Tobacco and Beverage,2025,0.31794217
+NL,Light Industrial.Manufacturing.Food Tobacco and Beverage,2030,0.31240311
+NL,Light Industrial.Manufacturing.Food Tobacco and Beverage,2035,0.31240311
+NL,Light Industrial.Manufacturing.Food Tobacco and Beverage,2040,0.31240311
+NL,Light Industrial.Manufacturing.Food Tobacco and Beverage,2045,0.31240311
+NL,Light Industrial.Manufacturing.Food Tobacco and Beverage,2050,0.31240311
+NL,Light Industrial.Manufacturing.Transportation Equipment,2020,0.51921989
+NL,Light Industrial.Manufacturing.Transportation Equipment,2025,0.49232228
+NL,Light Industrial.Manufacturing.Transportation Equipment,2030,0.48374524
+NL,Light Industrial.Manufacturing.Transportation Equipment,2035,0.48374524
+NL,Light Industrial.Manufacturing.Transportation Equipment,2040,0.48374524
+NL,Light Industrial.Manufacturing.Transportation Equipment,2045,0.48374524
+NL,Light Industrial.Manufacturing.Transportation Equipment,2050,0.48374524
+NL,Light Industrial.Manufacturing.Wood Products,2020,0.96437946
+NL,Light Industrial.Manufacturing.Wood Products,2025,0.91442086
+NL,Light Industrial.Manufacturing.Wood Products,2030,0.89849018
+NL,Light Industrial.Manufacturing.Wood Products,2035,0.89849018
+NL,Light Industrial.Manufacturing.Wood Products,2040,0.89849018
+NL,Light Industrial.Manufacturing.Wood Products,2045,0.89849018
+NL,Light Industrial.Manufacturing.Wood Products,2050,0.89849018
+NL,Metal Smelting.Primary Metals.Copper.Metallurgy.Pyro Metallurgy,2020,0.0
+NL,Metal Smelting.Primary Metals.Copper.Metallurgy.Pyro Metallurgy,2025,0.0
+NL,Metal Smelting.Primary Metals.Copper.Metallurgy.Pyro Metallurgy,2030,0.0
+NL,Metal Smelting.Primary Metals.Copper.Metallurgy.Pyro Metallurgy,2035,0.0
+NL,Metal Smelting.Primary Metals.Copper.Metallurgy.Pyro Metallurgy,2040,0.0
+NL,Metal Smelting.Primary Metals.Copper.Metallurgy.Pyro Metallurgy,2045,0.0
+NL,Metal Smelting.Primary Metals.Copper.Metallurgy.Pyro Metallurgy,2050,0.0
+NL,Metal Smelting.Primary Metals.Lead.Metallurgy.Pyro Metallurgy,2020,0.0
+NL,Metal Smelting.Primary Metals.Lead.Metallurgy.Pyro Metallurgy,2025,0.0
+NL,Metal Smelting.Primary Metals.Lead.Metallurgy.Pyro Metallurgy,2030,0.0
+NL,Metal Smelting.Primary Metals.Lead.Metallurgy.Pyro Metallurgy,2035,0.0
+NL,Metal Smelting.Primary Metals.Lead.Metallurgy.Pyro Metallurgy,2040,0.0
+NL,Metal Smelting.Primary Metals.Lead.Metallurgy.Pyro Metallurgy,2045,0.0
+NL,Metal Smelting.Primary Metals.Lead.Metallurgy.Pyro Metallurgy,2050,0.0
+NL,Metal Smelting.Primary Metals.Nickel.Metallurgy.Pyro Metallurgy,2020,0.0
+NL,Metal Smelting.Primary Metals.Nickel.Metallurgy.Pyro Metallurgy,2025,0.0
+NL,Metal Smelting.Primary Metals.Nickel.Metallurgy.Pyro Metallurgy,2030,0.0
+NL,Metal Smelting.Primary Metals.Nickel.Metallurgy.Pyro Metallurgy,2035,0.0
+NL,Metal Smelting.Primary Metals.Nickel.Metallurgy.Pyro Metallurgy,2040,0.0
+NL,Metal Smelting.Primary Metals.Nickel.Metallurgy.Pyro Metallurgy,2045,0.0
+NL,Metal Smelting.Primary Metals.Nickel.Metallurgy.Pyro Metallurgy,2050,0.0
+NL,Metal Smelting.Primary Metals.Zinc.Metallurgy.Pyro Metallurgy,2020,3.8e-07
+NL,Metal Smelting.Primary Metals.Zinc.Metallurgy.Pyro Metallurgy,2025,3.6e-07
+NL,Metal Smelting.Primary Metals.Zinc.Metallurgy.Pyro Metallurgy,2030,3.5e-07
+NL,Metal Smelting.Primary Metals.Zinc.Metallurgy.Pyro Metallurgy,2035,3.5e-07
+NL,Metal Smelting.Primary Metals.Zinc.Metallurgy.Pyro Metallurgy,2040,3.5e-07
+NL,Metal Smelting.Primary Metals.Zinc.Metallurgy.Pyro Metallurgy,2045,3.5e-07
+NL,Metal Smelting.Primary Metals.Zinc.Metallurgy.Pyro Metallurgy,2050,3.5e-07
+NL,Petroleum Crude.Production.Light Medium,2020,1.47659159
+NL,Petroleum Crude.Production.Light Medium,2025,1.40009841
+NL,Petroleum Crude.Production.Light Medium,2030,1.37570645
+NL,Petroleum Crude.Production.Light Medium,2035,1.37570645
+NL,Petroleum Crude.Production.Light Medium,2040,1.37570645
+NL,Petroleum Crude.Production.Light Medium,2045,1.37570645
+NL,Petroleum Crude.Production.Light Medium,2050,1.37570645
+NL,Petroleum Refining.Hydrogen,2020,0.87401688
+NL,Petroleum Refining.Hydrogen,2025,0.82873941
+NL,Petroleum Refining.Hydrogen,2030,0.81430144
+NL,Petroleum Refining.Hydrogen,2035,0.81430144
+NL,Petroleum Refining.Hydrogen,2040,0.81430144
+NL,Petroleum Refining.Hydrogen,2045,0.81430144
+NL,Petroleum Refining.Hydrogen,2050,0.81430144
+NL,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions,2020,3.28666457
+NL,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions.Lubes,2020,3.28666457
+NL,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions,2025,3.11640258
+NL,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions.Lubes,2025,3.11640258
+NL,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions,2030,3.06210985
+NL,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions.Lubes,2030,3.06210985
+NL,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions,2035,3.06210985
+NL,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions.Lubes,2035,3.06210985
+NL,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions,2040,3.06210985
+NL,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions.Lubes,2040,3.06210985
+NL,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions,2045,3.06210985
+NL,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions.Lubes,2045,3.06210985
+NL,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions,2050,3.06210985
+NL,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions.Lubes,2050,3.06210985
+NL,Pulp and Paper.Paper.Prepared Pulp,2020,0.26651541
+NL,Pulp and Paper.Paper.Prepared Pulp,2025,0.25270888
+NL,Pulp and Paper.Paper.Prepared Pulp,2030,0.24830628
+NL,Pulp and Paper.Paper.Prepared Pulp,2035,0.24830628
+NL,Pulp and Paper.Paper.Prepared Pulp,2040,0.24830628
+NL,Pulp and Paper.Paper.Prepared Pulp,2045,0.24830628
+NL,Pulp and Paper.Paper.Prepared Pulp,2050,0.24830628
+NS,Ethanol.Production,2020,1.9797889
+NS,Ethanol.Production,2025,1.94917361
+NS,Ethanol.Production,2030,1.89371112
+NS,Ethanol.Production,2035,1.89371112
+NS,Ethanol.Production,2040,1.89371112
+NS,Ethanol.Production,2045,1.89371112
+NS,Ethanol.Production,2050,1.89371112
+NS,Hydrogen.Production,2020,0.87522032
+NS,Hydrogen.Production,2025,0.8891866
+NS,Hydrogen.Production,2030,0.91689748
+NS,Hydrogen.Production,2035,0.91689748
+NS,Hydrogen.Production,2040,0.91689748
+NS,Hydrogen.Production,2045,0.91689748
+NS,Hydrogen.Production,2050,0.91689748
+NS,Industrial Minerals.Products.Cement.Portland cement,2020,1.0882058
+NS,Industrial Minerals.Products.Cement.Portland cement.Clinker,2020,1.0882058
+NS,Industrial Minerals.Products.Cement.Portland cement,2025,1.0882058
+NS,Industrial Minerals.Products.Cement.Portland cement.Clinker,2025,1.0882058
+NS,Industrial Minerals.Products.Cement.Portland cement,2030,1.0882058
+NS,Industrial Minerals.Products.Cement.Portland cement.Clinker,2030,1.0882058
+NS,Industrial Minerals.Products.Cement.Portland cement,2035,1.0882058
+NS,Industrial Minerals.Products.Cement.Portland cement.Clinker,2035,1.0882058
+NS,Industrial Minerals.Products.Cement.Portland cement,2040,1.0882058
+NS,Industrial Minerals.Products.Cement.Portland cement.Clinker,2040,1.0882058
+NS,Industrial Minerals.Products.Cement.Portland cement,2045,1.0882058
+NS,Industrial Minerals.Products.Cement.Portland cement.Clinker,2045,1.0882058
+NS,Industrial Minerals.Products.Cement.Portland cement,2050,1.0882058
+NS,Industrial Minerals.Products.Cement.Portland cement.Clinker,2050,1.0882058
+NS,Industrial Minerals.Products.Lime,2020,0.97100176
+NS,Industrial Minerals.Products.Lime,2025,0.97100176
+NS,Industrial Minerals.Products.Lime,2030,0.97100176
+NS,Industrial Minerals.Products.Lime,2035,0.97100176
+NS,Industrial Minerals.Products.Lime,2040,0.97100176
+NS,Industrial Minerals.Products.Lime,2045,0.97100176
+NS,Industrial Minerals.Products.Lime,2050,0.97100176
+NS,Light Industrial.Manufacturing.Food Tobacco and Beverage,2020,0.33804343
+NS,Light Industrial.Manufacturing.Food Tobacco and Beverage,2025,0.34343774
+NS,Light Industrial.Manufacturing.Food Tobacco and Beverage,2030,0.35414073
+NS,Light Industrial.Manufacturing.Food Tobacco and Beverage,2035,0.35414073
+NS,Light Industrial.Manufacturing.Food Tobacco and Beverage,2040,0.35414073
+NS,Light Industrial.Manufacturing.Food Tobacco and Beverage,2045,0.35414073
+NS,Light Industrial.Manufacturing.Food Tobacco and Beverage,2050,0.35414073
+NS,Light Industrial.Manufacturing.Transportation Equipment,2020,0.46495038
+NS,Light Industrial.Manufacturing.Transportation Equipment,2025,0.47236981
+NS,Light Industrial.Manufacturing.Transportation Equipment,2030,0.48709088
+NS,Light Industrial.Manufacturing.Transportation Equipment,2035,0.48709088
+NS,Light Industrial.Manufacturing.Transportation Equipment,2040,0.48709088
+NS,Light Industrial.Manufacturing.Transportation Equipment,2045,0.48709088
+NS,Light Industrial.Manufacturing.Transportation Equipment,2050,0.48709088
+NS,Light Industrial.Manufacturing.Wood Products,2020,0.8674781
+NS,Light Industrial.Manufacturing.Wood Products,2025,0.88132084
+NS,Light Industrial.Manufacturing.Wood Products,2030,0.90878658
+NS,Light Industrial.Manufacturing.Wood Products,2035,0.90878658
+NS,Light Industrial.Manufacturing.Wood Products,2040,0.90878658
+NS,Light Industrial.Manufacturing.Wood Products,2045,0.90878658
+NS,Light Industrial.Manufacturing.Wood Products,2050,0.90878658
+NS,Natural Gas.Production.Transmission,2020,11.49616767
+NS,Natural Gas.Production.Transmission,2025,11.67961814
+NS,Natural Gas.Production.Transmission,2030,12.04358824
+NS,Natural Gas.Production.Transmission,2035,12.04358824
+NS,Natural Gas.Production.Transmission,2040,12.04358824
+NS,Natural Gas.Production.Transmission,2045,12.04358824
+NS,Natural Gas.Production.Transmission,2050,12.04358824
+NS,Pulp and Paper.Paper.Prepared Pulp,2020,0.48520416
+NS,Pulp and Paper.Paper.Prepared Pulp,2025,0.5006894
+NS,Pulp and Paper.Paper.Prepared Pulp,2030,0.53141408
+NS,Pulp and Paper.Paper.Prepared Pulp,2035,0.53141408
+NS,Pulp and Paper.Paper.Prepared Pulp,2040,0.53141408
+NS,Pulp and Paper.Paper.Prepared Pulp,2045,0.53141408
+NS,Pulp and Paper.Paper.Prepared Pulp,2050,0.53141408
+ON,Chemical Products.Chemical Product.Ammonia Methanol,2020,0.55766078
+ON,Chemical Products.Chemical Product.Ammonia Methanol,2025,0.56093228
+ON,Chemical Products.Chemical Product.Ammonia Methanol,2030,0.57747111
+ON,Chemical Products.Chemical Product.Ammonia Methanol,2035,0.57747111
+ON,Chemical Products.Chemical Product.Ammonia Methanol,2040,0.57747111
+ON,Chemical Products.Chemical Product.Ammonia Methanol,2045,0.57747111
+ON,Chemical Products.Chemical Product.Ammonia Methanol,2050,0.57747111
+ON,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.All Polymerization,2020,1.0865528
+ON,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.All Polymerization,2025,1.05440915
+ON,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.All Polymerization,2030,1.01543392
+ON,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.All Polymerization,2035,1.01543392
+ON,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.All Polymerization,2040,1.01543392
+ON,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.All Polymerization,2045,1.01543392
+ON,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.All Polymerization,2050,1.01543392
+ON,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.BTX Reforming,2020,0.28916609
+ON,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.BTX Reforming,2025,0.28061165
+ON,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.BTX Reforming,2030,0.2702391
+ON,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.BTX Reforming,2035,0.2702391
+ON,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.BTX Reforming,2040,0.2702391
+ON,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.BTX Reforming,2045,0.2702391
+ON,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.BTX Reforming,2050,0.2702391
+ON,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.Intermediate Production,2020,3.13275005
+ON,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.Intermediate Production,2025,3.05086034
+ON,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.Intermediate Production,2030,2.95486917
+ON,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.Intermediate Production,2035,2.95486917
+ON,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.Intermediate Production,2040,2.95486917
+ON,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.Intermediate Production,2045,2.95486917
+ON,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.Intermediate Production,2050,2.95486917
+ON,Ethanol.Production,2020,1.77126392
+ON,Ethanol.Production,2025,1.71886436
+ON,Ethanol.Production,2030,1.65532817
+ON,Ethanol.Production,2035,1.65532817
+ON,Ethanol.Production,2040,1.65532817
+ON,Ethanol.Production,2045,1.65532817
+ON,Ethanol.Production,2050,1.65532817
+ON,Hydrogen.Production,2020,0.80520269
+ON,Hydrogen.Production,2025,0.80631999
+ON,Hydrogen.Production,2030,0.8241658
+ON,Hydrogen.Production,2035,0.8241658
+ON,Hydrogen.Production,2040,0.8241658
+ON,Hydrogen.Production,2045,0.8241658
+ON,Hydrogen.Production,2050,0.8241658
+ON,Industrial Minerals.Products.Cement.Portland cement,2020,1.11233391
+ON,Industrial Minerals.Products.Cement.Portland cement.Clinker,2020,1.11233391
+ON,Industrial Minerals.Products.Cement.Portland cement,2025,1.0827759
+ON,Industrial Minerals.Products.Cement.Portland cement.Clinker,2025,1.0827759
+ON,Industrial Minerals.Products.Cement.Portland cement,2030,1.04796105
+ON,Industrial Minerals.Products.Cement.Portland cement.Clinker,2030,1.04796105
+ON,Industrial Minerals.Products.Cement.Portland cement,2035,1.04796105
+ON,Industrial Minerals.Products.Cement.Portland cement.Clinker,2035,1.04796105
+ON,Industrial Minerals.Products.Cement.Portland cement,2040,1.04796105
+ON,Industrial Minerals.Products.Cement.Portland cement.Clinker,2040,1.04796105
+ON,Industrial Minerals.Products.Cement.Portland cement,2045,1.04796105
+ON,Industrial Minerals.Products.Cement.Portland cement.Clinker,2045,1.04796105
+ON,Industrial Minerals.Products.Cement.Portland cement,2050,1.04796105
+ON,Industrial Minerals.Products.Cement.Portland cement.Clinker,2050,1.04796105
+ON,Industrial Minerals.Products.Lime,2020,0.97331065
+ON,Industrial Minerals.Products.Lime,2025,0.94754261
+ON,Industrial Minerals.Products.Lime,2030,0.91722439
+ON,Industrial Minerals.Products.Lime,2035,0.91722439
+ON,Industrial Minerals.Products.Lime,2040,0.91722439
+ON,Industrial Minerals.Products.Lime,2045,0.91722439
+ON,Industrial Minerals.Products.Lime,2050,0.91722439
+ON,Iron and Steel.Molten Steel.Integrated,2020,9.83295875
+ON,Iron and Steel.Molten Steel.Integrated,2025,9.54206889
+ON,Iron and Steel.Molten Steel.Integrated,2030,9.18935536
+ON,Iron and Steel.Molten Steel.Integrated,2035,9.18935536
+ON,Iron and Steel.Molten Steel.Integrated,2040,9.18935536
+ON,Iron and Steel.Molten Steel.Integrated,2045,9.18935536
+ON,Iron and Steel.Molten Steel.Integrated,2050,9.18935536
+ON,Iron and Steel.Molten Steel.Recycled,2020,0.05062308
+ON,Iron and Steel.Molten Steel.Recycled,2025,0.04922887
+ON,Iron and Steel.Molten Steel.Recycled,2030,0.04757
+ON,Iron and Steel.Molten Steel.Recycled,2035,0.04757
+ON,Iron and Steel.Molten Steel.Recycled,2040,0.04757
+ON,Iron and Steel.Molten Steel.Recycled,2045,0.04757
+ON,Iron and Steel.Molten Steel.Recycled,2050,0.04757
+ON,Iron and Steel.Steel Product.Billets,2020,12.32127629
+ON,Iron and Steel.Steel Product.Billets,2025,11.95685016
+ON,Iron and Steel.Steel Product.Billets,2030,11.51499475
+ON,Iron and Steel.Steel Product.Billets,2035,11.51499475
+ON,Iron and Steel.Steel Product.Billets,2040,11.51499475
+ON,Iron and Steel.Steel Product.Billets,2045,11.51499475
+ON,Iron and Steel.Steel Product.Billets,2050,11.51499475
+ON,Iron and Steel.Steel Product.Blooms,2020,13.73491829
+ON,Iron and Steel.Steel Product.Blooms,2025,13.32867218
+ON,Iron and Steel.Steel Product.Blooms,2030,12.83610867
+ON,Iron and Steel.Steel Product.Blooms,2035,12.83610867
+ON,Iron and Steel.Steel Product.Blooms,2040,12.83610867
+ON,Iron and Steel.Steel Product.Blooms,2045,12.83610867
+ON,Iron and Steel.Steel Product.Blooms,2050,12.83610867
+ON,Iron and Steel.Steel Product.Slabs.Casting,2020,0.72208338
+ON,Iron and Steel.Steel Product.Slabs.Casting,2025,0.70072188
+ON,Iron and Steel.Steel Product.Slabs.Casting,2030,0.67482036
+ON,Iron and Steel.Steel Product.Slabs.Casting,2035,0.67482036
+ON,Iron and Steel.Steel Product.Slabs.Casting,2040,0.67482036
+ON,Iron and Steel.Steel Product.Slabs.Casting,2045,0.67482036
+ON,Iron and Steel.Steel Product.Slabs.Casting,2050,0.67482036
+ON,Iron and Steel.Steel Product.Slabs.Cold Rolled,2020,1.06954633
+ON,Iron and Steel.Steel Product.Slabs.Cold Rolled,2025,1.03790578
+ON,Iron and Steel.Steel Product.Slabs.Cold Rolled,2030,0.99954058
+ON,Iron and Steel.Steel Product.Slabs.Cold Rolled,2035,0.99954058
+ON,Iron and Steel.Steel Product.Slabs.Cold Rolled,2040,0.99954058
+ON,Iron and Steel.Steel Product.Slabs.Cold Rolled,2045,0.99954058
+ON,Iron and Steel.Steel Product.Slabs.Cold Rolled,2050,0.99954058
+ON,Light Industrial.Manufacturing.Food Tobacco and Beverage,2020,0.48422774
+ON,Light Industrial.Manufacturing.Food Tobacco and Beverage,2025,0.48489965
+ON,Light Industrial.Manufacturing.Food Tobacco and Beverage,2030,0.49563165
+ON,Light Industrial.Manufacturing.Food Tobacco and Beverage,2035,0.49563165
+ON,Light Industrial.Manufacturing.Food Tobacco and Beverage,2040,0.49563165
+ON,Light Industrial.Manufacturing.Food Tobacco and Beverage,2045,0.49563165
+ON,Light Industrial.Manufacturing.Food Tobacco and Beverage,2050,0.49563165
+ON,Light Industrial.Manufacturing.Rubber and Plastics,2020,0.54942596
+ON,Light Industrial.Manufacturing.Rubber and Plastics,2025,0.55018835
+ON,Light Industrial.Manufacturing.Rubber and Plastics,2030,0.56236534
+ON,Light Industrial.Manufacturing.Rubber and Plastics,2035,0.56236534
+ON,Light Industrial.Manufacturing.Rubber and Plastics,2040,0.56236534
+ON,Light Industrial.Manufacturing.Rubber and Plastics,2045,0.56236534
+ON,Light Industrial.Manufacturing.Rubber and Plastics,2050,0.56236534
+ON,Light Industrial.Manufacturing.Transportation Equipment,2020,0.67469433
+ON,Light Industrial.Manufacturing.Transportation Equipment,2025,0.67563053
+ON,Light Industrial.Manufacturing.Transportation Equipment,2030,0.69058387
+ON,Light Industrial.Manufacturing.Transportation Equipment,2035,0.69058387
+ON,Light Industrial.Manufacturing.Transportation Equipment,2040,0.69058387
+ON,Light Industrial.Manufacturing.Transportation Equipment,2045,0.69058387
+ON,Light Industrial.Manufacturing.Transportation Equipment,2050,0.69058387
+ON,Light Industrial.Manufacturing.Wood Products,2020,1.26014534
+ON,Light Industrial.Manufacturing.Wood Products,2025,1.26189392
+ON,Light Industrial.Manufacturing.Wood Products,2030,1.28982268
+ON,Light Industrial.Manufacturing.Wood Products,2035,1.28982268
+ON,Light Industrial.Manufacturing.Wood Products,2040,1.28982268
+ON,Light Industrial.Manufacturing.Wood Products,2045,1.28982268
+ON,Light Industrial.Manufacturing.Wood Products,2050,1.28982268
+ON,Metal Smelting.Primary Metals.Aluminum.Primary Aluminum.Electrolysis,2020,0.97251761
+ON,Metal Smelting.Primary Metals.Aluminum.Primary Aluminum.Electrolysis,2025,0.94789899
+ON,Metal Smelting.Primary Metals.Aluminum.Primary Aluminum.Electrolysis,2030,0.91931925
+ON,Metal Smelting.Primary Metals.Aluminum.Primary Aluminum.Electrolysis,2035,0.91931925
+ON,Metal Smelting.Primary Metals.Aluminum.Primary Aluminum.Electrolysis,2040,0.91931925
+ON,Metal Smelting.Primary Metals.Aluminum.Primary Aluminum.Electrolysis,2045,0.91931925
+ON,Metal Smelting.Primary Metals.Aluminum.Primary Aluminum.Electrolysis,2050,0.91931925
+ON,Metal Smelting.Primary Metals.Copper.Metallurgy.Pyro Metallurgy,2020,5.62084287
+ON,Metal Smelting.Primary Metals.Copper.Metallurgy.Pyro Metallurgy,2025,5.62864238
+ON,Metal Smelting.Primary Metals.Copper.Metallurgy.Pyro Metallurgy,2030,5.7532178
+ON,Metal Smelting.Primary Metals.Copper.Metallurgy.Pyro Metallurgy,2035,5.7532178
+ON,Metal Smelting.Primary Metals.Copper.Metallurgy.Pyro Metallurgy,2040,5.7532178
+ON,Metal Smelting.Primary Metals.Copper.Metallurgy.Pyro Metallurgy,2045,5.7532178
+ON,Metal Smelting.Primary Metals.Copper.Metallurgy.Pyro Metallurgy,2050,5.7532178
+ON,Metal Smelting.Primary Metals.Nickel.Metallurgy.Pyro Metallurgy,2020,1.80609884
+ON,Metal Smelting.Primary Metals.Nickel.Metallurgy.Pyro Metallurgy,2025,1.80860499
+ON,Metal Smelting.Primary Metals.Nickel.Metallurgy.Pyro Metallurgy,2030,1.84863378
+ON,Metal Smelting.Primary Metals.Nickel.Metallurgy.Pyro Metallurgy,2035,1.84863378
+ON,Metal Smelting.Primary Metals.Nickel.Metallurgy.Pyro Metallurgy,2040,1.84863378
+ON,Metal Smelting.Primary Metals.Nickel.Metallurgy.Pyro Metallurgy,2045,1.84863378
+ON,Metal Smelting.Primary Metals.Nickel.Metallurgy.Pyro Metallurgy,2050,1.84863378
+ON,Metal Smelting.Primary Metals.Zinc.Metallurgy.Hydro Metallurgy,2020,0.0942676
+ON,Metal Smelting.Primary Metals.Zinc.Metallurgy.Hydro Metallurgy,2025,0.0943984
+ON,Metal Smelting.Primary Metals.Zinc.Metallurgy.Hydro Metallurgy,2030,0.09648767
+ON,Metal Smelting.Primary Metals.Zinc.Metallurgy.Hydro Metallurgy,2035,0.09648767
+ON,Metal Smelting.Primary Metals.Zinc.Metallurgy.Hydro Metallurgy,2040,0.09648767
+ON,Metal Smelting.Primary Metals.Zinc.Metallurgy.Hydro Metallurgy,2045,0.09648767
+ON,Metal Smelting.Primary Metals.Zinc.Metallurgy.Hydro Metallurgy,2050,0.09648767
+ON,Metal Smelting.Primary Metals.Zinc.Metallurgy.Pyro Metallurgy,2020,0.31525107
+ON,Metal Smelting.Primary Metals.Zinc.Metallurgy.Pyro Metallurgy,2025,0.31568851
+ON,Metal Smelting.Primary Metals.Zinc.Metallurgy.Pyro Metallurgy,2030,0.32267546
+ON,Metal Smelting.Primary Metals.Zinc.Metallurgy.Pyro Metallurgy,2035,0.32267546
+ON,Metal Smelting.Primary Metals.Zinc.Metallurgy.Pyro Metallurgy,2040,0.32267546
+ON,Metal Smelting.Primary Metals.Zinc.Metallurgy.Pyro Metallurgy,2045,0.32267546
+ON,Metal Smelting.Primary Metals.Zinc.Metallurgy.Pyro Metallurgy,2050,0.32267546
+ON,Natural Gas.Production.Supply.Extraction,2020,3.47743708
+ON,Natural Gas.Production.Supply.Extraction,2025,3.49456032
+ON,Natural Gas.Production.Supply.Extraction,2030,3.59220906
+ON,Natural Gas.Production.Supply.Extraction,2035,3.59220906
+ON,Natural Gas.Production.Supply.Extraction,2040,3.59220906
+ON,Natural Gas.Production.Supply.Extraction,2045,3.59220906
+ON,Natural Gas.Production.Supply.Extraction,2050,3.59220906
+ON,Natural Gas.Production.Transmission,2020,10.67517999
+ON,Natural Gas.Production.Transmission,2025,10.67739205
+ON,Natural Gas.Production.Transmission,2030,10.89288569
+ON,Natural Gas.Production.Transmission,2035,10.89288569
+ON,Natural Gas.Production.Transmission,2040,10.89288569
+ON,Natural Gas.Production.Transmission,2045,10.89288569
+ON,Natural Gas.Production.Transmission,2050,10.89288569
+ON,Petroleum Crude.Production.Light Medium,2020,7.70490531
+ON,Petroleum Crude.Production.Light Medium,2025,7.747065
+ON,Petroleum Crude.Production.Light Medium,2030,7.9704851
+ON,Petroleum Crude.Production.Light Medium,2035,7.9704851
+ON,Petroleum Crude.Production.Light Medium,2040,7.9704851
+ON,Petroleum Crude.Production.Light Medium,2045,7.9704851
+ON,Petroleum Crude.Production.Light Medium,2050,7.9704851
+ON,Petroleum Refining.Hydrogen,2020,0.87868874
+ON,Petroleum Refining.Hydrogen,2025,0.87990801
+ON,Petroleum Refining.Hydrogen,2030,0.89938249
+ON,Petroleum Refining.Hydrogen,2035,0.89938249
+ON,Petroleum Refining.Hydrogen,2040,0.89938249
+ON,Petroleum Refining.Hydrogen,2045,0.89938249
+ON,Petroleum Refining.Hydrogen,2050,0.89938249
+ON,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions,2020,4.09887733
+ON,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions.Lubes,2020,4.09887733
+ON,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions,2025,4.10456494
+ON,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions.Lubes,2025,4.10456494
+ON,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions,2030,4.19540886
+ON,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions.Lubes,2030,4.19540886
+ON,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions,2035,4.19540886
+ON,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions.Lubes,2035,4.19540886
+ON,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions,2040,4.19540886
+ON,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions.Lubes,2040,4.19540886
+ON,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions,2045,4.19540886
+ON,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions.Lubes,2045,4.19540886
+ON,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions,2050,4.19540886
+ON,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions.Lubes,2050,4.19540886
+ON,Pulp and Paper.Paper.Prepared Pulp,2020,0.32693385
+ON,Pulp and Paper.Paper.Prepared Pulp,2025,0.32738751
+ON,Pulp and Paper.Paper.Prepared Pulp,2030,0.33463338
+ON,Pulp and Paper.Paper.Prepared Pulp,2035,0.33463338
+ON,Pulp and Paper.Paper.Prepared Pulp,2040,0.33463338
+ON,Pulp and Paper.Paper.Prepared Pulp,2045,0.33463338
+ON,Pulp and Paper.Paper.Prepared Pulp,2050,0.33463338
+PE,Ethanol.Production,,1.52818313
+PE,Hydrogen.Production,,0.70017625
+PE,Light Industrial.Manufacturing.Food Tobacco and Beverage,,0.3549202
+PE,Light Industrial.Manufacturing.Transportation Equipment,,0.41081915
+PE,Light Industrial.Manufacturing.Wood Products,,0.69302886
+QC,Chemical Products.Chemical Product.Ammonia Methanol,,0.42310649
+QC,Ethanol.Production,,1.52818313
+QC,Hydrogen.Production,,0.70017625
+QC,Industrial Minerals.Products.Cement.Portland cement,,1.01677836
+QC,Industrial Minerals.Products.Cement.Portland cement.Clinker,,1.01677836
+QC,Industrial Minerals.Products.Lime,,0.89298141
+QC,Iron and Steel.Molten Steel.Integrated,,9.1766673
+QC,Iron and Steel.Molten Steel.Recycled,,0.05433022
+QC,Iron and Steel.Steel Product.Billets,,10.83312341
+QC,Iron and Steel.Steel Product.Slabs.Casting,,0.69664756
+QC,Iron and Steel.Steel Product.Slabs.Cold Rolled,,0.99666104
+QC,Light Industrial.Manufacturing.Food Tobacco and Beverage,,0.3549202
+QC,Light Industrial.Manufacturing.Rubber and Plastics,,0.38745923
+QC,Light Industrial.Manufacturing.Transportation Equipment,,0.41081915
+QC,Light Industrial.Manufacturing.Wood Products,,0.69302886
+QC,Metal Smelting.Primary Metals.Aluminum.Primary Aluminum.Alumina,,0.11051578
+QC,Metal Smelting.Primary Metals.Aluminum.Primary Aluminum.Electrolysis,,0.8098608
+QC,Metal Smelting.Primary Metals.Copper.Metallurgy.Pyro Metallurgy,,5.04332226
+QC,Metal Smelting.Primary Metals.Nickel.Metallurgy.Pyro Metallurgy,,1.09632712
+QC,Metal Smelting.Primary Metals.Zinc.Metallurgy.Hydro Metallurgy,,0.07623026
+QC,Metal Smelting.Primary Metals.Zinc.Metallurgy.Pyro Metallurgy,,0.25073233
+QC,Natural Gas.Production.Transmission,,9.39610272
+QC,Petroleum Refining.Hydrogen,,0.58790982
+QC,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions,,2.98000575
+QC,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions.Lubes,,2.98000575
+QC,Pulp and Paper.Paper.Prepared Pulp,,1.11882187
+SK,Chemical Products.Chemical Product.Ammonia Methanol,2020,0.49583108
+SK,Chemical Products.Chemical Product.Ammonia Methanol,2025,0.49366706
+SK,Chemical Products.Chemical Product.Ammonia Methanol,2030,0.5145988
+SK,Chemical Products.Chemical Product.Ammonia Methanol,2035,0.5145988
+SK,Chemical Products.Chemical Product.Ammonia Methanol,2040,0.5145988
+SK,Chemical Products.Chemical Product.Ammonia Methanol,2045,0.5145988
+SK,Chemical Products.Chemical Product.Ammonia Methanol,2050,0.5145988
+SK,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.All Polymerization,2020,0.71286354
+SK,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.All Polymerization,2025,0.68780119
+SK,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.All Polymerization,2030,0.67551172
+SK,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.All Polymerization,2035,0.67551172
+SK,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.All Polymerization,2040,0.67551172
+SK,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.All Polymerization,2045,0.67551172
+SK,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.All Polymerization,2050,0.67551172
+SK,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.BTX Reforming,2020,0.2845055
+SK,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.BTX Reforming,2025,0.27450306
+SK,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.BTX Reforming,2030,0.2695983
+SK,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.BTX Reforming,2035,0.2695983
+SK,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.BTX Reforming,2040,0.2695983
+SK,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.BTX Reforming,2045,0.2695983
+SK,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.BTX Reforming,2050,0.2695983
+SK,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.Intermediate Production,2020,0.88988065
+SK,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.Intermediate Production,2025,0.85859487
+SK,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.Intermediate Production,2030,0.84325369
+SK,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.Intermediate Production,2035,0.84325369
+SK,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.Intermediate Production,2040,0.84325369
+SK,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.Intermediate Production,2045,0.84325369
+SK,Chemical Products.Chemical Product.Other Petrochemicals.Petrochemicals.Intermediate Production,2050,0.84325369
+SK,Ethanol.Production,2020,1.85907399
+SK,Ethanol.Production,2025,1.793714
+SK,Ethanol.Production,2030,1.76166432
+SK,Ethanol.Production,2035,1.76166432
+SK,Ethanol.Production,2040,1.76166432
+SK,Ethanol.Production,2045,1.76166432
+SK,Ethanol.Production,2050,1.76166432
+SK,Hydrogen.Production,2020,0.85333981
+SK,Hydrogen.Production,2025,0.84961547
+SK,Hydrogen.Production,2030,0.88563961
+SK,Hydrogen.Production,2035,0.88563961
+SK,Hydrogen.Production,2040,0.88563961
+SK,Hydrogen.Production,2045,0.88563961
+SK,Hydrogen.Production,2050,0.88563961
+SK,Iron and Steel.Molten Steel.Recycled,2020,0.04272852
+SK,Iron and Steel.Molten Steel.Recycled,2025,0.0412263
+SK,Iron and Steel.Molten Steel.Recycled,2030,0.04048968
+SK,Iron and Steel.Molten Steel.Recycled,2035,0.04048968
+SK,Iron and Steel.Molten Steel.Recycled,2040,0.04048968
+SK,Iron and Steel.Molten Steel.Recycled,2045,0.04048968
+SK,Iron and Steel.Molten Steel.Recycled,2050,0.04048968
+SK,Iron and Steel.Steel Product.Blooms,2020,6.33009749
+SK,Iron and Steel.Steel Product.Blooms,2025,6.10754847
+SK,Iron and Steel.Steel Product.Blooms,2030,5.99842014
+SK,Iron and Steel.Steel Product.Blooms,2035,5.99842014
+SK,Iron and Steel.Steel Product.Blooms,2040,5.99842014
+SK,Iron and Steel.Steel Product.Blooms,2045,5.99842014
+SK,Iron and Steel.Steel Product.Blooms,2050,5.99842014
+SK,Light Industrial.Manufacturing.Food Tobacco and Beverage,2020,0.52026106
+SK,Light Industrial.Manufacturing.Food Tobacco and Beverage,2025,0.51799042
+SK,Light Industrial.Manufacturing.Food Tobacco and Beverage,2030,0.53995348
+SK,Light Industrial.Manufacturing.Food Tobacco and Beverage,2035,0.53995348
+SK,Light Industrial.Manufacturing.Food Tobacco and Beverage,2040,0.53995348
+SK,Light Industrial.Manufacturing.Food Tobacco and Beverage,2045,0.53995348
+SK,Light Industrial.Manufacturing.Food Tobacco and Beverage,2050,0.53995348
+SK,Light Industrial.Manufacturing.Rubber and Plastics,2020,0.54801856
+SK,Light Industrial.Manufacturing.Rubber and Plastics,2025,0.54562677
+SK,Light Industrial.Manufacturing.Rubber and Plastics,2030,0.56876163
+SK,Light Industrial.Manufacturing.Rubber and Plastics,2035,0.56876163
+SK,Light Industrial.Manufacturing.Rubber and Plastics,2040,0.56876163
+SK,Light Industrial.Manufacturing.Rubber and Plastics,2045,0.56876163
+SK,Light Industrial.Manufacturing.Rubber and Plastics,2050,0.56876163
+SK,Light Industrial.Manufacturing.Transportation Equipment,2020,0.47249232
+SK,Light Industrial.Manufacturing.Transportation Equipment,2025,0.47043016
+SK,Light Industrial.Manufacturing.Transportation Equipment,2030,0.49037665
+SK,Light Industrial.Manufacturing.Transportation Equipment,2035,0.49037665
+SK,Light Industrial.Manufacturing.Transportation Equipment,2040,0.49037665
+SK,Light Industrial.Manufacturing.Transportation Equipment,2045,0.49037665
+SK,Light Industrial.Manufacturing.Transportation Equipment,2050,0.49037665
+SK,Light Industrial.Manufacturing.Wood Products,2020,0.89499545
+SK,Light Industrial.Manufacturing.Wood Products,2025,0.8910893
+SK,Light Industrial.Manufacturing.Wood Products,2030,0.92887195
+SK,Light Industrial.Manufacturing.Wood Products,2035,0.92887195
+SK,Light Industrial.Manufacturing.Wood Products,2040,0.92887195
+SK,Light Industrial.Manufacturing.Wood Products,2045,0.92887195
+SK,Light Industrial.Manufacturing.Wood Products,2050,0.92887195
+SK,Mining.Final Product.Potash.Separated Product.Raw Product.Conventional Mining,2020,0.43193277
+SK,Mining.Final Product.Potash.Separated Product.Raw Product.Conventional Mining,2025,0.43004763
+SK,Mining.Final Product.Potash.Separated Product.Raw Product.Conventional Mining,2030,0.44828187
+SK,Mining.Final Product.Potash.Separated Product.Raw Product.Conventional Mining,2035,0.44828187
+SK,Mining.Final Product.Potash.Separated Product.Raw Product.Conventional Mining,2040,0.44828187
+SK,Mining.Final Product.Potash.Separated Product.Raw Product.Conventional Mining,2045,0.44828187
+SK,Mining.Final Product.Potash.Separated Product.Raw Product.Conventional Mining,2050,0.44828187
+SK,Mining.Final Product.Potash.Separated Product.Raw Product.Solution Mining,2020,1.27686822
+SK,Mining.Final Product.Potash.Separated Product.Raw Product.Solution Mining,2025,1.27129542
+SK,Mining.Final Product.Potash.Separated Product.Raw Product.Solution Mining,2030,1.32519901
+SK,Mining.Final Product.Potash.Separated Product.Raw Product.Solution Mining,2035,1.32519901
+SK,Mining.Final Product.Potash.Separated Product.Raw Product.Solution Mining,2040,1.32519901
+SK,Mining.Final Product.Potash.Separated Product.Raw Product.Solution Mining,2045,1.32519901
+SK,Mining.Final Product.Potash.Separated Product.Raw Product.Solution Mining,2050,1.32519901
+SK,Natural Gas.Production.Transmission,2020,10.78455844
+SK,Natural Gas.Production.Transmission,2025,10.48388932
+SK,Natural Gas.Production.Transmission,2030,10.62516663
+SK,Natural Gas.Production.Transmission,2035,10.62516663
+SK,Natural Gas.Production.Transmission,2040,10.62516663
+SK,Natural Gas.Production.Transmission,2045,10.62516663
+SK,Natural Gas.Production.Transmission,2050,10.62516663
+SK,Petroleum Crude.Production.Heavy,2020,2.3318499
+SK,Petroleum Crude.Production.Heavy,2025,2.26683868
+SK,Petroleum Crude.Production.Heavy,2030,2.29738906
+SK,Petroleum Crude.Production.Heavy,2035,2.29738906
+SK,Petroleum Crude.Production.Heavy,2040,2.29738906
+SK,Petroleum Crude.Production.Heavy,2045,2.29738906
+SK,Petroleum Crude.Production.Heavy,2050,2.29738906
+SK,Petroleum Crude.Production.Light Medium,2020,6.88293271
+SK,Petroleum Crude.Production.Light Medium,2025,6.69103876
+SK,Petroleum Crude.Production.Light Medium,2030,6.78121449
+SK,Petroleum Crude.Production.Light Medium,2035,6.78121449
+SK,Petroleum Crude.Production.Light Medium,2040,6.78121449
+SK,Petroleum Crude.Production.Light Medium,2045,6.78121449
+SK,Petroleum Crude.Production.Light Medium,2050,6.78121449
+SK,Petroleum Refining.Hydrogen,2020,0.92762695
+SK,Petroleum Refining.Hydrogen,2025,0.90176501
+SK,Petroleum Refining.Hydrogen,2030,0.91391818
+SK,Petroleum Refining.Hydrogen,2035,0.91391818
+SK,Petroleum Refining.Hydrogen,2040,0.91391818
+SK,Petroleum Refining.Hydrogen,2045,0.91391818
+SK,Petroleum Refining.Hydrogen,2050,0.91391818
+SK,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions,2020,4.6074687
+SK,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions.Lubes,2020,4.6074687
+SK,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions,2025,4.47901396
+SK,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions.Lubes,2025,4.47901396
+SK,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions,2030,4.53937803
+SK,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions.Lubes,2030,4.53937803
+SK,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions,2035,4.53937803
+SK,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions.Lubes,2035,4.53937803
+SK,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions,2040,4.53937803
+SK,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions.Lubes,2040,4.53937803
+SK,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions,2045,4.53937803
+SK,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions.Lubes,2045,4.53937803
+SK,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions,2050,4.53937803
+SK,Petroleum Refining.Refined Petroleum Products.Petroleum Fractions.Lubes,2050,4.53937803

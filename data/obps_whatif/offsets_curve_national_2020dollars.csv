@@ -1,0 +1,22 @@
+# As offsets_curve_national.csv, prices in 2025 dollars converted to 2020 dollars (/ 1.1985). Volumes unchanged.
+# Model dollars = 2020 dollars (the CIMS dollar year): nominal / price index, index = 1.1985 in 2025 (Statistics
+# Canada CPI annual averages 164.2 / 137.0) and 2% a year after 2025 (team decision, Oct 2026).
+market_id,year,offsets,price
+CAN,2025,7000000,20.86
+CAN,2025,700000,25.03
+CAN,2025,5000000,50.06
+CAN,2030,7000000,20.86
+CAN,2030,700000,25.03
+CAN,2030,5000000,50.06
+CAN,2035,7000000,20.86
+CAN,2035,700000,25.03
+CAN,2035,5000000,50.06
+CAN,2040,7000000,20.86
+CAN,2040,700000,25.03
+CAN,2040,5000000,50.06
+CAN,2045,7000000,20.86
+CAN,2045,700000,25.03
+CAN,2045,5000000,50.06
+CAN,2050,7000000,20.86
+CAN,2050,700000,25.03
+CAN,2050,5000000,50.06

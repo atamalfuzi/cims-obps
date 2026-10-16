@@ -1,0 +1,12 @@
+# Federal benchmark update, 15 May 2026: every system's fund price follows $95 (2025), $115 (2030),
+# $130 (2035), $140 (2040), held at $140 after 2040 (canada.ca carbon pollution pricing federal
+# benchmark information). Credit-use limits as before (1.0 = no limit).
+# Model dollars = 2020 dollars (the CIMS dollar year): nominal / price index, index = 1.1985 in 2025 (Statistics
+# Canada CPI annual averages 164.2 / 137.0) and 2% a year after 2025 (team decision, Oct 2026).
+market_id,year,credit_use_limit,fund_price,price_floor
+CAN,2025,0.75,79.26,
+CAN,2030,0.75,86.9,
+CAN,2035,0.75,88.98,
+CAN,2040,0.75,86.79,
+CAN,2045,0.75,78.61,
+CAN,2050,0.75,71.2,

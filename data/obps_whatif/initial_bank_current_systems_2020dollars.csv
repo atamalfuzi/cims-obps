@@ -1,0 +1,15 @@
+# Credits saved before 2025 (used with --initial-bank), tCO2e.
+# AB_TIER: about 47 M EPCs and offsets in the TIER bank after 2024 compliance (ClearBlue Markets, Jan 2026;
+#   Foundation Economics estimates about 60 Mt by the end of 2025). Vintages are not published; vintage 2025
+#   is a convention so the bank can be used in the 2025 and 2030 model years (5-year life), as real
+#   credits are used over 2025-2029 within the credit-use limit.
+# ON_EPS: EPUs issued 2022-2024 (0.67 + 0.78 + 0.80 M) minus EPUs used (obligation minus EEUs paid:
+#   0.18 + 0.41 + 0.83 M) = 0.83 M, oldest used first (data.ontario.ca). Real vintages; they expire
+#   5 years after issue, so they are usable in 2025 only.
+# min_price: lowest price at which holders sell banked credits, 2020 dollars (/ 1.1985). Alberta $25 (lowest
+#   2025 trades, TIER at a glance / Platts); Ontario $48 (lowest EPU transfer price, data.ontario.ca). Holders'
+#   minimum prices are spread evenly from min_price up to the fund price (CIMS.obps_multimarket.bank_offered).
+market_id,vintage,credits,min_price
+AB_TIER,2025,47000000,20.86
+ON_EPS,2023,30000,40.05
+ON_EPS,2024,800000,40.05

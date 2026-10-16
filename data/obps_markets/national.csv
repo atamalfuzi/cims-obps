@@ -1,0 +1,3 @@
+# One Canada-wide pool: reproduces the national search in CIMS.obps_baseline.
+prov,sector,market_id
+*,*,CAN

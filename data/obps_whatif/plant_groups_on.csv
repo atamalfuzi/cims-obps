@@ -1,0 +1,15 @@
+# Plant groups for Ontario (accounting only, used with --plant-groups). Each matched account is split into two
+# equal plant groups at (1 - spread) and (1 + spread) x its intensity, so the cleaner half earns credits (EPUs)
+# and the dirtier half buys more; the net position does not change. spread = 0.17 is the one value that best
+# fits the real EPUs issued in 2022-2024 (0.67, 0.78, 0.80 M; data.ontario.ca) on the 2020 accounts with the
+# EPS rule (model 0.92, 0.73, 0.61 M). Electricity is not split (its benchmark is per technology).
+prov,bench_node_part,spread
+ON,Industrial Minerals,0.17
+ON,Petroleum Refining,0.17
+ON,Chemical Products,0.17
+ON,Iron and Steel,0.17
+ON,Light Industrial,0.17
+ON,Natural Gas,0.17
+ON,Metal Smelting,0.17
+ON,Pulp and Paper,0.17
+ON,Petroleum Crude,0.17

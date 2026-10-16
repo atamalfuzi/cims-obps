@@ -1,0 +1,16 @@
+# Industrial carbon pricing systems as of 2026: credits are not usable across systems.
+# Federal OBPS applies in MB and PE (also YT, NU, not benchmarked here); every other province
+# runs its own system (AB TIER, BC OBPS, SK OBPS, ON EPS, QC cap-and-trade, NB, NL, NS).
+# QC is linked to California outside this model, so its modelled price is not meaningful.
+# All markets still use the federal benchmarks and price ceiling unless a scenario overrides them.
+prov,sector,market_id
+MB,*,FED_OBPS
+PE,*,FED_OBPS
+AB,*,AB_TIER
+BC,*,BC_OBPS
+SK,*,SK_OBPS
+ON,*,ON_EPS
+QC,*,QC_CAT
+NB,*,NB_OBPS
+NL,*,NL_PSS
+NS,*,NS_OBPS

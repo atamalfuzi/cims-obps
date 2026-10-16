@@ -1,0 +1,85 @@
+# Electricity benchmarks, tCO2e per MWh. Used with --electricity-rates.
+# AB (scope all): TIER, every MWh generated, renewables earn credits. 2020 good-as-best-gas 0.37; 2025 0.3552
+#   and 2030 0.3182 from the TIER high-performance benchmark table; held after 2030 (as electricity_rates_tier_ab.csv).
+# ON (scope fossil): EPS Method B, 310 t/GWh x SF 1.0 on generation from fossil fuels only, non-fossil gets
+#   nothing (Methodology for the TAEL, Aug 2025, Formula 3.1.2-2 and Section 4.2(c)). Also used for 2020.
+# AB under the Canada-Alberta implementation agreement (May 2026): electricity HPB 0.37 x (1 - r), r = 4% in 2025,
+#   6% in 2026 (current rule), then +1 point a year to 2040 (10% in 2030, 15% in 2035, 20% in 2040), held after.
+# Provincial fuel standards (scope coal / oil / gas; other fuels keep the technology benchmarks):
+#   SK Reg 4 (2023) Table 2: solid fuel 510 (2025) -> 370 (2030) t/GWh, existing gas 370, liquid 550.
+#   NB Reg 2021-43 Schedule A: solid 725 (2025) and 705 (2030; the 2030 cell prints 1, period-9 value used),
+#   liquid 668, gas 395 (2025) -> 240 (2030). NS Reg 24/2024 Schedule A: coal 925 (2025) -> 370 (2030),
+#   existing gas 370, oil 550. New-gas standards (SK, NS: falling to 0 by 2030) are not separated from existing gas.
+#   Each table ends in 2030 and is held after.
+prov,year,rate,scope
+AB,2020,0.37,all
+AB,2025,0.3552,all
+AB,2030,0.333,all
+AB,2035,0.3145,all
+AB,2040,0.296,all
+AB,2045,0.296,all
+AB,2050,0.296,all
+ON,2020,0.31,fossil
+ON,2025,0.31,fossil
+ON,2030,0.31,fossil
+ON,2035,0.31,fossil
+ON,2040,0.31,fossil
+ON,2045,0.31,fossil
+ON,2050,0.31,fossil
+SK,2020,0.51,coal
+SK,2020,0.37,gas
+SK,2020,0.55,oil
+SK,2025,0.51,coal
+SK,2025,0.37,gas
+SK,2025,0.55,oil
+SK,2030,0.37,coal
+SK,2030,0.37,gas
+SK,2030,0.55,oil
+SK,2035,0.37,coal
+SK,2035,0.37,gas
+SK,2035,0.55,oil
+SK,2040,0.37,coal
+SK,2040,0.37,gas
+SK,2040,0.55,oil
+SK,2045,0.37,coal
+SK,2045,0.37,gas
+SK,2045,0.55,oil
+SK,2050,0.37,coal
+SK,2050,0.37,gas
+SK,2050,0.55,oil
+NB,2025,0.725,coal
+NB,2025,0.395,gas
+NB,2025,0.668,oil
+NB,2030,0.705,coal
+NB,2030,0.24,gas
+NB,2030,0.668,oil
+NB,2035,0.705,coal
+NB,2035,0.24,gas
+NB,2035,0.668,oil
+NB,2040,0.705,coal
+NB,2040,0.24,gas
+NB,2040,0.668,oil
+NB,2045,0.705,coal
+NB,2045,0.24,gas
+NB,2045,0.668,oil
+NB,2050,0.705,coal
+NB,2050,0.24,gas
+NB,2050,0.668,oil
+NS,2025,0.925,coal
+NS,2025,0.37,gas
+NS,2025,0.55,oil
+NS,2030,0.37,coal
+NS,2030,0.37,gas
+NS,2030,0.55,oil
+NS,2035,0.37,coal
+NS,2035,0.37,gas
+NS,2035,0.55,oil
+NS,2040,0.37,coal
+NS,2040,0.37,gas
+NS,2040,0.55,oil
+NS,2045,0.37,coal
+NS,2045,0.37,gas
+NS,2045,0.55,oil
+NS,2050,0.37,coal
+NS,2050,0.37,gas
+NS,2050,0.55,oil
