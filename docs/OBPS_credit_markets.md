@@ -71,21 +71,21 @@ python tools/obps_validation_report.py results/obps/multimarket/current_systems_
 
 ## Main assumptions
 
-- **Dollars:** all prices are in 2020 dollars, the CIMS dollar year: consumer price index to 2025
-  (+19.9%), then 2% a year. The policy files' own conversion is replaced
-  (`rebase_tax_path`, `prepare_local_carbon_tax`).
-- **Coverage:** facilities above each system's threshold, from GHGRP 2020 (`coverage_shares_*`).
-- **Benchmarks:** each province's own rule where one exists (Alberta TIER and the Canada-Alberta
+- All prices are in 2020 dollars, the CIMS dollar year: consumer price index to 2025 (+19.9%), then
+  2% a year. This replaces the policy files' own conversion (`rebase_tax_path`,
+  `prepare_local_carbon_tax`).
+- Coverage is the facilities above each system's threshold, from GHGRP 2020 (`coverage_shares_*`).
+- Benchmarks follow each province's own rule where one exists (Alberta TIER and the Canada-Alberta
   agreement, Ontario EPS, BC, Saskatchewan, New Brunswick, Nova Scotia, Newfoundland); otherwise
   federal stringency x the model's national 2020 intensity (`build_obps_calibration_inputs.py`).
-  Quebec uses the national average: its allocation is set per facility.
-- **Electricity:** fixed generation mix (CER Energy Future 2026, Current Measures) and fuel-specific
-  output standards.
-- **Banking:** a credit is usable in its own model year and the next (5-year life), oldest first.
-  Leftover credits are reported after 2050.
-- **Mining** pays its market's price; only potash has credit accounts.
-- **Metallurgical coal** emission factor: 94.6 kg CO2/GJ (IPCC default, a placeholder).
-- **Demand** does not respond to price (all elasticities are 0).
+  Quebec uses the national average, since its own allocation is set per facility.
+- Electricity has a fixed generation mix (CER Energy Future 2026, Current Measures) and
+  fuel-specific output standards.
+- A credit is usable in its own model year and the next (5-year life), oldest first. Leftover
+  credits are reported after 2050.
+- Mining pays its market's price; only potash has credit accounts.
+- Metallurgical coal has an emission factor of 94.6 kg CO2/GJ (IPCC default, a placeholder).
+- Demand does not respond to price (all elasticities are 0).
 - Rules after 2030 are mostly not published, so most are held flat. Results after 2030 are
   scenarios, not forecasts.
 
