@@ -12,7 +12,7 @@ price per market for each model year, and each market keeps its own bank of save
 | One-year solve from a saved model, price search, bank, offsets, backstop | `src/CIMS/obps_market.py` |
 | Several markets solved together, rolling year by year from 2025 to 2050 | `src/CIMS/obps_multimarket.py` |
 | Local inputs and the 2020 starting model (checkpoint) | `src/CIMS/obps_baseline.py` |
-| Checks of a finished run | `src/CIMS/obps_validate.py`, `tools/obps_validation_report.py` |
+| Checks of a finished run | `tools/obps_validation_report.py`. `src/CIMS/obps_validate.py` checks runs of the single national solve (`obps_baseline roll`) and fails on multi-market runs |
 | Rerun of an accepted year without the free allocation | `src/CIMS/obps_allocation_effect.py` |
 | Builders of the calibration inputs | `tools/build_obps_calibration_inputs.py`, `tools/build_ghgrp_coverage_table.py`, `tools/build_generation_mix_from_cer.py`, `tools/obps_accounts_2020.py`, `tools/correct_obps_benchmarks_sor2019_266.py` |
 | Market maps, scenario files, what-if inputs | `data/obps_markets/`, `data/obps_scenarios/`, `data/obps_whatif/` |
@@ -61,7 +61,9 @@ python tools/obps_validation_report.py results/obps/multimarket/current_systems_
 
 - `prepare` writes local copies of the policy and model inputs under
   `data/model_inputs/policies/obps_local/`. The source files are not changed.
-- Put the new checkpoint name in the `--checkpoint` line of the scenario file.
+- Put the new checkpoint name in the `--checkpoint` line of the scenario file, and use a new
+  `--output-dir`. A run folder reuses its accepted years without checking which checkpoint they
+  started from.
 - The calibration step is needed only if the 2020 accounts change. The committed `*_metcoal.csv`
   files come from the final 2020 checkpoint.
 - One year takes about 20-40 minutes and needs about 8 GB of memory. A full run (2025-2050) takes

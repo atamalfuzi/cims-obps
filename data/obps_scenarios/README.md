@@ -13,8 +13,9 @@ Each `.args` file holds the full argument list of one run. From the repository r
 Build the inputs and the 2020 checkpoint first (`docs/OBPS_credit_markets.md`), then put the
 checkpoint in the `--checkpoint` line.
 
-- To rerun or resume, run the same command again. Accepted years are reused (their checkpoint hash
-  is checked) and the run continues from the last one.
+- To rerun or resume, run the same command again. Accepted years in the output folder are reused
+  as they are and the run continues from the last one. It does not check that those years started
+  from the same 2020 checkpoint, so use a new `--output-dir` after building a new checkpoint.
 - For a quick test of 2025 and 2030 only (about 1 hour per map), add arguments after the file;
   later arguments win:
 
