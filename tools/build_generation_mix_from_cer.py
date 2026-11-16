@@ -32,13 +32,6 @@ YEARS = range(2005, 2055, 5)
 BLOCKS = ("Base Load", "Shoulder Load", "Peak Load")
 
 
-def fuel_of(tech):
-    for fuel, techs in FUEL_TECHS.items():
-        if fuel != "Hydrogen" and tech in techs:
-            return fuel
-    return None
-
-
 def main(cer_path, out_path, scenario="Current Measures"):
     cer = pd.read_csv(cer_path, encoding="utf-8-sig")
     cer = cer[cer["Scenario"].eq(scenario) & cer["Region"].isin(PROVINCES) & cer["Year"].isin(YEARS)]

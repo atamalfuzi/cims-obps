@@ -1,16 +1,13 @@
 """OBPS allocated-permit and credit accounting.
 
-The functions in this module are usable from an outer market-price loop and
-the module can also be run as a command-line postprocessor::
-
-    python -m CIMS.obps --results results_general.csv \
-        --bench-dir data/model_inputs/policies/reference/ref_obps_fed \
-        --outdir results/obps
+Reads the federal benchmark files, converts benchmark and output units, and turns a solved
+model year into credit accounts: allocated permits = benchmark x output, credits bought =
+emissions above the allocation, credits generated = allocation above emissions.
+obps_market.py calls these functions for every trial price.
 """
 
 from __future__ import annotations
 
-import argparse
 from pathlib import Path
 from typing import Iterable
 
@@ -20,7 +17,6 @@ import pandas as pd
 
 VALID_UNIT_STATUSES = {"OK_EXACT", "OK_NEEDS_SCALING"}
 PLACEHOLDER_UNITS = {"unit", "units"}
-SEMANTIC_MAPPING_POLICIES = {"block", "exclude"}
 
 TRANSMISSION_NODE_SUFFIX = ".Natural Gas.Production.Transmission"
 ELECTRICITY_NODE_SUFFIXES = (
@@ -355,37 +351,6 @@ def audit_benchmark_semantics(
     ).reset_index(drop=True)
 
 
-def apply_semantic_mapping_policy(
-    benchmarks: pd.DataFrame, policy: str = "block"
-) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Block unsafe mappings or explicitly exclude them from provisional accounting."""
-    if policy not in SEMANTIC_MAPPING_POLICIES:
-        raise ValueError(
-            f"semantic_mapping_policy must be one of {sorted(SEMANTIC_MAPPING_POLICIES)}"
-        )
-
-    exclusions = audit_benchmark_semantics(benchmarks)
-    if exclusions.empty:
-        return benchmarks.copy(), exclusions
-    if policy == "block":
-        counts = exclusions["problem_status"].value_counts().to_dict()
-        raise ValueError(
-            f"Semantic benchmark mappings block accounting: {counts}. "
-            "Use policy='exclude' only for explicitly provisional diagnostics."
-        )
-
-    excluded_keys = exclusions[["bench_node", "prov"]].drop_duplicates()
-    selected = benchmarks.merge(
-        excluded_keys.assign(_excluded=True),
-        on=["bench_node", "prov"],
-        how="left",
-    )
-    selected = selected[selected["_excluded"].isna()].drop(columns="_excluded")
-    exclusions = exclusions.copy()
-    exclusions["provisional_treatment"] = "EXCLUDED_FROM_SUPPLY_AND_DEMAND"
-    return selected.reset_index(drop=True), exclusions
-
-
 def add_node_parts(
     frame: pd.DataFrame, column: str = "bench_node", prefix: str = "bench"
 ) -> pd.DataFrame:
@@ -452,120 +417,6 @@ def load_activity_units(
             units.setdefault(node, str(unit).strip())
             normalized_units.setdefault(node, normalized)
     return units
-
-
-def extract_node_year_results(
-    results_path: str | Path,
-    benchmark_nodes: Iterable[str],
-    activity_param: str = "quantity_provided",
-    unit_fallback_param: str = "service_provide",
-    emissions_param: str = "emissions_total_cumul_net",
-    key_column: str = "node",
-    chunksize: int = 2_000_000,
-    activity_units: dict[str, str] | None = None,
-) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Stream a CIMS results file and aggregate activity/emissions by node-year."""
-    benchmark_nodes = set(benchmark_nodes)
-    activity_param = activity_param.strip().casefold()
-    unit_fallback_param = unit_fallback_param.strip().casefold()
-    emissions_param = emissions_param.strip().casefold()
-    usecols = [key_column, "year", "parameter", "unit", "value"]
-
-    unit_map: dict[tuple[str, int], object] = {}
-    activity_rows = []
-    emissions_rows = []
-
-    for chunk in pd.read_csv(
-        results_path, usecols=usecols, chunksize=chunksize, low_memory=False
-    ):
-        chunk["parameter"] = chunk["parameter"].astype("string").str.strip().str.casefold()
-        chunk[key_column] = chunk[key_column].astype("string").str.strip()
-        chunk["year"] = pd.to_numeric(chunk["year"], errors="coerce")
-        chunk = chunk.dropna(subset=["year"])
-        chunk["year"] = chunk["year"].astype(int)
-        chunk = chunk[chunk[key_column].isin(benchmark_nodes)]
-        if chunk.empty:
-            continue
-
-        for parameter, overwrite_bad in (
-            (activity_param, False),
-            (unit_fallback_param, True),
-        ):
-            unit_rows = chunk[chunk["parameter"] == parameter]
-            for row in unit_rows[[key_column, "year", "unit"]].itertuples(index=False):
-                key = (str(row[0]), int(row[1]))
-                if key not in unit_map or (overwrite_bad and not _usable_unit(unit_map[key])):
-                    unit_map[key] = row[2]
-
-        values = chunk.copy()
-        values["value"] = pd.to_numeric(values["value"], errors="coerce")
-        values = values.dropna(subset=["value"])
-
-        activity = values[values["parameter"] == activity_param]
-        if not activity.empty:
-            activity_rows.append(
-                activity[[key_column, "year", "unit", "value"]].rename(
-                    columns={key_column: "bench_node"}
-                )
-            )
-
-        emissions = values[values["parameter"] == emissions_param]
-        if not emissions.empty:
-            emissions_rows.append(
-                emissions[[key_column, "year", "unit", "value"]].rename(
-                    columns={key_column: "bench_node"}
-                )
-            )
-
-    if not activity_rows:
-        raise ValueError(f"No activity rows matched parameter {activity_param!r}")
-    if not emissions_rows:
-        raise ValueError(f"No emissions rows matched parameter {emissions_param!r}")
-
-    raw_activity = pd.concat(activity_rows, ignore_index=True)
-    raw_emissions = pd.concat(emissions_rows, ignore_index=True)
-
-    activity = (
-        raw_activity.groupby(["bench_node", "year"], as_index=False)["value"]
-        .sum()
-        .rename(columns={"value": "activity"})
-    )
-    mapped_units = pd.DataFrame(
-        [(node, year, unit) for (node, year), unit in unit_map.items()],
-        columns=["bench_node", "year", "activity_unit_raw"],
-    )
-    activity = activity.merge(mapped_units, on=["bench_node", "year"], how="left")
-    activity["activity_unit_raw"] = activity["activity_unit_raw"].astype("object")
-
-    direct_units = (
-        raw_activity.groupby(["bench_node", "year"], as_index=False)["unit"]
-        .first()
-        .rename(columns={"unit": "direct_activity_unit"})
-    )
-    activity = activity.merge(direct_units, on=["bench_node", "year"], how="left")
-    missing_units = ~activity["activity_unit_raw"].map(_usable_unit)
-    activity.loc[missing_units, "activity_unit_raw"] = activity.loc[
-        missing_units, "direct_activity_unit"
-    ]
-    activity = activity.drop(columns="direct_activity_unit")
-    if activity_units:
-        missing_units = ~activity["activity_unit_raw"].map(_usable_unit)
-        activity.loc[missing_units, "activity_unit_raw"] = activity.loc[
-            missing_units, "bench_node"
-        ].map(activity_units)
-
-    emissions = (
-        raw_emissions.groupby(["bench_node", "year"], as_index=False)["value"]
-        .sum()
-        .rename(columns={"value": "actual_emissions"})
-    )
-    emission_units = (
-        raw_emissions.groupby(["bench_node", "year"], as_index=False)["unit"]
-        .first()
-        .rename(columns={"unit": "emissions_unit"})
-    )
-    emissions = emissions.merge(emission_units, on=["bench_node", "year"], how="left")
-    return activity, emissions
 
 
 def calculate_credit_accounts(
@@ -686,133 +537,3 @@ def summarize_credit_accounts(
         np.where(denominator == 0, 0.0, np.nan),
     )
     return summary
-
-
-def run_postprocess(
-    results_path: str | Path,
-    bench_dir: str | Path,
-    output_dir: str | Path | None = None,
-    provinces: Iterable[str] | None = None,
-    activity_param: str = "quantity_provided",
-    unit_fallback_param: str = "service_provide",
-    emissions_param: str = "emissions_total_cumul_net",
-    key_column: str = "node",
-    chunksize: int = 2_000_000,
-    market_start_year: int = 2020,
-    strict: bool = False,
-    model_dir: str | Path | None = None,
-    semantic_mapping_policy: str = "block",
-) -> dict[str, pd.DataFrame]:
-    """Run the OBPS accounting pipeline and optionally write its CSV outputs."""
-    benchmarks = load_all_benchmarks(bench_dir, provinces, market_start_year)
-    benchmarks, semantic_exclusions = apply_semantic_mapping_policy(
-        benchmarks, semantic_mapping_policy
-    )
-    accounting_scope = (
-        "PROVISIONAL_MAPPING_FILTERED_SCOPE"
-        if not semantic_exclusions.empty
-        else "FULL_AUDITED_SCOPE"
-    )
-    activity_units = (
-        load_activity_units(model_dir, benchmarks["bench_node"].unique())
-        if model_dir is not None
-        else None
-    )
-    activity, emissions = extract_node_year_results(
-        results_path,
-        benchmarks["bench_node"].unique(),
-        activity_param,
-        unit_fallback_param,
-        emissions_param,
-        key_column,
-        chunksize,
-        activity_units,
-    )
-    solved_years = set(activity["year"]) | set(emissions["year"])
-    benchmarks = benchmarks[benchmarks["year"].isin(solved_years)].copy()
-    accounts = calculate_credit_accounts(benchmarks, activity, emissions)
-    market_summary = summarize_credit_accounts(accounts, ["year"])
-    province_summary = summarize_credit_accounts(accounts, ["prov", "year"])
-    for frame in (accounts, market_summary, province_summary):
-        frame["accounting_scope"] = accounting_scope
-        frame["semantic_mapping_policy"] = semantic_mapping_policy
-        frame["excluded_semantic_mapping_nodes"] = len(semantic_exclusions)
-    problems = accounts[
-        accounts["market_active"] & (accounts["account_status"] != "OK")
-    ].copy()
-
-    outputs = {
-        "benchmarks_long": add_node_parts(benchmarks),
-        "activity_node_year": add_node_parts(activity),
-        "emissions_node_year": add_node_parts(emissions),
-        "credits_node_year": accounts,
-        "market_summary": market_summary,
-        "province_summary": province_summary,
-        "account_problems": problems,
-        "semantic_mapping_exclusions": semantic_exclusions,
-    }
-
-    if output_dir is not None:
-        output_dir = Path(output_dir)
-        output_dir.mkdir(parents=True, exist_ok=True)
-        for name, frame in outputs.items():
-            if name != "account_problems" or not frame.empty:
-                frame.to_csv(output_dir / f"{name}.csv", index=False)
-
-    if strict and not problems.empty:
-        statuses = ", ".join(sorted(problems["account_status"].unique()))
-        raise ValueError(f"Active OBPS accounts are incomplete: {statuses}")
-    return outputs
-
-
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--results", required=True, help="Path to results_general.csv")
-    parser.add_argument("--bench-dir", required=True, help="Directory of Ref_OBPS_Fed CSVs")
-    parser.add_argument("--outdir", required=True, help="Output directory")
-    parser.add_argument("--provinces", help="Comma-separated province codes")
-    parser.add_argument("--activity-param", default="quantity_provided")
-    parser.add_argument("--unit-fallback-param", default="service_provide")
-    parser.add_argument("--emissions-param", default="emissions_total_cumul_net")
-    parser.add_argument("--key-column", default="node")
-    parser.add_argument("--chunksize", type=int, default=2_000_000)
-    parser.add_argument("--market-start-year", type=int, default=2020)
-    parser.add_argument(
-        "--model-dir",
-        help="Model-input directory used to recover service_provide activity units",
-    )
-    parser.add_argument("--strict", action="store_true")
-    parser.add_argument(
-        "--semantic-mapping-policy",
-        choices=sorted(SEMANTIC_MAPPING_POLICIES),
-        default="block",
-        help="Block unsafe mappings (default) or exclude them for provisional diagnostics",
-    )
-    arguments = parser.parse_args()
-
-    provinces = arguments.provinces.split(",") if arguments.provinces else None
-    outputs = run_postprocess(
-        results_path=arguments.results,
-        bench_dir=arguments.bench_dir,
-        output_dir=arguments.outdir,
-        provinces=provinces,
-        activity_param=arguments.activity_param,
-        unit_fallback_param=arguments.unit_fallback_param,
-        emissions_param=arguments.emissions_param,
-        key_column=arguments.key_column,
-        chunksize=arguments.chunksize,
-        market_start_year=arguments.market_start_year,
-        strict=arguments.strict,
-        model_dir=arguments.model_dir,
-        semantic_mapping_policy=arguments.semantic_mapping_policy,
-    )
-    accounts = outputs["credits_node_year"]
-    print(
-        f"Wrote {len(accounts):,} node-year accounts; "
-        f"active={int(accounts['market_active'].sum()):,}; "
-        f"problems={len(outputs['account_problems']):,}"
-    )
-
-
-if __name__ == "__main__":
-    main()

@@ -3,7 +3,7 @@
 A market is any set of (province, sector) accounts named in a market-map CSV, so the same
 file expresses sector markets, provincial or regional markets, and which provinces may trade
 (linked provinces share a market_id). The single national search in CIMS.obps_market and
-CIMS.obps_baseline is unchanged; a one-market map reproduces its price sequence.
+CIMS.obps_baseline uses the same search rule; a one-market map reproduces its price sequence.
 """
 
 from __future__ import annotations

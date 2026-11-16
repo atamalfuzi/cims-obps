@@ -1,4 +1,10 @@
-"""Evaluate one OBPS market-price candidate from immutable checkpoint bytes."""
+"""One OBPS market year: solve CIMS at a trial credit price and count the credits.
+
+Loads the saved model of the previous year, puts the trial price on covered emissions, and
+builds each facility account from the solved year (evaluate_candidate, model_year_accounts).
+Also holds the bank of saved credits (usable_bank, settle_bank) and the one-market price search
+(clear_market). obps_multimarket.py uses the same pieces for several markets at once.
+"""
 
 from __future__ import annotations
 
@@ -1051,41 +1057,43 @@ def clear_market(
     price_ceiling: float,
     price_floor: float = 0.0,
     imbalance_tolerance: float,
-    probe_count: int = 5,
     max_iterations: int = 30,
     price_tolerance: float = 0.01,
     run_kwargs: dict | None = None,
     allow_backstop: bool = False,
-    ceiling_first: bool = False,
     trial_callback=None,
     initial_trials: pd.DataFrame | None = None,
     max_new_trials: int | None = None,
     candidate_policy_paths: Iterable[str | Path] | None = None,
-    seed_price: float | None = None,
+    seed_price: float,
     retry_run_kwargs: Iterable[dict] | None = None,
     bank_available: float = 0.0,
     accept_floor_surplus: bool = False,
 ) -> dict:
-    """Probe and bisect one explicitly defined market without accepting a near miss."""
+    """Find one market's clearing price for one year, starting at seed_price.
+
+    Each trial solves the year at a price (see _next_systematic_candidate for how the next
+    price is chosen). A near miss is never accepted: a trial counts only when the market is
+    within imbalance_tolerance, at the fund price with the backstop on, or at the floor with
+    accept_floor_surplus on.
+    """
     price_ceiling = float(price_ceiling)
     price_floor = float(price_floor)
     imbalance_tolerance = float(imbalance_tolerance)
     price_tolerance = float(price_tolerance)
-    seed_price = None if seed_price is None else float(seed_price)
+    seed_price = float(seed_price)
     if not math.isfinite(price_ceiling) or price_ceiling <= 0:
         raise ValueError("price_ceiling must be a finite positive number")
     if not math.isfinite(price_floor) or not 0 <= price_floor < price_ceiling:
         raise ValueError("price_floor must be finite and below price_ceiling")
     if not math.isfinite(imbalance_tolerance) or not 0 <= imbalance_tolerance < 1:
         raise ValueError("imbalance_tolerance must be between zero and one")
-    if seed_price is not None and (
-        not math.isfinite(seed_price) or not price_floor <= seed_price <= price_ceiling
-    ):
+    if not math.isfinite(seed_price) or not price_floor <= seed_price <= price_ceiling:
         raise ValueError("seed_price must be finite and within the price bounds")
     if not math.isfinite(price_tolerance) or price_tolerance <= 0:
         raise ValueError("price_tolerance must be a finite positive number")
-    if probe_count < 2 or max_iterations < 1:
-        raise ValueError("probe_count must be at least 2 and max_iterations at least 1")
+    if max_iterations < 1:
+        raise ValueError("max_iterations must be at least 1")
     if max_new_trials is not None and max_new_trials < 1:
         raise ValueError("max_new_trials must be at least 1")
 
@@ -1361,221 +1369,74 @@ def clear_market(
         }
         return output
 
-    if seed_price is not None:
-        for _ in range(max_iterations):
-            decision = _next_systematic_candidate(
-                trials,
-                seed_price,
-                price_floor,
-                price_ceiling,
-                price_tolerance,
-            )
-            if "status" in decision:
-                return finish(
-                    decision["status"],
-                    direction=decision.get("direction"),
-                    bracket=decision.get("bracket"),
-                )
-            if max_new_trials is not None and new_trial_count >= max_new_trials:
-                return finish(
-                    "PAUSED_BETWEEN_CANDIDATES",
-                    direction=decision.get("direction"),
-                    bracket=decision.get("bracket"),
-                    next_candidate=decision["price"],
-                )
-            trial, result = run_trial(decision["price"], decision["stage"])
-            if trial["accepted"]:
-                return finish(
-                    "CLEARED",
-                    (trial, result),
-                    decision.get("direction", "not_required"),
-                    decision.get("bracket"),
-                )
-            if (
-                allow_backstop
-                and math.isclose(trial["market_price"], price_ceiling)
-                and trial["market_active"]
-                and trial["model_converged"]
-                and trial["market_volume"] > 0
-                and trial["signed_imbalance"] > 0
-            ):
-                trial["accepted"] = True
-                trial["backstop_active"] = True
-                trial["backstop_volume"] = trial["signed_imbalance"]
-                trial["backstop_unit_price"] = price_ceiling
-                trial["backstop_payment"] = trial["backstop_volume"] * price_ceiling
-                if trial_callback:
-                    trial_callback(pd.DataFrame(trials))
-                return finish(
-                    "CLEARED_WITH_BACKSTOP",
-                    (trial, result),
-                    "ceiling_binding",
-                    decision.get("bracket"),
-                )
-            if (
-                accept_floor_surplus
-                and math.isclose(trial["market_price"], price_floor)
-                and trial["market_active"]
-                and trial["model_converged"]
-                and trial["market_volume"] > 0
-                and trial["signed_imbalance"] < 0
-            ):
-                # Surplus left at the floor price is banked or expires; it is not a failure.
-                trial["accepted"] = True
-                if trial_callback:
-                    trial_callback(pd.DataFrame(trials))
-                return finish(
-                    "CLEARED_AT_FLOOR",
-                    (trial, result),
-                    "floor_binding",
-                    decision.get("bracket"),
-                )
-            del result
-            gc.collect()
-        return finish("MAX_ITERATIONS", direction="nonincreasing")
-
-    probe_prices = [
-        price_floor
-        + (price_ceiling - price_floor) * index / (probe_count - 1)
-        for index in range(probe_count)
-    ]
-    if ceiling_first:
-        probe_prices = [probe_prices[-1], *probe_prices[:-1]]
-    completed_prices = [float(trial["market_price"]) for trial in trials]
-    pending_probes = [
-        price
-        for price in probe_prices
-        if not any(math.isclose(price, completed) for completed in completed_prices)
-    ]
-    if pending_probes:
-        for index, price in enumerate(pending_probes):
-            trial, result = run_trial(price, "PROBE")
-            if trial["market_active"] and not trial["model_converged"]:
-                return finish("MODEL_NOT_CONVERGED")
-            if trial["accepted"]:
-                return finish("CLEARED_PROBE", (trial, result), "not_required")
-            if (
-                allow_backstop
-                and math.isclose(trial["market_price"], price_ceiling)
-                and trial["market_active"]
-                and trial["model_converged"]
-                and trial["market_volume"] > 0
-                and trial["signed_imbalance"] > 0
-            ):
-                trial["accepted"] = True
-                trial["backstop_active"] = True
-                trial["backstop_volume"] = trial["signed_imbalance"]
-                trial["backstop_unit_price"] = price_ceiling
-                trial["backstop_payment"] = trial["backstop_volume"] * price_ceiling
-                if trial_callback:
-                    trial_callback(pd.DataFrame(trials))
-                return finish("CLEARED_WITH_BACKSTOP", (trial, result), "ceiling_binding")
-            del result
-            gc.collect()
-            if max_new_trials is not None and new_trial_count >= max_new_trials:
-                remaining = pending_probes[index + 1 :]
-                if remaining:
-                    return finish(
-                        "PAUSED_BETWEEN_CANDIDATES",
-                        next_candidate=remaining[0],
-                    )
-                break
-
-    active = sorted(
-        (trial for trial in trials if trial["market_active"]),
-        key=lambda trial: trial["market_price"],
-    )
-    if not active:
-        return finish("INACTIVE_MARKET")
-    converged = [trial for trial in active if trial["model_converged"]]
-    if len(converged) != len(active):
-        return finish("MODEL_NOT_CONVERGED")
-    positive_volume = [trial for trial in converged if trial["market_volume"] > 0]
-    if not positive_volume:
-        return finish("NO_MARKET_VOLUME")
-    imbalances = [trial["signed_imbalance"] for trial in positive_volume]
-    scale = max(1.0, *(abs(value) for value in imbalances))
-    slack = scale * 1e-9
-    nonincreasing = all(
-        following <= current + slack
-        for current, following in zip(imbalances, imbalances[1:])
-    )
-    if not nonincreasing:
-        return finish("NON_MONOTONIC", direction="non_monotonic")
-
-    bracket = None
-    for lower, upper in zip(positive_volume, positive_volume[1:]):
-        if lower["signed_imbalance"] > 0 > upper["signed_imbalance"]:
-            bracket = [lower, upper]
-            break
-    if bracket is None:
-        status = (
-            "CEILING_BINDING"
-            if imbalances[-1] > 0
-            else "FLOOR_BINDING"
-            if imbalances[0] < 0
-            else "NO_BRACKET"
-        )
-        return finish(status, direction="nonincreasing")
-
-    if max_new_trials is not None and new_trial_count >= max_new_trials:
-        return finish(
-            "PAUSED_BETWEEN_CANDIDATES",
-            direction="nonincreasing",
-            bracket=(bracket[0]["market_price"], bracket[1]["market_price"]),
-        )
-
     for _ in range(max_iterations):
-        lower, upper = bracket
-        low_price = lower["market_price"]
-        high_price = upper["market_price"]
-        if high_price - low_price <= price_tolerance:
-            return finish(
-                "PRICE_TOLERANCE_REACHED",
-                direction="nonincreasing",
-                bracket=(low_price, high_price),
-            )
-        middle_trial, middle_result = run_trial(
-            (low_price + high_price) / 2, "BISECTION"
+        decision = _next_systematic_candidate(
+            trials,
+            seed_price,
+            price_floor,
+            price_ceiling,
+            price_tolerance,
         )
-        middle_imbalance = middle_trial["signed_imbalance"]
-        if middle_trial["accepted"]:
+        if "status" in decision:
             return finish(
-                "CLEARED",
-                (middle_trial, middle_result),
-                "nonincreasing",
-                (low_price, high_price),
+                decision["status"],
+                direction=decision.get("direction"),
+                bracket=decision.get("bracket"),
             )
-        if (
-            middle_imbalance > lower["signed_imbalance"] + slack
-            or middle_imbalance < upper["signed_imbalance"] - slack
-        ):
-            return finish(
-                "NON_MONOTONIC",
-                direction="non_monotonic",
-                bracket=(low_price, high_price),
-            )
-        if middle_imbalance > 0:
-            bracket[0] = middle_trial
-        elif middle_imbalance < 0:
-            bracket[1] = middle_trial
-        else:
-            return finish(
-                "NO_MARKET_VOLUME",
-                direction="nonincreasing",
-                bracket=(low_price, high_price),
-            )
-        del middle_result
-        gc.collect()
         if max_new_trials is not None and new_trial_count >= max_new_trials:
             return finish(
                 "PAUSED_BETWEEN_CANDIDATES",
-                direction="nonincreasing",
-                bracket=(bracket[0]["market_price"], bracket[1]["market_price"]),
+                direction=decision.get("direction"),
+                bracket=decision.get("bracket"),
+                next_candidate=decision["price"],
             )
-
-    return finish(
-        "MAX_ITERATIONS",
-        direction="nonincreasing",
-        bracket=(bracket[0]["market_price"], bracket[1]["market_price"]),
-    )
+        trial, result = run_trial(decision["price"], decision["stage"])
+        if trial["accepted"]:
+            return finish(
+                "CLEARED",
+                (trial, result),
+                decision.get("direction", "not_required"),
+                decision.get("bracket"),
+            )
+        if (
+            allow_backstop
+            and math.isclose(trial["market_price"], price_ceiling)
+            and trial["market_active"]
+            and trial["model_converged"]
+            and trial["market_volume"] > 0
+            and trial["signed_imbalance"] > 0
+        ):
+            trial["accepted"] = True
+            trial["backstop_active"] = True
+            trial["backstop_volume"] = trial["signed_imbalance"]
+            trial["backstop_unit_price"] = price_ceiling
+            trial["backstop_payment"] = trial["backstop_volume"] * price_ceiling
+            if trial_callback:
+                trial_callback(pd.DataFrame(trials))
+            return finish(
+                "CLEARED_WITH_BACKSTOP",
+                (trial, result),
+                "ceiling_binding",
+                decision.get("bracket"),
+            )
+        if (
+            accept_floor_surplus
+            and math.isclose(trial["market_price"], price_floor)
+            and trial["market_active"]
+            and trial["model_converged"]
+            and trial["market_volume"] > 0
+            and trial["signed_imbalance"] < 0
+        ):
+            # Surplus left at the floor price is banked or expires; it is not a failure.
+            trial["accepted"] = True
+            if trial_callback:
+                trial_callback(pd.DataFrame(trials))
+            return finish(
+                "CLEARED_AT_FLOOR",
+                (trial, result),
+                "floor_binding",
+                decision.get("bracket"),
+            )
+        del result
+        gc.collect()
+    return finish("MAX_ITERATIONS", direction="nonincreasing")

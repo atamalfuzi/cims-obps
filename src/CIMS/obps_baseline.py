@@ -1,4 +1,11 @@
-"""Prepare, checkpoint, and run the local rolling OBPS market configuration."""
+"""Inputs, the 2020 starting model, and the one-market rolling runner.
+
+prepare writes local copies of the policy and model inputs under
+data/model_inputs/policies/obps_local/ and leaves the source files as they are. checkpoint solves
+2000-2020 and saves the model under a name built from a hash of every input file and the run
+settings. roll runs a single national market year by year; the final runs use
+CIMS.obps_multimarket instead.
+"""
 
 from __future__ import annotations
 
@@ -976,8 +983,6 @@ def run_rolling_market(
     price_relaxation: float = 1.0,
     price_floor: float = 0.0,
     allow_backstop: bool = False,
-    ceiling_first: bool = False,
-    probe_count: int = 5,
     resume_trials: bool = False,
     max_new_market_trials: int | None = 1,
     initial_market_price: float | None = None,
@@ -989,6 +994,9 @@ def run_rolling_market(
     initial_bank: dict[int, float] | None = None,
 ) -> pd.DataFrame:
     """Clear each forecast year and checkpoint only accepted model states."""
+    # Settings of the old probe search, which was removed. They stay in the run records so
+    # earlier run IDs and paused runs still match.
+    ceiling_first, probe_count = False, 5
     if max_model_iterations < 1:
         raise ValueError("max_model_iterations must be at least 1")
     checkpoint_path = Path(checkpoint_path)
@@ -1151,9 +1159,7 @@ def run_rolling_market(
             price_ceiling=float(ceilings[0]),
             price_floor=price_floor,
             imbalance_tolerance=imbalance_tolerance,
-            probe_count=probe_count,
             allow_backstop=allow_backstop,
-            ceiling_first=ceiling_first,
             initial_trials=initial_trials,
             max_new_trials=max_new_market_trials,
             bank_available=sum(usable_bank(bank, year, banking).values()),
@@ -1351,17 +1357,6 @@ def main() -> None:
     parser.add_argument("--imbalance-tolerance", type=float, default=0.01)
     parser.add_argument("--output-dir", default="results/obps/rolling")
     parser.add_argument("--allow-backstop", action="store_true")
-    parser.add_argument(
-        "--ceiling-first",
-        action="store_true",
-        help="retained for legacy direct-probe compatibility",
-    )
-    parser.add_argument(
-        "--probe-count",
-        type=int,
-        default=5,
-        help="retained for legacy direct-probe compatibility",
-    )
     parser.add_argument("--resume-trials", action="store_true")
     parser.add_argument("--import-trials")
     parser.add_argument("--max-new-market-trials", type=int, default=1)
@@ -1464,8 +1459,6 @@ def main() -> None:
                 price_relaxation=arguments.price_relaxation,
                 price_floor=arguments.price_floor,
                 allow_backstop=arguments.allow_backstop,
-                ceiling_first=arguments.ceiling_first,
-                probe_count=arguments.probe_count,
                 resume_trials=arguments.resume_trials,
                 max_new_market_trials=arguments.max_new_market_trials,
                 initial_market_price=arguments.initial_market_price,

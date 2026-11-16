@@ -1,14 +1,19 @@
-"""Validate accepted outputs from a rolling OBPS market run."""
+"""Check the accepted years of a national run made with `CIMS.obps_baseline roll`.
+
+Multi-market runs (CIMS.obps_multimarket) have other output columns; check those with
+tools/obps_validation_report.py.
+"""
 
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import math
 from pathlib import Path
 
 import pandas as pd
+
+from CIMS.obps_baseline import _file_sha256
 
 
 SUMMARY_COLUMNS = (
@@ -16,14 +21,6 @@ SUMMARY_COLUMNS = (
     "surplus_credits_generated",
     "credits_sold",
 )
-
-
-def _sha256(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as source:
-        for chunk in iter(lambda: source.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
 
 
 def _close(left: float, right: float, tolerance: float = 1e-6) -> bool:
@@ -157,7 +154,7 @@ def validate_year(
         checkpoint = _checkpoint_path(checkpoint_value, workspace)
         if not checkpoint.is_file():
             errors.append(f"{year}: checkpoint file is missing: {checkpoint}")
-        elif check_checkpoint_hash and _sha256(checkpoint) != checkpoint_hash:
+        elif check_checkpoint_hash and _file_sha256(checkpoint) != checkpoint_hash:
             errors.append(f"{year}: checkpoint SHA-256 does not match status")
 
     return errors

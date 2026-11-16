@@ -8,7 +8,13 @@ from unittest.mock import patch
 import networkx as nx
 import pandas as pd
 
-from CIMS.obps import audit_benchmark_semantics, run_postprocess
+from CIMS.obps import (
+    audit_benchmark_semantics,
+    calculate_credit_accounts,
+    load_activity_units,
+    load_all_benchmarks,
+    summarize_credit_accounts,
+)
 from CIMS.obps_baseline import (
     HVAC_STEAM_CAP_PATH,
     MET_COAL_BRANCH,
@@ -320,111 +326,36 @@ class ObpsAccountingTest(unittest.TestCase):
             "province_summary": summary.copy(),
         }
 
-    def test_market_search_brackets_and_clears_without_accepting_near_misses(self):
-        def candidate(_checkpoint, price, *_args, **_kwargs):
-            return self.candidate_result(price, 74.0 - 2.0 * price)
+    def test_market_search_reports_non_monotonic_and_unconverged_responses(self):
+        def solve(evaluate, **options):
+            with patch("CIMS.obps_market.evaluate_candidate", side_effect=evaluate) as evaluator:
+                result = clear_market(
+                    b"checkpoint", 2025, pd.DataFrame(), pd.DataFrame(), {},
+                    price_ceiling=100, imbalance_tolerance=0.01, seed_price=50, **options,
+                )
+            return result, evaluator.call_count
 
-        with patch("CIMS.obps_market.evaluate_candidate", side_effect=candidate):
-            result = clear_market(
-                b"checkpoint",
-                2025,
-                pd.DataFrame(),
-                pd.DataFrame(),
-                {},
-                price_ceiling=100,
-                imbalance_tolerance=0.01,
+        # More credits are needed at a higher price: the market has no clearing price to find.
+        rising, _ = solve(
+            lambda _checkpoint, price, *_args, **_kwargs: self.candidate_result(
+                price, 20.0 if price < 60 else 30.0
             )
+        )
+        self.assertEqual(rising["status"], "NON_MONOTONIC")
+        self.assertFalse(rising["cleared"])
+        self.assertIsNone(rising["model"])
 
-        self.assertEqual(result["status"], "CLEARED")
-        self.assertEqual(result["market_price"], 37.5)
-        self.assertEqual(result["model"], "model-at-37.5")
-        self.assertEqual(len(result["trials"]), 6)
-        self.assertTrue(result["trials"].iloc[-1]["accepted"])
+        def unconverged(_checkpoint, price, *_args, **_kwargs):
+            result = self.candidate_result(price, 10)
+            result["model_converged"] = False
+            return result
 
-    def test_market_search_reports_non_monotonic_and_ceiling_binding_responses(self):
-        responses = {0.0: 100.0, 25.0: 50.0, 50.0: 80.0, 75.0: 20.0, 100.0: 10.0}
+        # The seed, then the fund price and the floor, before giving up.
+        failed, calls = solve(unconverged)
+        self.assertEqual(failed["status"], "MODEL_NOT_CONVERGED")
+        self.assertEqual(calls, 3)
 
-        with patch(
-            "CIMS.obps_market.evaluate_candidate",
-            side_effect=lambda _checkpoint, price, *_args, **_kwargs: self.candidate_result(
-                price, responses[price]
-            ),
-        ):
-            non_monotonic = clear_market(
-                b"checkpoint",
-                2025,
-                pd.DataFrame(),
-                pd.DataFrame(),
-                {},
-                price_ceiling=100,
-                imbalance_tolerance=0.01,
-            )
-        self.assertEqual(non_monotonic["status"], "NON_MONOTONIC")
-        self.assertFalse(non_monotonic["cleared"])
-        self.assertIsNone(non_monotonic["model"])
-
-        with patch(
-            "CIMS.obps_market.evaluate_candidate",
-            side_effect=lambda _checkpoint, price, *_args, **_kwargs: self.candidate_result(
-                price, 100.0 - price / 10
-            ),
-        ):
-            ceiling_binding = clear_market(
-                b"checkpoint",
-                2025,
-                pd.DataFrame(),
-                pd.DataFrame(),
-                {},
-                price_ceiling=100,
-                imbalance_tolerance=0.01,
-            )
-        self.assertEqual(ceiling_binding["status"], "CEILING_BINDING")
-        self.assertFalse(ceiling_binding["cleared"])
-
-        with patch(
-            "CIMS.obps_market.evaluate_candidate",
-            side_effect=lambda _checkpoint, price, *_args, **_kwargs: self.candidate_result(
-                price, 100.0 - price / 10
-            ),
-        ) as evaluator:
-            backstop = clear_market(
-                b"checkpoint",
-                2025,
-                pd.DataFrame(),
-                pd.DataFrame(),
-                {},
-                price_ceiling=100,
-                imbalance_tolerance=0.01,
-                probe_count=2,
-                allow_backstop=True,
-                ceiling_first=True,
-            )
-        self.assertEqual(backstop["status"], "CLEARED_WITH_BACKSTOP")
-        self.assertTrue(backstop["cleared"])
-        self.assertEqual(evaluator.call_count, 1)
-        self.assertEqual(backstop["backstop_volume"], 90.0)
-        self.assertEqual(backstop["backstop_payment"], 9000.0)
-        self.assertEqual(backstop["credits_transacted"], 100.0)
-        self.assertTrue(backstop["market_summary"].iloc[0]["backstop_active"])
-
-        unconverged_result = self.candidate_result(0, 10)
-        unconverged_result["model_converged"] = False
-        with patch(
-            "CIMS.obps_market.evaluate_candidate", return_value=unconverged_result
-        ) as evaluator:
-            unconverged = clear_market(
-                b"checkpoint",
-                2025,
-                pd.DataFrame(),
-                pd.DataFrame(),
-                {},
-                price_ceiling=100,
-                imbalance_tolerance=0.01,
-            )
-        self.assertEqual(unconverged["status"], "MODEL_NOT_CONVERGED")
-        self.assertEqual(evaluator.call_count, 1)
-
-    def test_market_search_releases_rejected_model_before_next_probe(self):
+    def test_market_search_releases_rejected_model_before_next_trial(self):
         class TrialModel:
             pass
 
@@ -440,135 +371,45 @@ class ObpsAccountingTest(unittest.TestCase):
 
         with patch("CIMS.obps_market.evaluate_candidate", side_effect=candidate) as evaluator:
             result = clear_market(
-                b"checkpoint",
-                2025,
-                pd.DataFrame(),
-                pd.DataFrame(),
-                {},
-                price_ceiling=100,
-                imbalance_tolerance=0.01,
+                b"checkpoint", 2025, pd.DataFrame(), pd.DataFrame(), {},
+                price_ceiling=100, imbalance_tolerance=0.01, seed_price=50,
             )
 
         self.assertEqual(result["status"], "FLOOR_BINDING")
-        self.assertEqual(evaluator.call_count, 5)
+        self.assertEqual(evaluator.call_count, 3)
         self.assertIsNone(previous_model[0]())
         self.assertEqual(result["diagnostic_price"], 0.0)
         self.assertEqual(result["diagnostic_accounts"].iloc[0]["year"], 2025)
 
-    def test_market_search_resumes_bracket_with_one_new_candidate(self):
+    def test_market_search_resumes_a_bracket_with_one_new_trial(self):
         initial = pd.DataFrame(
             [
-                {
-                    "trial": 1,
-                    "stage": "PROBE",
-                    "year": 2025,
-                    "market_price": 0.0,
-                    "signed_imbalance": 74.0,
-                    "imbalance_ratio": 0.43,
-                    "market_volume": 174.0,
-                    "market_active": True,
-                    "model_converged": True,
-                    "accepted": False,
-                },
-                {
-                    "trial": 2,
-                    "stage": "PROBE",
-                    "year": 2025,
-                    "market_price": 100.0,
-                    "signed_imbalance": -126.0,
-                    "imbalance_ratio": 0.56,
-                    "market_volume": 226.0,
-                    "market_active": True,
-                    "model_converged": True,
-                    "accepted": False,
-                },
+                {"trial": 1, "stage": "SEED", "year": 2025, "market_price": 0.0,
+                 "signed_imbalance": 74.0, "imbalance_ratio": 0.43, "market_volume": 174.0,
+                 "market_active": True, "model_converged": True, "accepted": False},
+                {"trial": 2, "stage": "MARKET_BOUNDARY", "year": 2025, "market_price": 100.0,
+                 "signed_imbalance": -126.0, "imbalance_ratio": 0.56, "market_volume": 226.0,
+                 "market_active": True, "model_converged": True, "accepted": False},
             ]
         )
 
-        def candidate(_checkpoint, price, *_args, **_kwargs):
-            return self.candidate_result(price, 74.0 - 2.0 * price)
-
-        with patch("CIMS.obps_market.evaluate_candidate", side_effect=candidate) as evaluator:
+        with patch(
+            "CIMS.obps_market.evaluate_candidate",
+            side_effect=lambda _checkpoint, price, *_args, **_kwargs: self.candidate_result(
+                price, 74.0 - 2.0 * price
+            ),
+        ) as evaluator:
             result = clear_market(
-                b"checkpoint",
-                2025,
-                pd.DataFrame(),
-                pd.DataFrame(),
-                {},
-                price_ceiling=100,
-                imbalance_tolerance=0.001,
-                probe_count=2,
-                initial_trials=initial,
-                max_new_trials=1,
+                b"checkpoint", 2025, pd.DataFrame(), pd.DataFrame(), {},
+                price_ceiling=100, imbalance_tolerance=0.001, seed_price=0,
+                initial_trials=initial, max_new_trials=1,
             )
 
-        self.assertEqual(result["status"], "PAUSED_BETWEEN_CANDIDATES")
-        self.assertIsNone(result["market_price"])
-        self.assertEqual(result["next_price"], 25.0)
+        # The two saved trials bracket the price; a straight line between them gives 37.
+        self.assertEqual(result["status"], "CLEARED")
+        self.assertAlmostEqual(result["market_price"], 37.0)
         self.assertEqual(evaluator.call_count, 1)
         self.assertEqual(len(result["trials"]), 3)
-
-    def test_market_search_can_pause_after_first_probe_and_resume_at_floor(self):
-        def candidate(_checkpoint, price, *_args, **_kwargs):
-            return self.candidate_result(price, 20.0 - price)
-
-        with patch("CIMS.obps_market.evaluate_candidate", side_effect=candidate) as evaluator:
-            first = clear_market(
-                b"checkpoint",
-                2025,
-                pd.DataFrame(),
-                pd.DataFrame(),
-                {},
-                price_ceiling=100,
-                imbalance_tolerance=0.001,
-                probe_count=2,
-                ceiling_first=True,
-                max_new_trials=1,
-            )
-        self.assertEqual(first["status"], "PAUSED_BETWEEN_CANDIDATES")
-        self.assertEqual(first["next_price"], 0.0)
-        self.assertEqual(evaluator.call_count, 1)
-
-        with patch("CIMS.obps_market.evaluate_candidate", side_effect=candidate) as evaluator:
-            second = clear_market(
-                b"checkpoint",
-                2025,
-                pd.DataFrame(),
-                pd.DataFrame(),
-                {},
-                price_ceiling=100,
-                imbalance_tolerance=0.001,
-                probe_count=2,
-                ceiling_first=True,
-                initial_trials=first["trials"],
-                max_new_trials=1,
-            )
-        self.assertEqual(second["status"], "PAUSED_BETWEEN_CANDIDATES")
-        self.assertEqual(second["next_price"], 50.0)
-        self.assertEqual(evaluator.call_count, 1)
-        self.assertEqual(len(second["trials"]), 2)
-
-    def test_market_search_uses_a_configured_positive_floor(self):
-        def candidate(_checkpoint, price, *_args, **_kwargs):
-            return self.candidate_result(price, 20.0 - price)
-
-        with patch("CIMS.obps_market.evaluate_candidate", side_effect=candidate):
-            result = clear_market(
-                b"checkpoint",
-                2025,
-                pd.DataFrame(),
-                pd.DataFrame(),
-                {},
-                price_ceiling=100,
-                price_floor=1,
-                imbalance_tolerance=0.001,
-                probe_count=2,
-                max_new_trials=1,
-            )
-
-        self.assertEqual(result["status"], "PAUSED_BETWEEN_CANDIDATES")
-        self.assertEqual(result["trials"].iloc[0]["market_price"], 1.0)
-        self.assertEqual(result["next_price"], 100.0)
 
     def test_systematic_2045_search_steps_toward_the_clearing_price(self):
         prices = []
@@ -1272,137 +1113,53 @@ class ObpsAccountingTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "already has"):
                 prepare_local_fuel_inputs(out, Path(directory, "again"))
 
-    def test_semantic_policy_blocks_by_default_and_can_exclude_provisionally(self):
+    def test_credit_accounts_scale_units_and_keep_inactive_history(self):
+        columns = ["Branch", "Region", "Parameter", "Context", "Sub_Context", "Unit", "Year", "Value"]
         with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            bad = "CIMS.CAN.AB.Natural Gas.Production.Transmission"
-            good = "CIMS.CAN.AB.Chemical Products.Chemical Product.Ammonia Methanol"
             pd.DataFrame(
-                [
-                    [bad, "AB", "benchmark", "CO2", "Combustion", "tCO2e/1000m3", 2025, 10.0],
-                    [good, "AB", "benchmark", "CO2", "Combustion", "tCO2e/tonne", 2025, 1.0],
-                ],
-                columns=["Branch", "Region", "Parameter", "Context", "Sub_Context", "Unit", "Year", "Value"],
-            ).to_csv(root / "ref_obps_fed_ab.csv", index=False)
-            pd.DataFrame(
-                [
-                    [bad, 2025, "quantity_provided", "1000m3", 100.0],
-                    [bad, 2025, "emissions_total_cumul_net", "tCO2e", 50.0],
-                    [good, 2025, "quantity_provided", "tonne", 100.0],
-                    [good, 2025, "emissions_total_cumul_net", "tCO2e", 150.0],
-                ],
-                columns=["node", "year", "parameter", "unit", "value"],
-            ).to_csv(root / "results.csv", index=False)
-
-            with self.assertRaisesRegex(ValueError, "Semantic benchmark mappings block"):
-                run_postprocess(root / "results.csv", root)
-
-            outputs = run_postprocess(
-                root / "results.csv",
-                root,
-                strict=True,
-                semantic_mapping_policy="exclude",
-            )
-            accounts = outputs["credits_node_year"]
-            self.assertEqual(accounts["bench_node"].tolist(), [good])
-            self.assertEqual(accounts.iloc[0]["credits_bought"], 50.0)
-            self.assertEqual(
-                accounts.iloc[0]["accounting_scope"],
-                "PROVISIONAL_MAPPING_FILTERED_SCOPE",
-            )
-            exclusions = outputs["semantic_mapping_exclusions"]
-            self.assertEqual(exclusions["bench_node"].tolist(), [bad])
-            self.assertEqual(
-                exclusions.iloc[0]["provisional_treatment"],
-                "EXCLUDED_FROM_SUPPLY_AND_DEMAND",
-            )
-
-    def test_long_format_accounting_and_inactive_history(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            benchmarks = pd.DataFrame(
                 [
                     ["CIMS.CAN.AB.Sector.A", "AB", "benchmark", "CO2", "Combustion", "tCO2e/GWh", 2015, 0.0],
                     ["CIMS.CAN.AB.Sector.A", "AB", "benchmark", "CO2", "Combustion", "tCO2e/GWh", 2020, 100.0],
-                    ["CIMS.CAN.AB.Sector.A", "AB", "benchmark", "CO2", "Combustion", "tCO2e/GWh", 2021, 100.0],
                     ["CIMS.CAN.AB.Sector.B", "AB", "benchmark", "CO2", "Combustion", "tCO2e/t", 2020, 1.5],
                 ],
-                columns=["Branch", "Region", "Parameter", "Context", "Sub_Context", "Unit", "Year", "Value"],
-            )
-            benchmarks.to_csv(root / "ref_obps_fed_ab.csv", index=False)
+                columns=columns,
+            ).to_csv(Path(directory, "ref_obps_fed_ab.csv"), index=False)
+            benchmarks = load_all_benchmarks(directory, None, 2020)
+        nodes = ["CIMS.CAN.AB.Sector.A", "CIMS.CAN.AB.Sector.A", "CIMS.CAN.AB.Sector.B"]
+        years = [2015, 2020, 2020]
+        activity = pd.DataFrame(
+            {"bench_node": nodes, "year": years, "activity": [2_000.0, 2_000.0, 100.0],
+             "activity_unit_raw": ["MWh", "MWh", "tonne"]}
+        )
+        emissions = pd.DataFrame({"bench_node": nodes, "year": years, "actual_emissions": [250.0, 250.0, 100.0]})
 
-            results = pd.DataFrame(
-                [
-                    ["CIMS.CAN.AB.Sector.A", 2015, "quantity_provided", "MWh", 2_000.0],
-                    ["CIMS.CAN.AB.Sector.A", 2015, "emissions_total_cumul_net", "", 250.0],
-                    ["CIMS.CAN.AB.Sector.A", 2020, "quantity_provided", "MWh", 2_000.0],
-                    ["CIMS.CAN.AB.Sector.A", 2020, "emissions_total_cumul_net", "", 250.0],
-                    ["CIMS.CAN.AB.Sector.B", 2020, "quantity_provided", "tonne", 100.0],
-                    ["CIMS.CAN.AB.Sector.B", 2020, "emissions_total_cumul_net", "", 100.0],
-                ],
-                columns=["node", "year", "parameter", "unit", "value"],
-            )
-            results.to_csv(root / "results.csv", index=False)
+        accounts = calculate_credit_accounts(benchmarks, activity, emissions)
+        indexed = accounts.set_index(["bench_node", "year"])
+        historical = indexed.loc[("CIMS.CAN.AB.Sector.A", 2015)]
+        self.assertFalse(historical["market_active"])
+        self.assertEqual(historical["account_status"], "INACTIVE")
+        self.assertTrue(pd.isna(historical["allocated_permits"]))
+        account_a = indexed.loc[("CIMS.CAN.AB.Sector.A", 2020)]
+        self.assertAlmostEqual(account_a["activity_conversion_factor"], 0.001)  # GWh benchmark, MWh output
+        self.assertAlmostEqual(account_a["allocated_permits"], 200.0)
+        self.assertAlmostEqual(account_a["credits_bought"], 50.0)
+        account_b = indexed.loc[("CIMS.CAN.AB.Sector.B", 2020)]
+        self.assertAlmostEqual(account_b["allocated_permits"], 150.0)
+        self.assertAlmostEqual(account_b["surplus_credits_generated"], 50.0)
 
-            outputs = run_postprocess(
-                root / "results.csv", root, market_start_year=2020, strict=True
-            )
-            accounts = outputs["credits_node_year"].set_index(["bench_node", "year"])
-            historical = accounts.loc[("CIMS.CAN.AB.Sector.A", 2015)]
-            self.assertFalse(historical["market_active"])
-            self.assertEqual(historical["account_status"], "INACTIVE")
-            self.assertTrue(pd.isna(historical["allocated_permits"]))
+        market = summarize_credit_accounts(accounts, ["year"]).set_index("year")
+        self.assertFalse(market.loc[2015, "market_active"])
+        self.assertAlmostEqual(market.loc[2020, "credits_bought"], 50.0)
+        self.assertAlmostEqual(market.loc[2020, "imbalance_ratio"], 0.0)
 
-            account_a = accounts.loc[("CIMS.CAN.AB.Sector.A", 2020)]
-            self.assertAlmostEqual(account_a["activity_conversion_factor"], 0.001)
-            self.assertAlmostEqual(account_a["allocated_permits"], 200.0)
-            self.assertAlmostEqual(account_a["credits_bought"], 50.0)
-
-            account_b = accounts.loc[("CIMS.CAN.AB.Sector.B", 2020)]
-            self.assertAlmostEqual(account_b["allocated_permits"], 150.0)
-            self.assertAlmostEqual(account_b["surplus_credits_generated"], 50.0)
-            self.assertAlmostEqual(account_b["credits_sold"], 50.0)
-
-            market = outputs["market_summary"].set_index("year")
-            self.assertFalse(market.loc[2015, "market_active"])
-            self.assertTrue(pd.isna(market.loc[2015, "credits_bought"]))
-            self.assertAlmostEqual(market.loc[2020, "credits_bought"], 50.0)
-            self.assertAlmostEqual(market.loc[2020, "credits_sold"], 50.0)
-            self.assertAlmostEqual(market.loc[2020, "imbalance_ratio"], 0.0)
-
-            self.assertEqual(len(accounts.columns), len(set(accounts.columns)))
-            self.assertNotIn(("CIMS.CAN.AB.Sector.A", 2021), accounts.index)
-
-    def test_model_input_supplies_missing_result_unit(self):
+    def test_activity_units_come_from_model_inputs(self):
+        node = "CIMS.CAN.AB.Sector.A"
         with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            node = "CIMS.CAN.AB.Sector.A"
             pd.DataFrame(
-                [[node, "AB", "benchmark", "CO2", "Combustion", "tCO2e/GWh", 2020, 100.0]],
-                columns=["Branch", "Region", "Parameter", "Context", "Sub_Context", "Unit", "Year", "Value"],
-            ).to_csv(root / "ref_obps_fed_ab.csv", index=False)
-            pd.DataFrame(
-                [[node, "service_provide", "MWh"]],
+                [[node, "service_provide", "MWh"], [node, "service_provide", "units"]],
                 columns=["Branch", "Parameter", "Unit"],
-            ).to_csv(root / "model.csv", index=False)
-            pd.DataFrame(
-                [
-                    [node, 2020, "quantity_provided", "", 2_000.0],
-                    [node, 2020, "emissions_total_cumul_net", "", 250.0],
-                ],
-                columns=["node", "year", "parameter", "unit", "value"],
-            ).to_csv(root / "results.csv", index=False)
-
-            outputs = run_postprocess(
-                root / "results.csv",
-                root,
-                model_dir=root,
-                market_start_year=2020,
-                strict=True,
-            )
-            account = outputs["credits_node_year"].iloc[0]
-            self.assertEqual(account["activity_unit_raw"], "MWh")
-            self.assertAlmostEqual(account["allocated_permits"], 200.0)
+            ).to_csv(Path(directory, "model.csv"), index=False)
+            self.assertEqual(load_activity_units(directory, [node]), {node: "MWh"})
 
     def test_local_input_preparation_preserves_source(self):
         with tempfile.TemporaryDirectory() as directory:
